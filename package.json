@@ -1,0 +1,17 @@
+{
+  "name": "hw06-23120031",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HW06 – API Testing trên EShop bằng Postman + Newman (23120031)",
+  "scripts": {
+    "sut:start": "scripts/sut.sh start",
+    "sut:stop": "scripts/sut.sh stop",
+    "sut:reset": "scripts/sut.sh reset",
+    "smoke": "newman run postman/collection.json -e postman/env_local.json --folder \"00 Smoke\" -r cli,htmlextra --reporter-htmlextra-export reports/00_smoke.html --reporter-htmlextra-title \"EShop API – 23120031 – Smoke\"",
+    "test": "newman run postman/collection.json -e postman/env_local.json -r cli,htmlextra --reporter-htmlextra-export reports/newman.html --reporter-htmlextra-title \"EShop API – 23120031\""
+  },
+  "devDependencies": {
+    "newman": "^6.2.3",
+    "newman-reporter-htmlextra": "^1.23.1"
+  }
+}

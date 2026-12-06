@@ -1,0 +1,17 @@
+node_modules/
+
+# Hệ điều hành / editor
+.DS_Store
+*.swp
+__pycache__/
+
+# Ghi chú việc làm tay, không thuộc bài nộp
+TODO_thu_cong.md
+
+# Video gốc (nộp bằng link YouTube)
+*.mp4
+*.mkv
+
+# Thư mục dựng bài nộp và file zip
+/nop/
+/*.zip
