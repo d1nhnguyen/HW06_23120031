@@ -76,6 +76,10 @@ Theo cột Kỹ thuật của bản gộp:
 
 Theo cột Test Type: 12 Positive, 28 Negative, 14 Boundary, 14 State transition, 23 Security, 3 Schema.
 
+## Ghi chú về commit của bản gộp
+
+Bản gộp do AI sinh gồm 94 test (TC-CHECKOUT-001 → 094). File `testcases/api2_checkout.csv` ở commit `39c7007` có thêm 5 dòng TC-CHECKOUT-095 → 099 (Mã tạm `TC-CHECKOUT-SV-01` → `SV-05`, cột "Người thêm" = SV) do sinh viên bổ sung ở bước Extend. Năm dòng này bị đưa vào commit đó do nhầm: sinh viên thêm vào file trước khi phiên AI commit, và commit lấy cả file. Chúng không thuộc bản thô của AI và không nằm trong các số liệu của file này. Lịch sử được giữ nguyên, không force-push.
+
 ## Lỗi đã biết, cố ý chưa sửa
 
 - G2-10 (056), bước B14, và G2-11 (057), bước B12: "Giỏ của A giống `gioA`" đang là `[SL]`. Sau khi K-14 được tách, việc thao tác của B không làm đổi giỏ của A ở mức Chuẩn chung; hai dòng này cần lên `[CC]`.
