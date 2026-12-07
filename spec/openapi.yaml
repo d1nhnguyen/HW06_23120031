@@ -8,24 +8,28 @@ info:
     `PUT /api/admin/orders/{id}/status` (FR-18, FR-10).
 
     **Nguồn.** `SPEC` = `spec/api_specification.md`; `SRS` = `README.md` của SUT
-    (ttbhanh/eshop-sut); `ORACLE` = `spec/00_oracle.md`, mục 5, do sinh viên chốt.
+    (ttbhanh/eshop-sut); `GUIDE` = `PROJECT_GUIDE.md` của SUT, chỉ dùng cho tên cột bảng
+    `users` và giá trị của `role` (L205); `ORACLE` = `spec/00_oracle.md`, mục 5, do sinh viên chốt.
     File này mô tả hành vi **mong đợi**, không mô tả hành vi thực của SUT:
     không đọc mã nguồn backend và không gọi API khi viết.
 
     **Quy ước `x-inferred`.** Phần nào `SPEC` không viết ra thì mang
     `x-inferred: true` kèm `x-inferred-reason` ghi căn cứ (mã quyết định trong
     `ORACLE` hoặc số dòng `SRS`). Phần không có `x-inferred` lấy trực tiếp từ `SPEC`.
+    `x-inferred` chỉ có nghĩa "không nằm trong `SPEC`"; nó **không** phải mức căn cứ.
+    Mức căn cứ của từng quyết định (Tài liệu, Chuẩn chung, Suy luận) nằm ở cột
+    "Mức căn cứ" của `ORACLE` và quyết định việc một test fail có được log thành bug hay không.
 
     **Chỗ oracle cho phép hai mã trạng thái.** Một số quyết định chấp nhận hai mã
     (ví dụ 423 hoặc 429 khi tài khoản bị khóa). Khi đó cả hai mã đều được khai báo
     và phần mô tả ghi rõ chúng thay thế cho nhau.
 
-    **Quy tắc chung không biểu diễn được bằng schema** (đều là suy luận, xem `ORACLE`):
-    - Không endpoint nào được trả `500` với bất kỳ dữ liệu nào client gửi (C-02, C-09).
-    - Body lỗi không chứa stack trace, đường dẫn hệ thống, câu lệnh SQL (C-09).
-    - Không assert nguyên văn thông báo lỗi; chỉ yêu cầu chuỗi không rỗng (C-10).
-    - Trường thừa trong body bị bỏ qua, không gây lỗi và không đổi quyền hay dữ liệu nghiệp vụ (C-07).
-    - Gọi đúng đường dẫn nhưng sai HTTP method trả `405` (C-06), xem `x-other-methods` ở từng path.
+    **Quy tắc chung không biểu diễn được bằng schema** (`SPEC` không viết ra; mức căn cứ ghi sau mã quyết định):
+    - Không endpoint nào được trả `500` với bất kỳ dữ liệu nào client gửi (C-02, C-09: Chuẩn chung).
+    - Body lỗi không chứa stack trace, đường dẫn hệ thống, câu lệnh SQL (C-09: Chuẩn chung).
+    - Không assert nguyên văn thông báo lỗi; chỉ yêu cầu chuỗi không rỗng (C-10: quy ước viết test).
+    - Trường thừa trong body bị bỏ qua (C-07: Suy luận), không đổi quyền (Chuẩn chung) và không đổi dữ liệu nghiệp vụ (Tài liệu).
+    - Gọi đúng đường dẫn nhưng sai HTTP method trả `405` (C-06: Suy luận), xem `x-other-methods` ở từng path.
   contact:
     name: Sinh viên 23120031
     url: https://github.com/d1nhnguyen/HW06_23120031
@@ -157,16 +161,16 @@ paths:
       description: |
         Tạo đơn hàng từ giỏ hàng của người dùng trong token (SPEC L129–137, yêu cầu token ở L112).
 
-        Hành vi mong đợi ngoài schema (đều là suy luận, mã quyết định trong ngoặc):
+        Hành vi mong đợi ngoài schema (`SPEC` không viết ra; mã quyết định và mức căn cứ trong ngoặc):
         - Backend tự tính tổng tiền từ giỏ, theo giá sản phẩm trong CSDL; không bao giờ lưu
-          `total_amount` do client gửi (K-01, K-15; SRS L105, L107).
+          `total_amount` do client gửi (K-01: Tài liệu, SRS L105, L107; dùng giá trong CSDL là K-15: Suy luận).
         - Đơn mới ở trạng thái `pending`, gắn với người dùng trong token, `shipping_address`
-          khớp đầu vào (K-07, K-08).
-        - Sau khi thành công giỏ hàng bị xóa; đọc lại bằng `GET /api/cart` (K-09; SRS L108).
-        - Khi thất bại (4xx) không có đơn nào được tạo và giỏ hàng còn nguyên (K-16).
-        - Gửi lặp lần hai gặp giỏ trống nên nhận 400, không tạo đơn trùng (K-10).
-        - Tài khoản admin được gọi như người dùng thường (K-13).
-        - Mã giảm giá nằm ngoài phạm vi endpoint này (K-11).
+          khớp đầu vào (K-07, K-08: Tài liệu).
+        - Sau khi thành công giỏ hàng bị xóa; đọc lại bằng `GET /api/cart` (K-09: Tài liệu, SRS L108).
+        - Khi thất bại (4xx) không có đơn nào được tạo và giỏ hàng còn nguyên (K-16: Chuẩn chung).
+        - Gửi lặp lần hai gặp giỏ trống nên nhận 400, không tạo đơn trùng (K-10: không tạo đơn trùng là Chuẩn chung, mã 400 là Suy luận).
+        - Tài khoản admin được gọi như người dùng thường (K-13: Tài liệu).
+        - Mã giảm giá nằm ngoài phạm vi endpoint này (K-11: quyết định phạm vi).
       security:
         - bearerAuth: []
       requestBody:
@@ -386,12 +390,14 @@ components:
       properties:
         email:
           type: string
-          format: email
           minLength: 1
           maxLength: 254
+          pattern: '^\s*[^\s@]+@[^\s@]+\.[^\s@]+\s*$'
           description: |
             So khớp không phân biệt hoa/thường; khoảng trắng đầu và cuối được cắt trước khi
-            kiểm tra định dạng và so khớp (L-14).
+            kiểm tra định dạng và so khớp (L-14). Vì vậy schema không dùng `format: email`
+            (sẽ loại `" test@eshop.com "`); `pattern` cho phép khoảng trắng ở hai đầu và kiểm
+            dạng `user@domain.tld` ở phần còn lại.
           example: test@domain.com
           x-inferred: true
           x-inferred-reason: "Kiểu chuỗi đọc từ body mẫu (C-11). Định dạng email kiểm ở tầng API (L-13). Giới hạn 254 ký tự (C-12). Cách so khớp (L-14)."
@@ -426,7 +432,7 @@ components:
         trường tối thiểu, trừ các trường bị cấm ở `not`.
       required: [id, name, email, role]
       x-inferred: true
-      x-inferred-reason: "SPEC L32 chỉ ghi 'thông tin user'. Bốn trường tối thiểu theo ORACLE L-01; các trường bị cấm theo L-02 (tinh thần SEC-01, OWASP API3)."
+      x-inferred-reason: "SPEC L32 chỉ ghi 'thông tin user'. Bốn trường tối thiểu theo ORACLE L-01; các trường bị cấm theo L-02 (OWASP API3; tinh thần SEC-01), tên trường lấy từ danh sách cột bảng `users` ở GUIDE L205."
       properties:
         id:
           type: integer
@@ -438,7 +444,10 @@ components:
           type: string
         role:
           type: string
-          description: "`admin` với tài khoản quản trị (SRS L176, L280). Giá trị của tài khoản thường không được tài liệu nêu."
+          enum: [user, admin]
+          description: "`admin` với tài khoản quản trị (SRS L176, L280), `user` với tài khoản thường."
+          x-inferred: true
+          x-inferred-reason: "SPEC không nêu giá trị của `role`. Hai giá trị `user`/`admin` lấy từ GUIDE L205; `admin` còn có ở SRS L176, L280."
       not:
         anyOf:
           - required: [password]
