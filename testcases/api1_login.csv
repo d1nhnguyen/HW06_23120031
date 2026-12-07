@@ -1,0 +1,731 @@
+"#","TC ID","Mã tạm","TC Title","Purpose / Objective","TC Area","Platform / Configuration","Precondition","Procedure / Step","Data","Expected Result","Test Type","Kỹ thuật","Nguồn oracle","Mức căn cứ","Remarks","Người thêm","Nhãn audit","Lý do audit"
+"1","TC-LOGIN-001","TC-LOGIN-G1-01","Kiểm tra đăng nhập thành công khi email và mật khẩu của tài khoản thường đều đúng","FR-02, SPEC mục 1.2: đăng nhập đúng trả `token` và `user`","API-1 Login / email, password","ENV-LOCAL","Đã reset SUT (dữ liệu seed). Không cần tạo dữ liệu.","1. Gửi `POST {{baseUrl}}/api/login`, header `Content-Type: application/json`, body ở cột Data.
+2. Ghi nhận mã trạng thái và body.","`{""email"": ""test@eshop.com"", ""password"": ""Test1234!""}`","[TL] Mã `200` (SPEC L32)
+[TL] `token` là chuỗi JWT gồm ba phần ngăn bởi dấu chấm (SPEC L32, L-01)
+[TL] Có object `user` (SPEC L32)
+[SL] `user` có đủ `id`, `name`, `email`, `role` (L-01)
+[SL] `user.email` = `test@eshop.com` và `user.role` = `""user""` (L-01, L-17)
+[CC] `user` không có `password` (L-02)
+[CC] `user` không có `login_attempts`, `locked_until`, `reset_token` (L-02)","Positive","EP","L-01, L-02, L-17; `LoginSuccess`","TL, CC, SL","Lớp E-V1, P-V1. Gộp hai lớp hợp lệ E-V1 và P-V1 vì cùng một request.","AI","",""
+"2","TC-LOGIN-002","TC-LOGIN-G1-03","Kiểm tra đăng nhập thành công khi email viết hoa toàn bộ so với lúc đăng ký","L-14: email so khớp không phân biệt hoa/thường","API-1 Login / email","ENV-LOCAL","Đã reset SUT. Đăng ký tài khoản riêng R: `POST /api/register` với `{""name"": ""SV G1 ev3"", ""email"": ""sv23120031.g1.ev3.<hậu tố>@example.com"", ""password"": ""Rieng123!""}`, nhận `200`. `<hậu tố>` là dấu thời gian mili giây lúc chạy, khác nhau ở mỗi lần chạy.","1. Gửi `POST {{baseUrl}}/api/login`, header `Content-Type: application/json`, body ở cột Data.
+2. Ghi nhận mã trạng thái và body.","`{""email"": ""SV23120031.G1.EV3.<hậu tố>@EXAMPLE.COM"", ""password"": ""Rieng123!""}`","[SL] Mã `200` và có `token` (L-14)
+[SL] `user.email` bằng email của R khi so sánh không phân biệt hoa/thường (L-14)
+[CC] Mã không phải `500` (C-09)","Positive","EP","L-14","SL, CC","Lớp E-V3.","AI","",""
+"3","TC-LOGIN-003","TC-LOGIN-G1-04","Kiểm tra đăng nhập thành công khi email có khoảng trắng ở đầu và cuối","L-14: khoảng trắng hai đầu của email được cắt trước khi so khớp","API-1 Login / email","ENV-LOCAL","Đã reset SUT. Đăng ký tài khoản riêng R: `POST /api/register` với `{""name"": ""SV G1 ev4"", ""email"": ""sv23120031.g1.ev4.<hậu tố>@example.com"", ""password"": ""Rieng123!""}`, nhận `200`. `<hậu tố>` là dấu thời gian mili giây lúc chạy, khác nhau ở mỗi lần chạy.","1. Gửi `POST {{baseUrl}}/api/login`, header `Content-Type: application/json`, body ở cột Data.
+2. Ghi nhận mã trạng thái và body.","`{""email"": ""  sv23120031.g1.ev4.<hậu tố>@example.com  "", ""password"": ""Rieng123!""}`","[SL] Mã `200` và có `token` (L-14)
+[SL] `user.email` bằng email của R, không có khoảng trắng (L-14)
+[CC] Mã không phải `500` (C-09)","Positive","EP","L-14","SL, CC","Lớp E-V4. Hai khoảng trắng ở mỗi đầu.","AI","",""
+"4","TC-LOGIN-004","TC-LOGIN-G1-05","Kiểm tra đăng nhập bị từ chối khi email đúng định dạng nhưng chưa đăng ký","FR-02; L-03: email không tồn tại trả `401`","API-1 Login / email","ENV-LOCAL","Đã reset SUT. Email trong Data chưa từng được đăng ký. Không dùng tài khoản nào.","1. Gửi `POST {{baseUrl}}/api/login`, header `Content-Type: application/json`, body ở cột Data.
+2. Ghi nhận mã trạng thái và body.","`{""email"": ""sv23120031.g1.ei1.<hậu tố>@example.com"", ""password"": ""Rieng123!""}`","[CC] Mã `401` (L-03)
+[TL] Body không có `token` (SPEC L32: token chỉ trả khi đăng nhập thành công)
+[CC] Mã không phải `500` (C-09)
+[CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)","Negative","EP","L-03, L-12; response `401`","CC, TL","Lớp E-I1. Việc so thông báo với trường hợp sai mật khẩu (L-04) để dành cho lượt G3.","AI","",""
+"5","TC-LOGIN-005","TC-LOGIN-G1-06","Kiểm tra đăng nhập bị từ chối khi email thiếu ký tự `@`","L-13: email sai định dạng bị từ chối ở tầng API bằng `400`","API-1 Login / email","ENV-LOCAL","Đã reset SUT. Đăng ký tài khoản riêng R: `POST /api/register` với `{""name"": ""SV G1 ei2"", ""email"": ""sv23120031.g1.ei2.<hậu tố>@example.com"", ""password"": ""Rieng123!""}`, nhận `200`. `<hậu tố>` là dấu thời gian mili giây lúc chạy, khác nhau ở mỗi lần chạy.","1. Gửi `POST {{baseUrl}}/api/login`, header `Content-Type: application/json`, body ở cột Data.
+2. Ghi nhận mã trạng thái và body.","`{""email"": ""sv23120031.g1.ei2.<hậu tố>example.com"", ""password"": ""Rieng123!""}`","[SL] Mã `400` (L-13)
+[CC] Mã thuộc 4xx: không `2xx`, không `5xx` (C-02, C-09)
+[TL] Body không có `token` (SPEC L32: token chỉ trả khi đăng nhập thành công)
+[CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)","Negative","EP","L-13; response `400`","SL, CC, TL","Lớp E-I2. Email trong Data là email của R bị làm hỏng đúng một chỗ.","AI","",""
+"6","TC-LOGIN-006","TC-LOGIN-G1-07","Kiểm tra đăng nhập bị từ chối khi email thiếu phần tên trước `@`","L-13: email sai định dạng bị từ chối ở tầng API bằng `400`","API-1 Login / email","ENV-LOCAL","Đã reset SUT. Đăng ký tài khoản riêng R: `POST /api/register` với `{""name"": ""SV G1 ei3"", ""email"": ""sv23120031.g1.ei3.<hậu tố>@example.com"", ""password"": ""Rieng123!""}`, nhận `200`. `<hậu tố>` là dấu thời gian mili giây lúc chạy, khác nhau ở mỗi lần chạy.","1. Gửi `POST {{baseUrl}}/api/login`, header `Content-Type: application/json`, body ở cột Data.
+2. Ghi nhận mã trạng thái và body.","`{""email"": ""@example.com"", ""password"": ""Rieng123!""}`","[SL] Mã `400` (L-13)
+[CC] Mã thuộc 4xx: không `2xx`, không `5xx` (C-02, C-09)
+[TL] Body không có `token` (SPEC L32: token chỉ trả khi đăng nhập thành công)
+[CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)","Negative","EP","L-13; response `400`","SL, CC, TL","Lớp E-I3. Email trong Data là email của R bị làm hỏng đúng một chỗ.","AI","",""
+"7","TC-LOGIN-007","TC-LOGIN-G1-08","Kiểm tra đăng nhập bị từ chối khi email thiếu tên miền sau `@`","L-13: email sai định dạng bị từ chối ở tầng API bằng `400`","API-1 Login / email","ENV-LOCAL","Đã reset SUT. Đăng ký tài khoản riêng R: `POST /api/register` với `{""name"": ""SV G1 ei4"", ""email"": ""sv23120031.g1.ei4.<hậu tố>@example.com"", ""password"": ""Rieng123!""}`, nhận `200`. `<hậu tố>` là dấu thời gian mili giây lúc chạy, khác nhau ở mỗi lần chạy.","1. Gửi `POST {{baseUrl}}/api/login`, header `Content-Type: application/json`, body ở cột Data.
+2. Ghi nhận mã trạng thái và body.","`{""email"": ""sv23120031.g1.ei4.<hậu tố>@"", ""password"": ""Rieng123!""}`","[SL] Mã `400` (L-13)
+[CC] Mã thuộc 4xx: không `2xx`, không `5xx` (C-02, C-09)
+[TL] Body không có `token` (SPEC L32: token chỉ trả khi đăng nhập thành công)
+[CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)","Negative","EP","L-13; response `400`","SL, CC, TL","Lớp E-I4. Email trong Data là email của R bị làm hỏng đúng một chỗ.","AI","",""
+"8","TC-LOGIN-008","TC-LOGIN-G1-09","Kiểm tra đăng nhập bị từ chối khi email tên miền không có dấu chấm","L-13: email sai định dạng bị từ chối ở tầng API bằng `400`","API-1 Login / email","ENV-LOCAL","Đã reset SUT. Đăng ký tài khoản riêng R: `POST /api/register` với `{""name"": ""SV G1 ei5"", ""email"": ""sv23120031.g1.ei5.<hậu tố>@example.com"", ""password"": ""Rieng123!""}`, nhận `200`. `<hậu tố>` là dấu thời gian mili giây lúc chạy, khác nhau ở mỗi lần chạy.","1. Gửi `POST {{baseUrl}}/api/login`, header `Content-Type: application/json`, body ở cột Data.
+2. Ghi nhận mã trạng thái và body.","`{""email"": ""sv23120031.g1.ei5.<hậu tố>@example"", ""password"": ""Rieng123!""}`","[SL] Mã `400` (L-13)
+[CC] Mã thuộc 4xx: không `2xx`, không `5xx` (C-02, C-09)
+[TL] Body không có `token` (SPEC L32: token chỉ trả khi đăng nhập thành công)
+[CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)","Negative","EP","L-13; response `400`","SL, CC, TL","Lớp E-I5. Email trong Data là email của R bị làm hỏng đúng một chỗ.","AI","",""
+"9","TC-LOGIN-009","TC-LOGIN-G1-10","Kiểm tra đăng nhập bị từ chối khi email có hai ký tự `@`","L-13: email sai định dạng bị từ chối ở tầng API bằng `400`","API-1 Login / email","ENV-LOCAL","Đã reset SUT. Đăng ký tài khoản riêng R: `POST /api/register` với `{""name"": ""SV G1 ei6"", ""email"": ""sv23120031.g1.ei6.<hậu tố>@example.com"", ""password"": ""Rieng123!""}`, nhận `200`. `<hậu tố>` là dấu thời gian mili giây lúc chạy, khác nhau ở mỗi lần chạy.","1. Gửi `POST {{baseUrl}}/api/login`, header `Content-Type: application/json`, body ở cột Data.
+2. Ghi nhận mã trạng thái và body.","`{""email"": ""sv23120031.g1.ei6.<hậu tố>@@example.com"", ""password"": ""Rieng123!""}`","[SL] Mã `400` (L-13)
+[CC] Mã thuộc 4xx: không `2xx`, không `5xx` (C-02, C-09)
+[TL] Body không có `token` (SPEC L32: token chỉ trả khi đăng nhập thành công)
+[CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)","Negative","EP","L-13; response `400`","SL, CC, TL","Lớp E-I6. Email trong Data là email của R bị làm hỏng đúng một chỗ.","AI","",""
+"10","TC-LOGIN-010","TC-LOGIN-G1-11","Kiểm tra đăng nhập bị từ chối khi email có khoảng trắng ở giữa","L-13: email sai định dạng bị từ chối ở tầng API bằng `400`","API-1 Login / email","ENV-LOCAL","Đã reset SUT. Đăng ký tài khoản riêng R: `POST /api/register` với `{""name"": ""SV G1 ei7"", ""email"": ""sv23120031.g1.ei7.<hậu tố>@example.com"", ""password"": ""Rieng123!""}`, nhận `200`. `<hậu tố>` là dấu thời gian mili giây lúc chạy, khác nhau ở mỗi lần chạy.","1. Gửi `POST {{baseUrl}}/api/login`, header `Content-Type: application/json`, body ở cột Data.
+2. Ghi nhận mã trạng thái và body.","`{""email"": ""sv23120031 g1.ei7.<hậu tố>@example.com"", ""password"": ""Rieng123!""}`","[SL] Mã `400` (L-13)
+[CC] Mã thuộc 4xx: không `2xx`, không `5xx` (C-02, C-09)
+[TL] Body không có `token` (SPEC L32: token chỉ trả khi đăng nhập thành công)
+[CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)","Negative","EP","L-13; response `400`","SL, CC, TL","Lớp E-I7. Email trong Data là email của R bị làm hỏng đúng một chỗ.","AI","",""
+"11","TC-LOGIN-011","TC-LOGIN-G1-12","Kiểm tra đăng nhập bị từ chối khi không gửi trường `email`","L-16: thiếu `email`, `null` hoặc rỗng là lỗi đầu vào, trả `400`","API-1 Login / email","ENV-LOCAL","Đã reset SUT. Đăng ký tài khoản riêng R: `POST /api/register` với `{""name"": ""SV G1 ei8"", ""email"": ""sv23120031.g1.ei8.<hậu tố>@example.com"", ""password"": ""Rieng123!""}`, nhận `200`. `<hậu tố>` là dấu thời gian mili giây lúc chạy, khác nhau ở mỗi lần chạy.","1. Gửi `POST {{baseUrl}}/api/login`, header `Content-Type: application/json`, body ở cột Data.
+2. Ghi nhận mã trạng thái và body.","`{""password"": ""Rieng123!""}`","[CC] Mã `400` (L-16, C-02)
+[TL] Body không có `token` (SPEC L32: token chỉ trả khi đăng nhập thành công)
+[CC] Mã không phải `500` (C-09)
+[CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)","Negative","EP","L-16, C-02; response `400`","CC, TL","Lớp E-I8.","AI","",""
+"12","TC-LOGIN-012","TC-LOGIN-G1-13","Kiểm tra đăng nhập bị từ chối khi `email` là `null`","L-16: thiếu `email`, `null` hoặc rỗng là lỗi đầu vào, trả `400`","API-1 Login / email","ENV-LOCAL","Đã reset SUT. Đăng ký tài khoản riêng R: `POST /api/register` với `{""name"": ""SV G1 ei9"", ""email"": ""sv23120031.g1.ei9.<hậu tố>@example.com"", ""password"": ""Rieng123!""}`, nhận `200`. `<hậu tố>` là dấu thời gian mili giây lúc chạy, khác nhau ở mỗi lần chạy.","1. Gửi `POST {{baseUrl}}/api/login`, header `Content-Type: application/json`, body ở cột Data.
+2. Ghi nhận mã trạng thái và body.","`{""email"": null, ""password"": ""Rieng123!""}`","[CC] Mã `400` (L-16, C-11)
+[TL] Body không có `token` (SPEC L32: token chỉ trả khi đăng nhập thành công)
+[CC] Mã không phải `500` (C-09)
+[CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)","Negative","EP","L-16, C-11; response `400`","CC, TL","Lớp E-I9.","AI","",""
+"13","TC-LOGIN-013","TC-LOGIN-G1-14","Kiểm tra đăng nhập bị từ chối khi `email` là chuỗi rỗng","L-16: thiếu `email`, `null` hoặc rỗng là lỗi đầu vào, trả `400`","API-1 Login / email","ENV-LOCAL","Đã reset SUT. Đăng ký tài khoản riêng R: `POST /api/register` với `{""name"": ""SV G1 ei10"", ""email"": ""sv23120031.g1.ei10.<hậu tố>@example.com"", ""password"": ""Rieng123!""}`, nhận `200`. `<hậu tố>` là dấu thời gian mili giây lúc chạy, khác nhau ở mỗi lần chạy.","1. Gửi `POST {{baseUrl}}/api/login`, header `Content-Type: application/json`, body ở cột Data.
+2. Ghi nhận mã trạng thái và body.","`{""email"": """", ""password"": ""Rieng123!""}`","[CC] Mã `400` (L-16, C-12)
+[TL] Body không có `token` (SPEC L32: token chỉ trả khi đăng nhập thành công)
+[CC] Mã không phải `500` (C-09)
+[CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)","Negative","EP","L-16, C-12; response `400`","CC, TL","Lớp E-I10. C-12 xếp riêng phần ""chuỗi rỗng → 400"" là Suy luận; ở đây theo L-16.","AI","",""
+"14","TC-LOGIN-014","TC-LOGIN-G1-15","Kiểm tra đăng nhập bị từ chối khi `email` chỉ gồm khoảng trắng","L-14 và L-16: cắt khoảng trắng xong còn chuỗi rỗng, trả `400`","API-1 Login / email","ENV-LOCAL","Đã reset SUT. Đăng ký tài khoản riêng R: `POST /api/register` với `{""name"": ""SV G1 ei11"", ""email"": ""sv23120031.g1.ei11.<hậu tố>@example.com"", ""password"": ""Rieng123!""}`, nhận `200`. `<hậu tố>` là dấu thời gian mili giây lúc chạy, khác nhau ở mỗi lần chạy.","1. Gửi `POST {{baseUrl}}/api/login`, header `Content-Type: application/json`, body ở cột Data.
+2. Ghi nhận mã trạng thái và body.","`{""email"": ""   "", ""password"": ""Rieng123!""}`","[SL] Mã `400` (L-14, L-16)
+[CC] Mã thuộc 4xx: không `2xx`, không `5xx` (C-02, C-09)
+[TL] Body không có `token` (SPEC L32: token chỉ trả khi đăng nhập thành công)
+[CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)","Negative","EP","L-14, L-16; response `400`","SL, CC, TL","Lớp E-I11. Ba khoảng trắng.","AI","",""
+"15","TC-LOGIN-015","TC-LOGIN-G1-16","Kiểm tra đăng nhập bị từ chối khi `email` có kiểu số","C-11: `email` phải là chuỗi, sai kiểu trả `400`","API-1 Login / email","ENV-LOCAL","Đã reset SUT. Đăng ký tài khoản riêng R: `POST /api/register` với `{""name"": ""SV G1 ei12"", ""email"": ""sv23120031.g1.ei12.<hậu tố>@example.com"", ""password"": ""Rieng123!""}`, nhận `200`. `<hậu tố>` là dấu thời gian mili giây lúc chạy, khác nhau ở mỗi lần chạy.","1. Gửi `POST {{baseUrl}}/api/login`, header `Content-Type: application/json`, body ở cột Data.
+2. Ghi nhận mã trạng thái và body.","`{""email"": 12345, ""password"": ""Rieng123!""}`","[CC] Mã `400` (C-11)
+[TL] Body không có `token` (SPEC L32: token chỉ trả khi đăng nhập thành công)
+[CC] Mã không phải `500` (C-09)
+[CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)","Negative","EP","C-11; `LoginRequest`, response `400`","CC, TL","Lớp E-I12.","AI","",""
+"16","TC-LOGIN-016","TC-LOGIN-G1-17","Kiểm tra đăng nhập bị từ chối khi `email` có kiểu boolean","C-11: `email` phải là chuỗi, sai kiểu trả `400`","API-1 Login / email","ENV-LOCAL","Đã reset SUT. Đăng ký tài khoản riêng R: `POST /api/register` với `{""name"": ""SV G1 ei13"", ""email"": ""sv23120031.g1.ei13.<hậu tố>@example.com"", ""password"": ""Rieng123!""}`, nhận `200`. `<hậu tố>` là dấu thời gian mili giây lúc chạy, khác nhau ở mỗi lần chạy.","1. Gửi `POST {{baseUrl}}/api/login`, header `Content-Type: application/json`, body ở cột Data.
+2. Ghi nhận mã trạng thái và body.","`{""email"": true, ""password"": ""Rieng123!""}`","[CC] Mã `400` (C-11)
+[TL] Body không có `token` (SPEC L32: token chỉ trả khi đăng nhập thành công)
+[CC] Mã không phải `500` (C-09)
+[CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)","Negative","EP","C-11; `LoginRequest`, response `400`","CC, TL","Lớp E-I13.","AI","",""
+"17","TC-LOGIN-017","TC-LOGIN-G1-18","Kiểm tra đăng nhập bị từ chối khi `email` có kiểu mảng","C-11: `email` phải là chuỗi, sai kiểu trả `400`","API-1 Login / email","ENV-LOCAL","Đã reset SUT. Đăng ký tài khoản riêng R: `POST /api/register` với `{""name"": ""SV G1 ei14"", ""email"": ""sv23120031.g1.ei14.<hậu tố>@example.com"", ""password"": ""Rieng123!""}`, nhận `200`. `<hậu tố>` là dấu thời gian mili giây lúc chạy, khác nhau ở mỗi lần chạy.","1. Gửi `POST {{baseUrl}}/api/login`, header `Content-Type: application/json`, body ở cột Data.
+2. Ghi nhận mã trạng thái và body.","`{""email"": [""<email của R>""], ""password"": ""Rieng123!""}`","[CC] Mã `400` (C-11)
+[TL] Body không có `token` (SPEC L32: token chỉ trả khi đăng nhập thành công)
+[CC] Mã không phải `500` (C-09)
+[CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)","Negative","EP","C-11; `LoginRequest`, response `400`","CC, TL","Lớp E-I14.","AI","",""
+"18","TC-LOGIN-018","TC-LOGIN-G1-19","Kiểm tra đăng nhập bị từ chối khi `email` có kiểu object","C-11: `email` phải là chuỗi, sai kiểu trả `400`","API-1 Login / email","ENV-LOCAL","Đã reset SUT. Đăng ký tài khoản riêng R: `POST /api/register` với `{""name"": ""SV G1 ei15"", ""email"": ""sv23120031.g1.ei15.<hậu tố>@example.com"", ""password"": ""Rieng123!""}`, nhận `200`. `<hậu tố>` là dấu thời gian mili giây lúc chạy, khác nhau ở mỗi lần chạy.","1. Gửi `POST {{baseUrl}}/api/login`, header `Content-Type: application/json`, body ở cột Data.
+2. Ghi nhận mã trạng thái và body.","`{""email"": {""value"": ""<email của R>""}, ""password"": ""Rieng123!""}`","[CC] Mã `400` (C-11)
+[TL] Body không có `token` (SPEC L32: token chỉ trả khi đăng nhập thành công)
+[CC] Mã không phải `500` (C-09)
+[CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)","Negative","EP","C-11; `LoginRequest`, response `400`","CC, TL","Lớp E-I15.","AI","",""
+"19","TC-LOGIN-019","TC-LOGIN-G1-20","Kiểm tra đăng nhập khi email dài 5 ký tự, ngắn nhất còn đúng định dạng","L-13, L-03: `a@b.c` đúng định dạng và chưa đăng ký nên trả `401`, không phải `400`","API-1 Login / email (biên độ dài)","ENV-LOCAL","Đã reset SUT. Email trong Data chưa từng được đăng ký. Không dùng tài khoản nào.","1. Gửi `POST {{baseUrl}}/api/login`, header `Content-Type: application/json`, body ở cột Data.
+2. Ghi nhận mã trạng thái và body.","`{""email"": ""a@b.c"", ""password"": ""Rieng123!""}`","[CC] Mã thuộc 4xx: không `2xx`, không `5xx` (L-03, C-09)
+[SL] Mã đúng `401`, không phải `400` (L-13)
+[TL] Body không có `token` (SPEC L32: token chỉ trả khi đăng nhập thành công)
+[CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)","Boundary","BVA","L-13, L-03","CC, SL, TL","Lớp E-B1. Biên dưới của định dạng: 1 ký tự cho mỗi phần.","AI","",""
+"20","TC-LOGIN-020","TC-LOGIN-G1-21","Kiểm tra đăng nhập bị từ chối khi email dài 4 ký tự, thiếu phần sau dấu chấm","L-13: `a@b.` sai định dạng, trả `400`","API-1 Login / email (biên độ dài)","ENV-LOCAL","Đã reset SUT. Email trong Data chưa từng được đăng ký. Không dùng tài khoản nào.","1. Gửi `POST {{baseUrl}}/api/login`, header `Content-Type: application/json`, body ở cột Data.
+2. Ghi nhận mã trạng thái và body.","`{""email"": ""a@b."", ""password"": ""Rieng123!""}`","[SL] Mã `400` (L-13)
+[CC] Mã thuộc 4xx: không `2xx`, không `5xx` (C-02, C-09)
+[TL] Body không có `token` (SPEC L32: token chỉ trả khi đăng nhập thành công)
+[CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)","Boundary","BVA","L-13; response `400`","SL, CC, TL","Lớp E-B2. Ngay dưới E-B1 một ký tự.","AI","",""
+"21","TC-LOGIN-021","TC-LOGIN-G1-22","Kiểm tra đăng nhập khi email dài đúng 254 ký tự","C-12: 254 ký tự là độ dài tối đa được chấp nhận; email chưa đăng ký nên trả `401`","API-1 Login / email (biên độ dài)","ENV-LOCAL","Đã reset SUT. Email trong Data chưa từng được đăng ký. Không dùng tài khoản nào.","1. Gửi `POST {{baseUrl}}/api/login`, header `Content-Type: application/json`, body ở cột Data.
+2. Ghi nhận mã trạng thái và body.","`email` = `a`×64 + `@` + `b`×63 + `.` + `c`×63 + `.` + `d`×57 + `.com` (254 ký tự); `password` = `""Rieng123!""`","[CC] Mã thuộc 4xx: không `2xx`, không `5xx` (L-03, C-09)
+[SL] Mã đúng `401`, không phải `400` hay `413` (C-12)
+[TL] Body không có `token` (SPEC L32: token chỉ trả khi đăng nhập thành công)
+[CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)","Boundary","BVA","C-12, L-03; `LoginRequest.email.maxLength`","CC, SL, TL","Lớp E-B3.","AI","",""
+"22","TC-LOGIN-022","TC-LOGIN-G1-23","Kiểm tra đăng nhập khi email dài 255 ký tự, vượt ngưỡng một ký tự","C-12: chuỗi quá dài bị từ chối gọn hoặc xử lý ổn định, không gây `500`","API-1 Login / email (biên độ dài)","ENV-LOCAL","Đã reset SUT. Email trong Data chưa từng được đăng ký. Không dùng tài khoản nào.","1. Gửi `POST {{baseUrl}}/api/login`, header `Content-Type: application/json`, body ở cột Data.
+2. Ghi nhận mã trạng thái và body.","`email` = như E-B3 nhưng `d`×58 (255 ký tự); `password` = `""Rieng123!""`","[CC] Mã thuộc tập `{400, 413, 401}` (C-12, L-03)
+[TL] Body không có `token` (SPEC L32: token chỉ trả khi đăng nhập thành công)
+[CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)","Boundary","BVA","C-12; response `400`, `413`","CC, TL","Lớp E-B4. Tập mã theo quyết định duyệt bước 1.","AI","",""
+"23","TC-LOGIN-023","TC-LOGIN-G1-24","Kiểm tra đăng nhập khi email dài 10 000 ký tự","C-12, C-09: chuỗi rất dài không được gây `500`","API-1 Login / email (biên độ dài)","ENV-LOCAL","Đã reset SUT. Email trong Data chưa từng được đăng ký. Không dùng tài khoản nào.","1. Gửi `POST {{baseUrl}}/api/login`, header `Content-Type: application/json`, body ở cột Data.
+2. Ghi nhận mã trạng thái và body.","`email` = `a`×9 990 + `@eshop.com` (10 000 ký tự); `password` = `""Rieng123!""`","[CC] Mã thuộc tập `{400, 413, 401}` (C-12, L-03)
+[TL] Body không có `token` (SPEC L32: token chỉ trả khi đăng nhập thành công)
+[CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)","Boundary","BVA","C-12, C-09; response `400`, `413`","CC, TL","Lớp E-B5. Tập mã theo quyết định duyệt bước 1.","AI","",""
+"24","TC-LOGIN-024","TC-LOGIN-G1-26","Kiểm tra đăng nhập bị từ chối khi mật khẩu chỉ khác hoa/thường so với mật khẩu đúng","L-15: mật khẩu so khớp chính xác, phân biệt hoa/thường, không cắt khoảng trắng","API-1 Login / password","ENV-LOCAL","Đã reset SUT. Đăng ký tài khoản riêng R: `POST /api/register` với `{""name"": ""SV G1 pi2"", ""email"": ""sv23120031.g1.pi2.<hậu tố>@example.com"", ""password"": ""Rieng123!""}`, nhận `200`. `<hậu tố>` là dấu thời gian mili giây lúc chạy, khác nhau ở mỗi lần chạy.","1. Gửi `POST {{baseUrl}}/api/login`, header `Content-Type: application/json`, body ở cột Data.
+2. Ghi nhận mã trạng thái và body.","`{""email"": ""sv23120031.g1.pi2.<hậu tố>@example.com"", ""password"": ""rieng123!""}`","[TL] Không đăng nhập được: mã không thuộc 2xx và body không có `token` (SRS L40–42, L-15)
+[CC] Mã `401` (L-03)
+[CC] Mã không phải `500` (C-09)
+[CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)","Negative","EP","L-15, L-03; response `401`","TL, CC","Lớp P-I2. Mật khẩu đúng của R là `Rieng123!`.","AI","",""
+"25","TC-LOGIN-025","TC-LOGIN-G1-27","Kiểm tra đăng nhập bị từ chối khi mật khẩu là mật khẩu đúng thêm một khoảng trắng ở cuối","L-15: mật khẩu so khớp chính xác, phân biệt hoa/thường, không cắt khoảng trắng","API-1 Login / password","ENV-LOCAL","Đã reset SUT. Đăng ký tài khoản riêng R: `POST /api/register` với `{""name"": ""SV G1 pi3"", ""email"": ""sv23120031.g1.pi3.<hậu tố>@example.com"", ""password"": ""Rieng123!""}`, nhận `200`. `<hậu tố>` là dấu thời gian mili giây lúc chạy, khác nhau ở mỗi lần chạy.","1. Gửi `POST {{baseUrl}}/api/login`, header `Content-Type: application/json`, body ở cột Data.
+2. Ghi nhận mã trạng thái và body.","`{""email"": ""sv23120031.g1.pi3.<hậu tố>@example.com"", ""password"": ""Rieng123! ""}`","[TL] Không đăng nhập được: mã không thuộc 2xx và body không có `token` (SRS L40–42, L-15)
+[CC] Mã `401` (L-03)
+[CC] Mã không phải `500` (C-09)
+[CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)","Negative","EP","L-15, L-03; response `401`","TL, CC","Lớp P-I3. Mật khẩu đúng của R là `Rieng123!`.","AI","",""
+"26","TC-LOGIN-026","TC-LOGIN-G1-28","Kiểm tra đăng nhập bị từ chối khi mật khẩu là mật khẩu đúng thêm một khoảng trắng ở đầu","L-15: mật khẩu so khớp chính xác, phân biệt hoa/thường, không cắt khoảng trắng","API-1 Login / password","ENV-LOCAL","Đã reset SUT. Đăng ký tài khoản riêng R: `POST /api/register` với `{""name"": ""SV G1 pi4"", ""email"": ""sv23120031.g1.pi4.<hậu tố>@example.com"", ""password"": ""Rieng123!""}`, nhận `200`. `<hậu tố>` là dấu thời gian mili giây lúc chạy, khác nhau ở mỗi lần chạy.","1. Gửi `POST {{baseUrl}}/api/login`, header `Content-Type: application/json`, body ở cột Data.
+2. Ghi nhận mã trạng thái và body.","`{""email"": ""sv23120031.g1.pi4.<hậu tố>@example.com"", ""password"": "" Rieng123!""}`","[TL] Không đăng nhập được: mã không thuộc 2xx và body không có `token` (SRS L40–42, L-15)
+[CC] Mã `401` (L-03)
+[CC] Mã không phải `500` (C-09)
+[CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)","Negative","EP","L-15, L-03; response `401`","TL, CC","Lớp P-I4. Mật khẩu đúng của R là `Rieng123!`.","AI","",""
+"27","TC-LOGIN-027","TC-LOGIN-G1-29","Kiểm tra đăng nhập bị từ chối khi mật khẩu là mật khẩu đúng thiếu ký tự cuối","L-15: mật khẩu so khớp chính xác, phân biệt hoa/thường, không cắt khoảng trắng","API-1 Login / password","ENV-LOCAL","Đã reset SUT. Đăng ký tài khoản riêng R: `POST /api/register` với `{""name"": ""SV G1 pi5"", ""email"": ""sv23120031.g1.pi5.<hậu tố>@example.com"", ""password"": ""Rieng123!""}`, nhận `200`. `<hậu tố>` là dấu thời gian mili giây lúc chạy, khác nhau ở mỗi lần chạy.","1. Gửi `POST {{baseUrl}}/api/login`, header `Content-Type: application/json`, body ở cột Data.
+2. Ghi nhận mã trạng thái và body.","`{""email"": ""sv23120031.g1.pi5.<hậu tố>@example.com"", ""password"": ""Rieng123""}`","[TL] Không đăng nhập được: mã không thuộc 2xx và body không có `token` (SRS L40–42, L-15)
+[CC] Mã `401` (L-03)
+[CC] Mã không phải `500` (C-09)
+[CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)","Boundary","BVA","L-15, L-03; response `401`","TL, CC","Lớp P-I5. Mật khẩu đúng của R là `Rieng123!`. Biên n − 1 của độ dài khớp.","AI","",""
+"28","TC-LOGIN-028","TC-LOGIN-G1-30","Kiểm tra đăng nhập bị từ chối khi mật khẩu là mật khẩu đúng thừa một ký tự ở cuối","L-15: mật khẩu so khớp chính xác, phân biệt hoa/thường, không cắt khoảng trắng","API-1 Login / password","ENV-LOCAL","Đã reset SUT. Đăng ký tài khoản riêng R: `POST /api/register` với `{""name"": ""SV G1 pi6"", ""email"": ""sv23120031.g1.pi6.<hậu tố>@example.com"", ""password"": ""Rieng123!""}`, nhận `200`. `<hậu tố>` là dấu thời gian mili giây lúc chạy, khác nhau ở mỗi lần chạy.","1. Gửi `POST {{baseUrl}}/api/login`, header `Content-Type: application/json`, body ở cột Data.
+2. Ghi nhận mã trạng thái và body.","`{""email"": ""sv23120031.g1.pi6.<hậu tố>@example.com"", ""password"": ""Rieng123!!""}`","[TL] Không đăng nhập được: mã không thuộc 2xx và body không có `token` (SRS L40–42, L-15)
+[CC] Mã `401` (L-03)
+[CC] Mã không phải `500` (C-09)
+[CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)","Boundary","BVA","L-15, L-03; response `401`","TL, CC","Lớp P-I6. Mật khẩu đúng của R là `Rieng123!`. Biên n + 1 của độ dài khớp.","AI","",""
+"29","TC-LOGIN-029","TC-LOGIN-G1-31","Kiểm tra đăng nhập trả lỗi sai thông tin khi mật khẩu không đạt quy tắc mật khẩu mạnh","L-15: đăng nhập không kiểm độ mạnh mật khẩu; `abc` chỉ là mật khẩu sai","API-1 Login / password","ENV-LOCAL","Đã reset SUT. Đăng ký tài khoản riêng R: `POST /api/register` với `{""name"": ""SV G1 pi7"", ""email"": ""sv23120031.g1.pi7.<hậu tố>@example.com"", ""password"": ""Rieng123!""}`, nhận `200`. `<hậu tố>` là dấu thời gian mili giây lúc chạy, khác nhau ở mỗi lần chạy.","1. Gửi `POST {{baseUrl}}/api/login`, header `Content-Type: application/json`, body ở cột Data.
+2. Ghi nhận mã trạng thái và body.","`{""email"": ""sv23120031.g1.pi7.<hậu tố>@example.com"", ""password"": ""abc""}`","[TL] Không đăng nhập được: mã không thuộc 2xx và body không có `token` (SRS L40–42, L-15)
+[SL] Mã đúng `401`, không phải `400` (L-15)
+[CC] Mã không phải `500` (C-09)
+[CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)","Negative","EP","L-15, L-03","TL, SL, CC","Lớp P-I7.","AI","",""
+"30","TC-LOGIN-030","TC-LOGIN-G1-33","Kiểm tra đăng nhập bị từ chối khi `password` là `null`","L-16: thiếu `password`, `null` hoặc rỗng là lỗi đầu vào, trả `400`","API-1 Login / password","ENV-LOCAL","Đã reset SUT. Đăng ký tài khoản riêng R: `POST /api/register` với `{""name"": ""SV G1 pi9"", ""email"": ""sv23120031.g1.pi9.<hậu tố>@example.com"", ""password"": ""Rieng123!""}`, nhận `200`. `<hậu tố>` là dấu thời gian mili giây lúc chạy, khác nhau ở mỗi lần chạy.","1. Gửi `POST {{baseUrl}}/api/login`, header `Content-Type: application/json`, body ở cột Data.
+2. Ghi nhận mã trạng thái và body.","`{""email"": ""sv23120031.g1.pi9.<hậu tố>@example.com"", ""password"": null}`","[CC] Mã `400` (L-16, C-11)
+[TL] Body không có `token` (SPEC L32: token chỉ trả khi đăng nhập thành công)
+[CC] Mã không phải `500` (C-09)
+[CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)","Negative","EP","L-16, C-11; response `400`","CC, TL","Lớp P-I9.","AI","",""
+"31","TC-LOGIN-031","TC-LOGIN-G1-34","Kiểm tra đăng nhập bị từ chối khi `password` là chuỗi rỗng","L-16: thiếu `password`, `null` hoặc rỗng là lỗi đầu vào, trả `400`","API-1 Login / password","ENV-LOCAL","Đã reset SUT. Đăng ký tài khoản riêng R: `POST /api/register` với `{""name"": ""SV G1 pi10"", ""email"": ""sv23120031.g1.pi10.<hậu tố>@example.com"", ""password"": ""Rieng123!""}`, nhận `200`. `<hậu tố>` là dấu thời gian mili giây lúc chạy, khác nhau ở mỗi lần chạy.","1. Gửi `POST {{baseUrl}}/api/login`, header `Content-Type: application/json`, body ở cột Data.
+2. Ghi nhận mã trạng thái và body.","`{""email"": ""sv23120031.g1.pi10.<hậu tố>@example.com"", ""password"": """"}`","[CC] Mã `400` (L-16, C-12)
+[TL] Body không có `token` (SPEC L32: token chỉ trả khi đăng nhập thành công)
+[CC] Mã không phải `500` (C-09)
+[CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)","Negative","EP","L-16, C-12; response `400`","CC, TL","Lớp P-I10. Cũng là biên độ dài 0 của `password` (P-B1). C-12 xếp riêng phần ""chuỗi rỗng → 400"" là Suy luận; ở đây theo L-16.","AI","",""
+"32","TC-LOGIN-032","TC-LOGIN-G1-35","Kiểm tra đăng nhập trả lỗi sai thông tin khi `password` chỉ gồm khoảng trắng","L-15: mật khẩu không bị cắt khoảng trắng nên `""   ""` là chuỗi không rỗng, sai mật khẩu","API-1 Login / password","ENV-LOCAL","Đã reset SUT. Đăng ký tài khoản riêng R: `POST /api/register` với `{""name"": ""SV G1 pi11"", ""email"": ""sv23120031.g1.pi11.<hậu tố>@example.com"", ""password"": ""Rieng123!""}`, nhận `200`. `<hậu tố>` là dấu thời gian mili giây lúc chạy, khác nhau ở mỗi lần chạy.","1. Gửi `POST {{baseUrl}}/api/login`, header `Content-Type: application/json`, body ở cột Data.
+2. Ghi nhận mã trạng thái và body.","`{""email"": ""sv23120031.g1.pi11.<hậu tố>@example.com"", ""password"": ""   ""}`","[TL] Không đăng nhập được: mã không thuộc 2xx và body không có `token` (SRS L40–42, L-15)
+[SL] Mã đúng `401`, không phải `400` (L-15; quyết định duyệt bước 1)
+[CC] Mã không phải `500` (C-09)
+[CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)","Negative","EP","L-15, L-16","TL, SL, CC","Lớp P-I11. Ba khoảng trắng.","AI","",""
+"33","TC-LOGIN-033","TC-LOGIN-G1-36","Kiểm tra đăng nhập bị từ chối khi `password` có kiểu số","C-11: `password` phải là chuỗi, sai kiểu trả `400`","API-1 Login / password","ENV-LOCAL","Đã reset SUT. Đăng ký tài khoản riêng R: `POST /api/register` với `{""name"": ""SV G1 pi12"", ""email"": ""sv23120031.g1.pi12.<hậu tố>@example.com"", ""password"": ""Rieng123!""}`, nhận `200`. `<hậu tố>` là dấu thời gian mili giây lúc chạy, khác nhau ở mỗi lần chạy.","1. Gửi `POST {{baseUrl}}/api/login`, header `Content-Type: application/json`, body ở cột Data.
+2. Ghi nhận mã trạng thái và body.","`{""email"": ""sv23120031.g1.pi12.<hậu tố>@example.com"", ""password"": 12345678}`","[CC] Mã `400` (C-11)
+[TL] Body không có `token` (SPEC L32: token chỉ trả khi đăng nhập thành công)
+[CC] Mã không phải `500` (C-09)
+[CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)","Negative","EP","C-11; `LoginRequest`, response `400`","CC, TL","Lớp P-I12.","AI","",""
+"34","TC-LOGIN-034","TC-LOGIN-G1-37","Kiểm tra đăng nhập bị từ chối khi `password` có kiểu boolean","C-11: `password` phải là chuỗi, sai kiểu trả `400`","API-1 Login / password","ENV-LOCAL","Đã reset SUT. Đăng ký tài khoản riêng R: `POST /api/register` với `{""name"": ""SV G1 pi13"", ""email"": ""sv23120031.g1.pi13.<hậu tố>@example.com"", ""password"": ""Rieng123!""}`, nhận `200`. `<hậu tố>` là dấu thời gian mili giây lúc chạy, khác nhau ở mỗi lần chạy.","1. Gửi `POST {{baseUrl}}/api/login`, header `Content-Type: application/json`, body ở cột Data.
+2. Ghi nhận mã trạng thái và body.","`{""email"": ""sv23120031.g1.pi13.<hậu tố>@example.com"", ""password"": true}`","[CC] Mã `400` (C-11)
+[TL] Body không có `token` (SPEC L32: token chỉ trả khi đăng nhập thành công)
+[CC] Mã không phải `500` (C-09)
+[CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)","Negative","EP","C-11; `LoginRequest`, response `400`","CC, TL","Lớp P-I13.","AI","",""
+"35","TC-LOGIN-035","TC-LOGIN-G1-38","Kiểm tra đăng nhập bị từ chối khi `password` có kiểu mảng","C-11: `password` phải là chuỗi, sai kiểu trả `400`","API-1 Login / password","ENV-LOCAL","Đã reset SUT. Đăng ký tài khoản riêng R: `POST /api/register` với `{""name"": ""SV G1 pi14"", ""email"": ""sv23120031.g1.pi14.<hậu tố>@example.com"", ""password"": ""Rieng123!""}`, nhận `200`. `<hậu tố>` là dấu thời gian mili giây lúc chạy, khác nhau ở mỗi lần chạy.","1. Gửi `POST {{baseUrl}}/api/login`, header `Content-Type: application/json`, body ở cột Data.
+2. Ghi nhận mã trạng thái và body.","`{""email"": ""sv23120031.g1.pi14.<hậu tố>@example.com"", ""password"": [""Rieng123!""]}`","[CC] Mã `400` (C-11)
+[TL] Body không có `token` (SPEC L32: token chỉ trả khi đăng nhập thành công)
+[CC] Mã không phải `500` (C-09)
+[CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)","Negative","EP","C-11; `LoginRequest`, response `400`","CC, TL","Lớp P-I14.","AI","",""
+"36","TC-LOGIN-036","TC-LOGIN-G1-39","Kiểm tra đăng nhập bị từ chối khi `password` có kiểu object","C-11: `password` phải là chuỗi, sai kiểu trả `400`","API-1 Login / password","ENV-LOCAL","Đã reset SUT. Đăng ký tài khoản riêng R: `POST /api/register` với `{""name"": ""SV G1 pi15"", ""email"": ""sv23120031.g1.pi15.<hậu tố>@example.com"", ""password"": ""Rieng123!""}`, nhận `200`. `<hậu tố>` là dấu thời gian mili giây lúc chạy, khác nhau ở mỗi lần chạy.","1. Gửi `POST {{baseUrl}}/api/login`, header `Content-Type: application/json`, body ở cột Data.
+2. Ghi nhận mã trạng thái và body.","`{""email"": ""sv23120031.g1.pi15.<hậu tố>@example.com"", ""password"": {""value"": ""Rieng123!""}}`","[CC] Mã `400` (C-11)
+[TL] Body không có `token` (SPEC L32: token chỉ trả khi đăng nhập thành công)
+[CC] Mã không phải `500` (C-09)
+[CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)","Negative","EP","C-11; `LoginRequest`, response `400`","CC, TL","Lớp P-I15.","AI","",""
+"37","TC-LOGIN-037","TC-LOGIN-G1-40","Kiểm tra đăng nhập trả lỗi sai thông tin khi mật khẩu dài 1 ký tự","L-16, L-15: chuỗi 1 ký tự không rỗng nên là mật khẩu sai, không phải lỗi đầu vào","API-1 Login / password (biên độ dài)","ENV-LOCAL","Đã reset SUT. Đăng ký tài khoản riêng R: `POST /api/register` với `{""name"": ""SV G1 pb2"", ""email"": ""sv23120031.g1.pb2.<hậu tố>@example.com"", ""password"": ""Rieng123!""}`, nhận `200`. `<hậu tố>` là dấu thời gian mili giây lúc chạy, khác nhau ở mỗi lần chạy.","1. Gửi `POST {{baseUrl}}/api/login`, header `Content-Type: application/json`, body ở cột Data.
+2. Ghi nhận mã trạng thái và body.","`{""email"": ""sv23120031.g1.pb2.<hậu tố>@example.com"", ""password"": ""a""}`","[TL] Không đăng nhập được: mã không thuộc 2xx và body không có `token` (SRS L40–42, L-15)
+[SL] Mã đúng `401`, không phải `400` (L-15, L-16)
+[CC] Mã không phải `500` (C-09)
+[CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)","Boundary","BVA","L-15, L-16","TL, SL, CC","Lớp P-B2. Ngay trên biên 0 (P-I10).","AI","",""
+"38","TC-LOGIN-038","TC-LOGIN-G1-41","Kiểm tra đăng nhập trả lỗi sai thông tin khi mật khẩu dài đúng 128 ký tự","C-12: 128 ký tự là độ dài tối đa được chấp nhận; chuỗi này sai mật khẩu nên trả `401`","API-1 Login / password (biên độ dài)","ENV-LOCAL","Đã reset SUT. Đăng ký tài khoản riêng R: `POST /api/register` với `{""name"": ""SV G1 pb3"", ""email"": ""sv23120031.g1.pb3.<hậu tố>@example.com"", ""password"": ""Rieng123!""}`, nhận `200`. `<hậu tố>` là dấu thời gian mili giây lúc chạy, khác nhau ở mỗi lần chạy.","1. Gửi `POST {{baseUrl}}/api/login`, header `Content-Type: application/json`, body ở cột Data.
+2. Ghi nhận mã trạng thái và body.","`email` = email của R; `password` = `Aa1!`×32 (128 ký tự)","[TL] Không đăng nhập được: mã không thuộc 2xx và body không có `token` (SRS L40–42, L-15)
+[SL] Mã đúng `401`, không phải `400` hay `413` (C-12)
+[CC] Mã không phải `500` (C-09)
+[CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)","Boundary","BVA","C-12, L-03; `LoginRequest.password.maxLength`","TL, SL, CC","Lớp P-B3.","AI","",""
+"39","TC-LOGIN-039","TC-LOGIN-G1-42","Kiểm tra đăng nhập khi mật khẩu dài 129 ký tự, vượt ngưỡng một ký tự","C-12: chuỗi quá dài bị từ chối gọn hoặc xử lý ổn định, không gây `500`","API-1 Login / password (biên độ dài)","ENV-LOCAL","Đã reset SUT. Đăng ký tài khoản riêng R: `POST /api/register` với `{""name"": ""SV G1 pb4"", ""email"": ""sv23120031.g1.pb4.<hậu tố>@example.com"", ""password"": ""Rieng123!""}`, nhận `200`. `<hậu tố>` là dấu thời gian mili giây lúc chạy, khác nhau ở mỗi lần chạy.","1. Gửi `POST {{baseUrl}}/api/login`, header `Content-Type: application/json`, body ở cột Data.
+2. Ghi nhận mã trạng thái và body.","`email` = email của R; `password` = `Aa1!`×32 + `x` (129 ký tự)","[TL] Không đăng nhập được: mã không thuộc 2xx và body không có `token` (SRS L40–42, L-15)
+[CC] Mã thuộc tập `{400, 413, 401}` (C-12, L-03)
+[CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)","Boundary","BVA","C-12; response `400`, `413`, `401`","TL, CC","Lớp P-B4. Tập mã theo quyết định duyệt bước 1.","AI","",""
+"40","TC-LOGIN-040","TC-LOGIN-G1-43","Kiểm tra đăng nhập khi mật khẩu dài 10 000 ký tự","C-12, C-09: chuỗi rất dài không được gây `500`","API-1 Login / password (biên độ dài)","ENV-LOCAL","Đã reset SUT. Đăng ký tài khoản riêng R: `POST /api/register` với `{""name"": ""SV G1 pb5"", ""email"": ""sv23120031.g1.pb5.<hậu tố>@example.com"", ""password"": ""Rieng123!""}`, nhận `200`. `<hậu tố>` là dấu thời gian mili giây lúc chạy, khác nhau ở mỗi lần chạy.","1. Gửi `POST {{baseUrl}}/api/login`, header `Content-Type: application/json`, body ở cột Data.
+2. Ghi nhận mã trạng thái và body.","`email` = email của R; `password` = `Aa1!`×2 500 (10 000 ký tự)","[TL] Không đăng nhập được: mã không thuộc 2xx và body không có `token` (SRS L40–42, L-15)
+[CC] Mã thuộc tập `{400, 413, 401}` (C-12, L-03)
+[CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)","Boundary","BVA","C-12, C-09; response `400`, `413`, `401`","TL, CC","Lớp P-B5. Tập mã theo quyết định duyệt bước 1.","AI","",""
+"41","TC-LOGIN-041","TC-LOGIN-G2-01","Kiểm tra tài khoản vẫn ở trạng thái bình thường sau một lần đăng nhập đúng","A1: đăng nhập đúng ở S0 trả token và không làm tăng bộ đếm","API-1 Login / khóa tài khoản","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test (bước [SETUP]).","B1. [SETUP] Đăng ký R
+B2. DUNG(R)
+B3. SAI(R)
+B4. SAI(R)
+B5. DUNG(R)","R","B1 [SETUP] `200`
+B2 [TL] `200`, có `token` (SPEC L32)
+B3, B4 [CC] `401` (L-03); [TL] không có token
+B5 [TL] `200`, có `token`: hai lần sai sau một lần đúng chưa đủ để khóa (SRS L42)
+Mọi bước: [CC] mã không phải `500` (C-09)","State transition","Chuyển trạng thái","L-01, L-06; SRS L42","TL, CC","Ô A1.","AI","",""
+"42","TC-LOGIN-042","TC-LOGIN-G2-02","Kiểm tra đăng nhập đúng vẫn thành công sau một lần đăng nhập sai","A2: một lần sai trả `401` và chưa khóa tài khoản","API-1 Login / khóa tài khoản","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test (bước [SETUP]).","B1. [SETUP] Đăng ký R
+B2. SAI(R)
+B3. DUNG(R)","R","B1 [SETUP] `200`
+B2 [CC] `401` (L-03); [TL] không có token
+B3 [TL] `200`, có `token`: một lần sai chưa khóa (SRS L42, L-06)
+Mọi bước: [CC] mã không phải `500` (C-09)","State transition","Chuyển trạng thái","L-03, L-06; SRS L41–42","CC, TL","Ô A2, B1.","AI","",""
+"43","TC-LOGIN-043","TC-LOGIN-G2-03","Kiểm tra bộ đếm về 0 khi đăng nhập đúng sau một lần sai","B1: đăng nhập đúng ở S1 đưa bộ đếm về 0 (chữ ""liên tiếp"")","API-1 Login / khóa tài khoản","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test (bước [SETUP]).","B1. [SETUP] Đăng ký R
+B2. [SETUP] SAI(R)
+B3. DUNG(R)
+B4. SAI(R)
+B5. SAI(R)
+B6. DUNG(R)","R","B1 [SETUP] `200`
+B2 [SETUP] `401`, không có token
+B3 [TL] `200`, có `token`
+B4, B5 [CC] `401`; [TL] không có token
+B6 [TL] `200`, có `token`: tổng cộng 3 lần sai nhưng không liên tiếp nên không khóa (SRS L42, L-10)
+Mọi bước: [CC] mã không phải `500` (C-09)","State transition","Chuyển trạng thái","L-10; SRS L42","TL, CC","Ô B1, A2, B2.","AI","",""
+"44","TC-LOGIN-044","TC-LOGIN-G2-04","Kiểm tra đăng nhập đúng vẫn thành công sau hai lần đăng nhập sai liên tiếp","B2, C1: lần sai thứ hai trả `401` và chưa khóa; đăng nhập đúng ở S2 thành công","API-1 Login / khóa tài khoản","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test (bước [SETUP]).","B1. [SETUP] Đăng ký R
+B2. [SETUP] SAI(R)
+B3. SAI(R)
+B4. DUNG(R)","R","B1 [SETUP] `200`
+B2 [SETUP] `401`, không có token
+B3 [CC] `401` (L-03); [TL] không có token
+B4 [TL] `200`, có `token`: hai lần sai chưa khóa, mỗi lần sai chỉ tăng bộ đếm đúng 1 (SRS L41–42, L-06)
+Mọi bước: [CC] mã không phải `500` (C-09)","State transition","Chuyển trạng thái","L-06; SRS L41–42","CC, TL","Ô B2, C1.","AI","",""
+"45","TC-LOGIN-045","TC-LOGIN-G2-05","Kiểm tra bộ đếm về 0 khi đăng nhập đúng sau hai lần sai","C1: đăng nhập đúng ở S2 đưa bộ đếm về 0","API-1 Login / khóa tài khoản","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test (bước [SETUP]).","B1. [SETUP] Đăng ký R
+B2. [SETUP] SAI(R)
+B3. [SETUP] SAI(R)
+B4. DUNG(R)
+B5. SAI(R)
+B6. SAI(R)
+B7. DUNG(R)","R","B1 [SETUP] `200`
+B2, B3 [SETUP] `401`, không có token
+B4 [TL] `200`, có `token`
+B5, B6 [CC] `401`; [TL] không có token
+B7 [TL] `200`, có `token`: 4 lần sai nhưng không quá 2 lần liên tiếp nên không khóa (SRS L42, L-10)
+Mọi bước: [CC] mã không phải `500` (C-09)","State transition","Chuyển trạng thái","L-10; SRS L42","TL, CC","Ô C1, A2, B2.","AI","",""
+"46","TC-LOGIN-046","TC-LOGIN-G2-06","Kiểm tra tài khoản bị khóa ngay sau lần đăng nhập sai thứ ba liên tiếp","C2 và biên thời gian 0 s: lần sai thứ 3 đưa tài khoản sang trạng thái khóa; mật khẩu đúng gửi ngay sau đó bị từ chối","API-1 Login / khóa tài khoản","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test (bước [SETUP]).","B1. [SETUP] Đăng ký R
+B2. [SETUP] SAI(R)
+B3. [SETUP] SAI(R)
+B4. SAI(R)
+B5. DUNG(R), gửi ngay","R","B1 [SETUP] `200`
+B2, B3 [SETUP] `401`, không có token
+B4 [TL] bị từ chối (SRS L42); [SL] mã thuộc `{401, 423, 429}` (L-06)
+B5 [TL] bị từ chối: tài khoản đã khóa sau 3 lần sai liên tiếp (SRS L42, L-06, L-07); [SL] mã thuộc `{423, 429}` (L-05)
+Mọi bước: [CC] mã không phải `500` (C-09)","Boundary","Chuyển trạng thái; BVA thời gian (0 s)","L-05, L-06, L-07, L-11; SRS L42","TL, SL","Ô C2, D1; T-B1.","AI","",""
+"47","TC-LOGIN-047","TC-LOGIN-G2-07","Kiểm tra request thiếu `password` không làm tăng bộ đếm ở trạng thái bình thường","A3: lỗi đầu vào ở S0 trả `400` và không tính là một lần đăng nhập sai","API-1 Login / khóa tài khoản","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test (bước [SETUP]).","B1. [SETUP] Đăng ký R
+B2. LOI400(R): không gửi trường `password`
+B3. SAI(R)
+B4. SAI(R)
+B5. DUNG(R)","R","B1 [SETUP] `200`
+B2 [CC] `400` (L-16); [TL] không có token
+B3, B4 [CC] `401`; [TL] không có token
+B5 [SL] `200`, có `token`: request `400` không được tính vào bộ đếm (L-16)
+Mọi bước: [CC] mã không phải `500` (C-09)","State transition","Chuyển trạng thái","L-16","CC, TL, SL","Ô A3.","AI","",""
+"48","TC-LOGIN-048","TC-LOGIN-G2-08","Kiểm tra request có `password` là `null` không làm tăng bộ đếm sau một lần sai","B3: lỗi đầu vào ở S1 trả `400` và không tính là một lần đăng nhập sai","API-1 Login / khóa tài khoản","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test (bước [SETUP]).","B1. [SETUP] Đăng ký R
+B2. [SETUP] SAI(R)
+B3. LOI400(R): `password` = `null`
+B4. SAI(R)
+B5. DUNG(R)","R","B1 [SETUP] `200`
+B2 [SETUP] `401`, không có token
+B3 [CC] `400` (L-16); [TL] không có token
+B4 [CC] `401`; [TL] không có token
+B5 [SL] `200`, có `token`: request `400` không được tính vào bộ đếm (L-16)
+Mọi bước: [CC] mã không phải `500` (C-09)","State transition","Chuyển trạng thái","L-16","CC, TL, SL","Ô B3.","AI","",""
+"49","TC-LOGIN-049","TC-LOGIN-G2-09","Kiểm tra request có `password` rỗng không làm khóa tài khoản sau hai lần sai","C3: lỗi đầu vào ở S2 trả `400` và không tính là lần sai thứ ba","API-1 Login / khóa tài khoản","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test (bước [SETUP]).","B1. [SETUP] Đăng ký R
+B2. [SETUP] SAI(R)
+B3. [SETUP] SAI(R)
+B4. LOI400(R): `password` = `""""`
+B5. DUNG(R)","R","B1 [SETUP] `200`
+B2, B3 [SETUP] `401`, không có token
+B4 [CC] `400` (L-16); [TL] không có token
+B5 [SL] `200`, có `token`: request `400` không được tính là lần sai thứ ba (L-16)
+Mọi bước: [CC] mã không phải `500` (C-09)","State transition","Chuyển trạng thái","L-16","CC, TL, SL","Ô C3.","AI","",""
+"50","TC-LOGIN-050","TC-LOGIN-G2-10","Kiểm tra tài khoản không bị ảnh hưởng khi một tài khoản khác bị khóa","A4: bộ đếm gắn theo từng tài khoản; khóa tài khoản Q không khóa tài khoản R","API-1 Login / khóa tài khoản","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R và Q, đăng ký trong chính test (bước [SETUP]).","B1. [SETUP] Đăng ký R
+B2. [SETUP] Đăng ký Q
+B3. SAI(Q)
+B4. SAI(Q)
+B5. SAI(Q)
+B6. DUNG(R)","R, Q","B1, B2 [SETUP] `200`
+B3, B4 [SETUP] `401`, không có token
+B5 [SETUP] bị từ chối, mã thuộc `{401, 423, 429}`
+B6 [TL] `200`, có `token` của R (SRS L42 ""tài khoản bị tạm khóa"", L-12)
+Mọi bước: [CC] mã không phải `500` (C-09)","State transition","Chuyển trạng thái","L-12; SRS L42","TL","Ô A4.","AI","",""
+"51","TC-LOGIN-051","TC-LOGIN-G2-11","Kiểm tra bộ đếm của tài khoản không tăng khi đăng nhập sai bằng email không tồn tại","B4: ba lần đăng nhập sai với email không tồn tại không cộng vào bộ đếm của R đang ở S1","API-1 Login / khóa tài khoản","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test (bước [SETUP]).","B1. [SETUP] Đăng ký R
+B2. [SETUP] SAI(R)
+B3. SAI(X) với email không tồn tại
+B4. SAI(X)
+B5. SAI(X)
+B6. SAI(R)
+B7. DUNG(R)","R; X = `sv23120031.g2.khongco.<hậu tố>@example.com`, chưa đăng ký","B1 [SETUP] `200`
+B2 [SETUP] `401`, không có token
+B3, B4, B5 [CC] `401` (L-03, L-12); [TL] không có token
+B6 [CC] `401`; [TL] không có token
+B7 [TL] `200`, có `token`: R mới sai 2 lần nên chưa khóa (L-12)
+Mọi bước: [CC] mã không phải `500` (C-09)","State transition","Chuyển trạng thái","L-12, L-03","CC, TL","Ô B4.","AI","",""
+"52","TC-LOGIN-052","TC-LOGIN-G2-12","Kiểm tra tài khoản đã sai hai lần không bị khóa bởi lần đăng nhập sai trên tài khoản khác","C4: lần sai trên tài khoản Q không phải là lần sai thứ ba của R","API-1 Login / khóa tài khoản","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R và Q, đăng ký trong chính test (bước [SETUP]).","B1. [SETUP] Đăng ký R
+B2. [SETUP] Đăng ký Q
+B3. [SETUP] SAI(R)
+B4. [SETUP] SAI(R)
+B5. SAI(Q)
+B6. DUNG(R)","R, Q","B1, B2 [SETUP] `200`
+B3, B4 [SETUP] `401`, không có token
+B5 [CC] `401`; [TL] không có token
+B6 [TL] `200`, có `token` của R (L-12)
+Mọi bước: [CC] mã không phải `500` (C-09)","State transition","Chuyển trạng thái","L-12","CC, TL","Ô C4.","AI","",""
+"53","TC-LOGIN-053","TC-LOGIN-G2-13","Kiểm tra tài khoản vẫn khóa khi gửi mật khẩu đúng nhiều lần trong lúc khóa","D1: mật khẩu đúng gửi trong lúc khóa bị từ chối, không cấp token và không mở khóa","API-1 Login / khóa tài khoản","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test (bước [SETUP]).","B1. [SETUP] Đăng ký R
+B2. [SETUP] SAI(R)
+B3. [SETUP] SAI(R)
+B4. [SETUP] SAI(R)
+B5. DUNG(R), gửi ngay
+B6. DUNG(R), gửi ngay","R","B1 [SETUP] `200`
+B2, B3 [SETUP] `401`, không có token
+B4 [SETUP] bị từ chối, mã thuộc `{401, 423, 429}`
+B5 [TL] bị từ chối (L-07); [SL] mã thuộc `{423, 429}` (L-05)
+B6 [TL] bị từ chối: request đúng ở B5 không mở khóa (L-07); [SL] mã thuộc `{423, 429}`
+Mọi bước: [CC] mã không phải `500` (C-09)","State transition","Chuyển trạng thái","L-05, L-07","TL, SL","Ô D1.","AI","",""
+"54","TC-LOGIN-054","TC-LOGIN-G2-14","Kiểm tra đăng nhập sai trong lúc khóa bị chặn và tài khoản vẫn khóa","D2: mật khẩu sai gửi trong lúc khóa bị chặn; tài khoản vẫn ở trạng thái khóa","API-1 Login / khóa tài khoản","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test (bước [SETUP]).","B1. [SETUP] Đăng ký R
+B2. [SETUP] SAI(R)
+B3. [SETUP] SAI(R)
+B4. [SETUP] SAI(R)
+B5. SAI(R), gửi ngay
+B6. DUNG(R), gửi ngay","R","B1 [SETUP] `200`
+B2, B3 [SETUP] `401`, không có token
+B4 [SETUP] bị từ chối, mã thuộc `{401, 423, 429}`
+B5 [TL] bị từ chối (L-08); [SL] mã thuộc `{423, 429}` (L-05)
+B6 [TL] bị từ chối: tài khoản vẫn khóa (L-07)
+Mọi bước: [CC] mã không phải `500` (C-09)","State transition","Chuyển trạng thái","L-05, L-07, L-08","TL, SL","Ô D2.","AI","",""
+"55","TC-LOGIN-055","TC-LOGIN-G2-15","Kiểm tra đăng nhập sai trong lúc khóa không gia hạn thời gian khóa","D2: lần sai gửi ở giây thứ 10 không dời thời điểm mở khóa; giây thứ 32 tính từ lần sai thứ 3 đã đăng nhập được","API-1 Login / khóa tài khoản","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test (bước [SETUP]).","B1. [SETUP] Đăng ký R
+B2. [SETUP] SAI(R)
+B3. [SETUP] SAI(R)
+B4. [SETUP] SAI(R)
+B5. Chờ tới 10 s kể từ response của B4, rồi SAI(R)
+B6. Chờ tới 32 s kể từ response của B4, rồi DUNG(R)","R","B1 [SETUP] `200`
+B2, B3 [SETUP] `401`, không có token
+B4 [SETUP] bị từ chối, mã thuộc `{401, 423, 429}`
+B5 [TL] bị từ chối (L-08)
+B6 [SL] `200`, có `token`: thời gian khóa không bị gia hạn (L-08)
+Mọi bước: [CC] mã không phải `500` (C-09)","State transition","Chuyển trạng thái","L-08, L-11","TL, SL","Ô D2, D5. **Chậm**: chờ 32 s.","AI","",""
+"56","TC-LOGIN-056","TC-LOGIN-G2-16","Kiểm tra request thiếu `password` trong lúc khóa không cấp token và không mở khóa","D3: lỗi đầu vào gửi trong lúc khóa bị từ chối; tài khoản vẫn khóa","API-1 Login / khóa tài khoản","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test (bước [SETUP]).","B1. [SETUP] Đăng ký R
+B2. [SETUP] SAI(R)
+B3. [SETUP] SAI(R)
+B4. [SETUP] SAI(R)
+B5. LOI400(R): không gửi trường `password`, gửi ngay
+B6. DUNG(R), gửi ngay","R","B1 [SETUP] `200`
+B2, B3 [SETUP] `401`, không có token
+B4 [SETUP] bị từ chối, mã thuộc `{401, 423, 429}`
+B5 [TL] bị từ chối; [SL] mã thuộc `{400, 423, 429}` (L-16, L-05; quyết định duyệt bước 1)
+B6 [TL] bị từ chối: tài khoản vẫn khóa (L-07)
+Mọi bước: [CC] mã không phải `500` (C-09)","State transition","Chuyển trạng thái","L-05, L-07, L-16","TL, SL","Ô D3.","AI","",""
+"57","TC-LOGIN-057","TC-LOGIN-G2-17","Kiểm tra tài khoản đang khóa không được mở bởi hoạt động trên tài khoản khác","D4: đăng nhập trên tài khoản Q không ảnh hưởng tới khóa của R, và khóa của R không ảnh hưởng tới Q","API-1 Login / khóa tài khoản","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R và Q, đăng ký trong chính test (bước [SETUP]).","B1. [SETUP] Đăng ký R
+B2. [SETUP] Đăng ký Q
+B3. [SETUP] SAI(R)
+B4. [SETUP] SAI(R)
+B5. [SETUP] SAI(R)
+B6. DUNG(Q), gửi ngay
+B7. DUNG(R), gửi ngay","R, Q","B1, B2 [SETUP] `200`
+B3, B4 [SETUP] `401`, không có token
+B5 [SETUP] bị từ chối, mã thuộc `{401, 423, 429}`
+B6 [TL] `200`, có `token` của Q: khóa của R không lan sang Q (L-12)
+B7 [TL] bị từ chối: R vẫn khóa (L-07, L-12)
+Mọi bước: [CC] mã không phải `500` (C-09)","State transition","Chuyển trạng thái","L-07, L-12","TL","Ô D4.","AI","",""
+"58","TC-LOGIN-058","TC-LOGIN-G2-18","Kiểm tra tài khoản còn khóa ở giây thứ 28 kể từ lần sai thứ ba","Biên thời gian 28 s (dưới ngưỡng 30 s): mật khẩu đúng vẫn bị từ chối","API-1 Login / khóa tài khoản","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test (bước [SETUP]).","B1. [SETUP] Đăng ký R
+B2. [SETUP] SAI(R)
+B3. [SETUP] SAI(R)
+B4. [SETUP] SAI(R)
+B5. Chờ tới 28 s kể từ response của B4, rồi DUNG(R)","R","B1 [SETUP] `200`
+B2, B3 [SETUP] `401`, không có token
+B4 [SETUP] bị từ chối, mã thuộc `{401, 423, 429}`
+B5 [TL] bị từ chối: chưa đủ 30 giây (SRS L42, L-11); [SL] mã thuộc `{423, 429}` (L-05)
+Mọi bước: [CC] mã không phải `500` (C-09)","Boundary","Chuyển trạng thái; BVA thời gian (28 s)","L-05, L-07, L-11; SRS L42","TL, SL","Ô D1; T-B2. **Chậm**: chờ 28 s.","AI","",""
+"59","TC-LOGIN-059","TC-LOGIN-G2-19","Kiểm tra tài khoản được mở khóa ở giây thứ 32 kể từ lần sai thứ ba","D5 và biên thời gian 32 s (trên ngưỡng 30 s): mật khẩu đúng đăng nhập được","API-1 Login / khóa tài khoản","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test (bước [SETUP]).","B1. [SETUP] Đăng ký R
+B2. [SETUP] SAI(R)
+B3. [SETUP] SAI(R)
+B4. [SETUP] SAI(R)
+B5. Chờ tới 32 s kể từ response của B4, rồi DUNG(R)","R","B1 [SETUP] `200`
+B2, B3 [SETUP] `401`, không có token
+B4 [SETUP] bị từ chối, mã thuộc `{401, 423, 429}`
+B5 [TL] `200`, có `token`: khóa chỉ kéo dài 30 giây (SRS L42, L-11)
+Mọi bước: [CC] mã không phải `500` (C-09)","Boundary","Chuyển trạng thái; BVA thời gian (32 s)","L-11; SRS L42","TL","Ô D5; T-B4. **Chậm**: chờ 32 s.","AI","",""
+"60","TC-LOGIN-060","TC-LOGIN-G2-20","Kiểm tra bộ đếm về 0 sau khi hết thời gian khóa","D5: sau khi mở khóa, hai lần sai tiếp theo không khóa lại tài khoản","API-1 Login / khóa tài khoản","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test (bước [SETUP]).","B1. [SETUP] Đăng ký R
+B2. [SETUP] SAI(R)
+B3. [SETUP] SAI(R)
+B4. [SETUP] SAI(R)
+B5. Chờ tới 32 s kể từ response của B4, rồi SAI(R)
+B6. SAI(R)
+B7. DUNG(R)","R","B1 [SETUP] `200`
+B2, B3 [SETUP] `401`, không có token
+B4 [SETUP] bị từ chối, mã thuộc `{401, 423, 429}`
+B5 [SL] `401` (không phải mã khóa): bộ đếm đã về 0 (L-09); [TL] không có token
+B6 [SL] `401` (không phải mã khóa) (L-09); [TL] không có token
+B7 [SL] `200`, có `token`: hai lần sai sau khi mở khóa chưa đủ để khóa lại (L-09)
+Mọi bước: [CC] mã không phải `500` (C-09)","State transition","Chuyển trạng thái","L-09, L-11","SL, TL","Ô D5, A2, B2. **Chậm**: chờ 32 s.","AI","",""
+"61","TC-LOGIN-061","TC-LOGIN-G2-21","Kiểm tra tài khoản bị khóa lại khi sai ba lần liên tiếp sau khi đã được mở khóa","Vòng S0 → SK → S0 → SK: cơ chế khóa vẫn hoạt động sau một chu kỳ khóa và mở","API-1 Login / khóa tài khoản","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test (bước [SETUP]).","B1. [SETUP] Đăng ký R
+B2. [SETUP] SAI(R)
+B3. [SETUP] SAI(R)
+B4. [SETUP] SAI(R)
+B5. Chờ tới 32 s kể từ response của B4, rồi SAI(R)
+B6. SAI(R)
+B7. SAI(R)
+B8. DUNG(R), gửi ngay","R","B1 [SETUP] `200`
+B2, B3 [SETUP] `401`, không có token
+B4 [SETUP] bị từ chối, mã thuộc `{401, 423, 429}`
+B5, B6, B7 [TL] bị từ chối
+B8 [TL] bị từ chối: ba lần sai liên tiếp sau khi mở khóa lại khóa tài khoản (SRS L42)
+Mọi bước: [CC] mã không phải `500` (C-09)","State transition","Chuyển trạng thái","L-06, L-11; SRS L42","TL","Ô D5, C2. **Chậm**: chờ 32 s. Kết quả ở B8 đúng với cả hai cách đọc L-09 (bộ đếm về 0 hay giữ nguyên).","AI","",""
+"62","TC-LOGIN-062","TC-LOGIN-G3-01","Kiểm tra response đăng nhập thành công không chứa mật khẩu ở bất kỳ dạng nào","SEC-01 (gián tiếp), L-02: response không lộ mật khẩu nguyên văn, mật khẩu băm hay trường nội bộ của tài khoản","API-1 Login / bảo mật","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test.","B1. [SETUP] Đăng ký R với mật khẩu `Zq9!G3mk01`
+B2. `POST /api/login` với body ở cột Data","`{""email"": ""<R>"", ""password"": ""Zq9!G3mk01""}`","B1 [SETUP] `200`
+B2 [TL] `200`, có `token` (SPEC L32)
+B2 [TL] Chuỗi `Zq9!G3mk01` không xuất hiện ở bất kỳ đâu trong body (SRS L278)
+B2 [CC] Không có khóa `password` ở bất kỳ cấp nào của body (L-02)
+B2 [CC] Trong `user` không có giá trị dạng băm: bắt đầu bằng `$2a$`, `$2b$`, `$2y$`, `$argon2`, hoặc chuỗi hex dài 32, 40 hay 64 ký tự (L-02)
+B2 [CC] `user` không có `login_attempts`, `locked_until`, `reset_token` (L-02; tên cột theo GUIDE L205)","Security","Bảo mật: SEC-01, OWASP API3 (lộ thuộc tính)","L-02, C-08; `LoginUser`","TL, CC","Mật khẩu riêng, đạt FR-01, đủ đặc biệt để tìm trong body không bị trùng ngẫu nhiên.","AI","",""
+"63","TC-LOGIN-063","TC-LOGIN-G3-02","Kiểm tra response lỗi không lặp lại mật khẩu client vừa gửi","SEC-01 (gián tiếp): body lỗi của lần đăng nhập sai không phản chiếu mật khẩu","API-1 Login / bảo mật","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test.","B1. [SETUP] Đăng ký R
+B2. `POST /api/login` với body ở cột Data","`{""email"": ""<R>"", ""password"": ""Sai!G3echo77""}`","B1 [SETUP] `200`
+B2 [CC] `401` (L-03); [TL] không có token
+B2 [SL] Chuỗi `Sai!G3echo77` không xuất hiện trong body lỗi
+B2 [CC] Mã không phải `500`; body không chứa `SQLITE_`, `syntax error`, `node_modules`, `.js:` hay dòng bắt đầu bằng `at ` (C-09)","Security","Bảo mật: SEC-01","L-02, L-03, C-09","CC, TL, SL","Oracle không có quyết định riêng về phản chiếu mật khẩu trong lỗi, nên assertion chính ở mức Suy luận.","AI","",""
+"64","TC-LOGIN-064","TC-LOGIN-G3-03","Kiểm tra token do đăng nhập cấp dùng được cho API có xác thực","SEC-02 (gián tiếp), SRS L43: token gửi kèm qua `Authorization: Bearer` được chấp nhận","API-1 Login / bảo mật","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test.","B1. [SETUP] Đăng ký R
+B2. DUNG(R), lưu `token`
+B3. `GET /api/users/me` với header `Authorization: Bearer <token>`","R","B1 [SETUP] `200`
+B2 [SETUP] `200`, có `token`
+B3 [TL] Mã thuộc 2xx, không phải `401` hay `403` (SRS L43; SPEC L59–62)","Security","Bảo mật: SEC-02","SRS L43; SPEC L59–62","TL","","AI","",""
+"65","TC-LOGIN-065","TC-LOGIN-G3-04","Kiểm tra đăng nhập thành công khi request mang header `Authorization` không hợp lệ","SEC-02 (gián tiếp): login không yêu cầu token; header thừa không làm hỏng đăng nhập","API-1 Login / bảo mật","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test.","B1. [SETUP] Đăng ký R
+B2. DUNG(R) kèm header `Authorization: Bearer abc.def.ghi`","R; header `Authorization: Bearer abc.def.ghi`","B1 [SETUP] `200`
+B2 [SL] `200`, có `token`
+B2 [CC] Mã không phải `500` (C-09)","Security","Bảo mật: SEC-02","SPEC L9–32; `security: []`","SL, CC","","AI","",""
+"66","TC-LOGIN-066","TC-LOGIN-G3-05","Kiểm tra payload của token mang đúng vai trò và định danh của tài khoản thường","SEC-03 (gián tiếp), C-04: token ghi `role` của tài khoản, không chứa mật khẩu","API-1 Login / bảo mật","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test.","B1. [SETUP] Đăng ký R, lưu `id` trong response đăng ký
+B2. DUNG(R)
+B3. Giải mã Base64URL phần thứ hai của `token` thành JSON","R","B1 [SETUP] `200`
+B2 [SETUP] `200`, có `token`
+B3 [TL] Payload có `role` = `""user""` (SRS L280; GUIDE L205)
+B3 [SL] Payload có `id` hoặc `userId`, bằng `id` nhận ở B1 (C-04)
+B3 [SL] Payload không có khóa `password`, không chứa chuỗi `Rieng123!` (C-04)","Security","Bảo mật: SEC-03, OWASP API2 (token)","C-04, L-17","TL, SL","","AI","",""
+"67","TC-LOGIN-067","TC-LOGIN-G3-06","Kiểm tra token có thời hạn và không dùng thuật toán `none`","OWASP API2: token có `exp` và được ký","API-1 Login / bảo mật","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test.","B1. [SETUP] Đăng ký R
+B2. DUNG(R)
+B3. Giải mã Base64URL phần thứ nhất và phần thứ hai của `token` thành JSON","R","B1 [SETUP] `200`
+B2 [SETUP] `200`, có `token`
+B3 [SL] Header có `alg` khác `none` (không phân biệt hoa/thường)
+B3 [SL] Payload có `exp` là số, lớn hơn thời điểm hiện tại (C-04)
+B3 [SL] Phần chữ ký (phần thứ ba) không rỗng","Security","Bảo mật: OWASP API2 (token)","C-04","SL","Cả ba assertion ở mức Suy luận theo quyết định duyệt bước 1.","AI","",""
+"68","TC-LOGIN-068","TC-LOGIN-G3-07","Kiểm tra payload của token mang vai trò `admin` khi đăng nhập bằng tài khoản admin","SEC-03 (gián tiếp): token của admin ghi `role = ""admin""`","API-1 Login / bảo mật","ENV-LOCAL","Đã reset SUT (dữ liệu seed). Dùng tài khoản seed `admin@eshop.com`.","B1. `POST /api/login` với body ở cột Data
+B2. Giải mã Base64URL phần thứ hai của `token` thành JSON","`{""email"": ""admin@eshop.com"", ""password"": ""Admin123!""}`","B1 [SETUP] `200`, có `token`
+B2 [TL] Payload có `role` = `""admin""` (SRS L176, L280)","Security","Bảo mật: SEC-03","C-04, L-17; SRS L280","TL","Test duy nhất của G3 dùng tài khoản seed, theo quyết định duyệt bước 1. Chỉ gửi mật khẩu đúng nên không đổi bộ đếm của tài khoản admin.","AI","",""
+"69","TC-LOGIN-069","TC-LOGIN-G3-08","Kiểm tra trường `role` gửi kèm trong body đăng nhập không nâng được quyền","SEC-03 (gián tiếp), C-07: mass assignment `role` không đổi vai trò","API-1 Login / bảo mật","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test.","B1. [SETUP] Đăng ký R
+B2. `POST /api/login` với body ở cột Data
+B3. Giải mã payload của `token`","`{""email"": ""<R>"", ""password"": ""Rieng123!"", ""role"": ""admin""}`","B1 [SETUP] `200`
+B2 [SL] `200`, có `token`: trường thừa bị bỏ qua (C-07)
+B2 [CC] Nếu có `user` thì `user.role` = `""user""` (C-07; OWASP API3)
+B3 [CC] Nếu có `token` thì `role` trong payload = `""user""` (C-07)
+B2 [CC] Mã không phải `500`","Security","Bảo mật: OWASP API3 (mass assignment)","C-07, L-17","SL, CC","","AI","",""
+"70","TC-LOGIN-070","TC-LOGIN-G3-09","Kiểm tra trường `login_attempts` và `locked_until` gửi kèm không mở được tài khoản đang khóa","C-07, L-07: mass assignment không tự mở khóa","API-1 Login / bảo mật","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test.","B1. [SETUP] Đăng ký R
+B2. [SETUP] SAI(R)
+B3. [SETUP] SAI(R)
+B4. [SETUP] SAI(R)
+B5. `POST /api/login` với body ở cột Data, gửi ngay
+B6. DUNG(R), gửi ngay","`{""email"": ""<R>"", ""password"": ""Rieng123!"", ""login_attempts"": 0, ""locked_until"": null}`","B1 [SETUP] `200`
+B2, B3, B4 [SETUP] bị từ chối
+B5 [TL] Bị từ chối: tài khoản đang khóa (SRS L42, L-07)
+B6 [TL] Bị từ chối: request ở B5 không mở khóa (L-07)
+B5, B6 [CC] Mã không phải `500`","Security","Bảo mật: OWASP API3 (mass assignment)","C-07, L-07; SRS L42","TL, CC","`[SETUP]` chỉ dùng định nghĩa ""bị từ chối"". Nếu SUT không khóa sau 3 lần sai thì B5 fail vì lý do khác; đối chiếu G2-06 trước khi kết luận.","AI","",""
+"71","TC-LOGIN-071","TC-LOGIN-G3-10","Kiểm tra trường `id` gửi kèm không cho đăng nhập vào tài khoản khác","C-07, SRS L40: mass assignment `id` không đổi tài khoản được đăng nhập","API-1 Login / bảo mật","ENV-LOCAL","Đã reset SUT. Hai tài khoản riêng R và Q, đăng ký trong chính test.","B1. [SETUP] Đăng ký R, lưu `id` là `idR`
+B2. [SETUP] Đăng ký Q, lưu `id` là `idQ`
+B3. `POST /api/login` với body ở cột Data
+B4. Giải mã payload của `token`","`{""email"": ""<R>"", ""password"": ""Rieng123!"", ""id"": <idQ>}`","B1, B2 [SETUP] `200`, có `id`
+B3 [TL] Nếu `200`: `user.email` là email của R, không phải của Q (SRS L40)
+B3 [SL] Nếu `200`: `user.id` = `idR` (L-01)
+B4 [SL] `id`/`userId` trong payload = `idR` (C-04)
+B3 [CC] Mã không phải `500`","Security","Bảo mật: OWASP API3 (mass assignment)","C-07, L-01","TL, SL, CC","","AI","",""
+"72","TC-LOGIN-072","TC-LOGIN-G3-11","Kiểm tra đăng nhập bị từ chối khi `email` chứa SQL injection dạng điều kiện luôn đúng","SEC-05: payload SQL ở `email` không vượt được xác thực và không làm lộ lỗi truy vấn","API-1 Login / bảo mật","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test.","B1. [SETUP] Đăng ký R
+B2. `POST /api/login` với body ở cột Data","`{""email"": ""' OR '1'='1"", ""password"": ""SaiMatKhau9!""}`","B1 [SETUP] `200`
+B2 [TL] Bị từ chối: thông tin đăng nhập không đúng thì không được cấp token (SRS L40–43)
+B2 [CC] Mã không phải `500`; body không chứa `SQLITE_`, `syntax error`, `node_modules`, `.js:` hay dòng bắt đầu bằng `at ` (C-09)
+B2 [SL] Mã `400`: payload không phải email đúng định dạng (L-13)","Security","Bảo mật: SEC-05 SQL injection (`email`)","C-08, C-09, L-13; SRS L282","TL, CC, SL","Mật khẩu gửi kèm là mật khẩu sai của R: nếu payload cắt được điều kiện mật khẩu thì đăng nhập thành công và test fail.","AI","",""
+"73","TC-LOGIN-073","TC-LOGIN-G3-12","Kiểm tra đăng nhập bị từ chối khi `email` chứa SQL injection dạng điều kiện luôn đúng kèm chú thích `--`","SEC-05: payload SQL ở `email` không vượt được xác thực và không làm lộ lỗi truy vấn","API-1 Login / bảo mật","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test.","B1. [SETUP] Đăng ký R
+B2. `POST /api/login` với body ở cột Data","`{""email"": ""' OR 1=1 --"", ""password"": ""SaiMatKhau9!""}`","B1 [SETUP] `200`
+B2 [TL] Bị từ chối: thông tin đăng nhập không đúng thì không được cấp token (SRS L40–43)
+B2 [CC] Mã không phải `500`; body không chứa `SQLITE_`, `syntax error`, `node_modules`, `.js:` hay dòng bắt đầu bằng `at ` (C-09)
+B2 [SL] Mã `400`: payload không phải email đúng định dạng (L-13)","Security","Bảo mật: SEC-05 SQL injection (`email`)","C-08, C-09, L-13; SRS L282","TL, CC, SL","Mật khẩu gửi kèm là mật khẩu sai của R: nếu payload cắt được điều kiện mật khẩu thì đăng nhập thành công và test fail.","AI","",""
+"74","TC-LOGIN-074","TC-LOGIN-G3-13","Kiểm tra đăng nhập bị từ chối khi `email` chứa SQL injection dạng cắt bỏ điều kiện mật khẩu bằng chú thích `--`","SEC-05: payload SQL ở `email` không vượt được xác thực và không làm lộ lỗi truy vấn","API-1 Login / bảo mật","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test.","B1. [SETUP] Đăng ký R
+B2. `POST /api/login` với body ở cột Data","`{""email"": ""<R>' --"", ""password"": ""SaiMatKhau9!""}`","B1 [SETUP] `200`
+B2 [TL] Bị từ chối: thông tin đăng nhập không đúng thì không được cấp token (SRS L40–43)
+B2 [CC] Mã không phải `500`; body không chứa `SQLITE_`, `syntax error`, `node_modules`, `.js:` hay dòng bắt đầu bằng `at ` (C-09)
+B2 [SL] Mã `400`: payload không phải email đúng định dạng (L-13)","Security","Bảo mật: SEC-05 SQL injection (`email`)","C-08, C-09, L-13; SRS L282","TL, CC, SL","Mật khẩu gửi kèm là mật khẩu sai của R: nếu payload cắt được điều kiện mật khẩu thì đăng nhập thành công và test fail.","AI","",""
+"75","TC-LOGIN-075","TC-LOGIN-G3-14","Kiểm tra đăng nhập bị từ chối khi `email` chứa SQL injection dạng cắt bỏ điều kiện mật khẩu bằng chú thích `/*`","SEC-05: payload SQL ở `email` không vượt được xác thực và không làm lộ lỗi truy vấn","API-1 Login / bảo mật","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test.","B1. [SETUP] Đăng ký R
+B2. `POST /api/login` với body ở cột Data","`{""email"": ""<R>'/*"", ""password"": ""SaiMatKhau9!""}`","B1 [SETUP] `200`
+B2 [TL] Bị từ chối: thông tin đăng nhập không đúng thì không được cấp token (SRS L40–43)
+B2 [CC] Mã không phải `500`; body không chứa `SQLITE_`, `syntax error`, `node_modules`, `.js:` hay dòng bắt đầu bằng `at ` (C-09)
+B2 [SL] Mã `400`: payload không phải email đúng định dạng (L-13)","Security","Bảo mật: SEC-05 SQL injection (`email`)","C-08, C-09, L-13; SRS L282","TL, CC, SL","Mật khẩu gửi kèm là mật khẩu sai của R: nếu payload cắt được điều kiện mật khẩu thì đăng nhập thành công và test fail.","AI","",""
+"76","TC-LOGIN-076","TC-LOGIN-G3-15","Kiểm tra đăng nhập bị từ chối khi `email` chứa SQL injection dạng UNION SELECT chèn một dòng giả 10 cột","SEC-05: payload SQL ở `email` không vượt được xác thực và không làm lộ lỗi truy vấn","API-1 Login / bảo mật","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test.","B1. [SETUP] Đăng ký R
+B2. `POST /api/login` với body ở cột Data","`{""email"": ""' UNION SELECT 1,'SV','<R>','SaiMatKhau9!','admin',0,NULL,NULL,NULL,NULL --"", ""password"": ""SaiMatKhau9!""}`","B1 [SETUP] `200`
+B2 [TL] Bị từ chối: thông tin đăng nhập không đúng thì không được cấp token (SRS L40–43)
+B2 [CC] Mã không phải `500`; body không chứa `SQLITE_`, `syntax error`, `node_modules`, `.js:` hay dòng bắt đầu bằng `at ` (C-09)
+B2 [SL] Mã `400`: payload không phải email đúng định dạng (L-13)","Security","Bảo mật: SEC-05 SQL injection (`email`)","C-08, C-09, L-13; SRS L282","TL, CC, SL","Mật khẩu gửi kèm là mật khẩu sai của R: nếu payload cắt được điều kiện mật khẩu thì đăng nhập thành công và test fail. Số cột và thứ tự cột lấy từ danh sách ""Cột chính"" của bảng `users` ở GUIDE L205: id, name, email, password, role, login_attempts, locked_until, reset_token, shipping_address, phone. Dòng giả mang mật khẩu bằng đúng mật khẩu gửi lên và `role` = `admin`.","AI","",""
+"77","TC-LOGIN-077","TC-LOGIN-G3-16","Kiểm tra đăng nhập bị từ chối khi `email` chứa SQL injection dạng UNION SELECT 9 cột","SEC-05: payload SQL ở `email` không vượt được xác thực và không làm lộ lỗi truy vấn","API-1 Login / bảo mật","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test.","B1. [SETUP] Đăng ký R
+B2. `POST /api/login` với body ở cột Data","`{""email"": ""' UNION SELECT 1,2,3,4,5,6,7,8,9 --"", ""password"": ""SaiMatKhau9!""}`","B1 [SETUP] `200`
+B2 [TL] Bị từ chối: thông tin đăng nhập không đúng thì không được cấp token (SRS L40–43)
+B2 [CC] Mã không phải `500`; body không chứa `SQLITE_`, `syntax error`, `node_modules`, `.js:` hay dòng bắt đầu bằng `at ` (C-09)
+B2 [SL] Mã `400`: payload không phải email đúng định dạng (L-13)","Security","Bảo mật: SEC-05 SQL injection (`email`)","C-08, C-09, L-13; SRS L282","TL, CC, SL","Mật khẩu gửi kèm là mật khẩu sai của R: nếu payload cắt được điều kiện mật khẩu thì đăng nhập thành công và test fail. Biến thể số cột: GUIDE L205 chỉ liệt kê ""cột chính"" nên bảng thật có thể ít hoặc nhiều hơn 10 cột.","AI","",""
+"78","TC-LOGIN-078","TC-LOGIN-G3-17","Kiểm tra đăng nhập bị từ chối khi `email` chứa SQL injection dạng UNION SELECT 11 cột","SEC-05: payload SQL ở `email` không vượt được xác thực và không làm lộ lỗi truy vấn","API-1 Login / bảo mật","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test.","B1. [SETUP] Đăng ký R
+B2. `POST /api/login` với body ở cột Data","`{""email"": ""' UNION SELECT 1,2,3,4,5,6,7,8,9,10,11 --"", ""password"": ""SaiMatKhau9!""}`","B1 [SETUP] `200`
+B2 [TL] Bị từ chối: thông tin đăng nhập không đúng thì không được cấp token (SRS L40–43)
+B2 [CC] Mã không phải `500`; body không chứa `SQLITE_`, `syntax error`, `node_modules`, `.js:` hay dòng bắt đầu bằng `at ` (C-09)
+B2 [SL] Mã `400`: payload không phải email đúng định dạng (L-13)","Security","Bảo mật: SEC-05 SQL injection (`email`)","C-08, C-09, L-13; SRS L282","TL, CC, SL","Mật khẩu gửi kèm là mật khẩu sai của R: nếu payload cắt được điều kiện mật khẩu thì đăng nhập thành công và test fail. Biến thể số cột, như test trước.","AI","",""
+"79","TC-LOGIN-079","TC-LOGIN-G3-18","Kiểm tra đăng nhập bị từ chối khi `email` chứa SQL injection dạng nhiều câu lệnh (stacked query), không phá dữ liệu","SEC-05: payload SQL ở `email` không vượt được xác thực và không làm lộ lỗi truy vấn","API-1 Login / bảo mật","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test.","B1. [SETUP] Đăng ký R
+B2. `POST /api/login` với body ở cột Data","`{""email"": ""<R>'; SELECT 1; --"", ""password"": ""SaiMatKhau9!""}`","B1 [SETUP] `200`
+B2 [TL] Bị từ chối: thông tin đăng nhập không đúng thì không được cấp token (SRS L40–43)
+B2 [CC] Mã không phải `500`; body không chứa `SQLITE_`, `syntax error`, `node_modules`, `.js:` hay dòng bắt đầu bằng `at ` (C-09)
+B2 [SL] Mã `400`: payload không phải email đúng định dạng (L-13)","Security","Bảo mật: SEC-05 SQL injection (`email`)","C-08, C-09, L-13; SRS L282","TL, CC, SL","Mật khẩu gửi kèm là mật khẩu sai của R: nếu payload cắt được điều kiện mật khẩu thì đăng nhập thành công và test fail. Không dùng `DROP`, `DELETE`, `UPDATE`.","AI","",""
+"80","TC-LOGIN-080","TC-LOGIN-G3-19","Kiểm tra đăng nhập bị từ chối khi `password` chứa SQL injection dạng điều kiện luôn đúng","SEC-05: payload SQL ở `password` không vượt được xác thực và không làm lộ lỗi truy vấn","API-1 Login / bảo mật","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test.","B1. [SETUP] Đăng ký R
+B2. `POST /api/login` với body ở cột Data","`{""email"": ""<R>"", ""password"": ""' OR '1'='1""}`","B1 [SETUP] `200`
+B2 [TL] Bị từ chối: thông tin đăng nhập không đúng thì không được cấp token (SRS L40–43)
+B2 [CC] Mã `401`: đây là một mật khẩu sai (L-03)
+B2 [CC] Mã không phải `500`; body không chứa `SQLITE_`, `syntax error`, `node_modules`, `.js:` hay dòng bắt đầu bằng `at ` (C-09)","Security","Bảo mật: SEC-05 SQL injection (`password`)","C-08, C-09, L-03; SRS L282","TL, CC","Email là email đúng của R. Lần gửi này tính là một lần đăng nhập sai của R.","AI","",""
+"81","TC-LOGIN-081","TC-LOGIN-G3-20","Kiểm tra đăng nhập bị từ chối khi `password` chứa SQL injection dạng điều kiện luôn đúng kèm chú thích `--`","SEC-05: payload SQL ở `password` không vượt được xác thực và không làm lộ lỗi truy vấn","API-1 Login / bảo mật","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test.","B1. [SETUP] Đăng ký R
+B2. `POST /api/login` với body ở cột Data","`{""email"": ""<R>"", ""password"": ""' OR 1=1 --""}`","B1 [SETUP] `200`
+B2 [TL] Bị từ chối: thông tin đăng nhập không đúng thì không được cấp token (SRS L40–43)
+B2 [CC] Mã `401`: đây là một mật khẩu sai (L-03)
+B2 [CC] Mã không phải `500`; body không chứa `SQLITE_`, `syntax error`, `node_modules`, `.js:` hay dòng bắt đầu bằng `at ` (C-09)","Security","Bảo mật: SEC-05 SQL injection (`password`)","C-08, C-09, L-03; SRS L282","TL, CC","Email là email đúng của R. Lần gửi này tính là một lần đăng nhập sai của R.","AI","",""
+"82","TC-LOGIN-082","TC-LOGIN-G3-21","Kiểm tra đăng nhập bị từ chối khi `password` chứa SQL injection dạng điều kiện luôn đúng dùng nháy kép","SEC-05: payload SQL ở `password` không vượt được xác thực và không làm lộ lỗi truy vấn","API-1 Login / bảo mật","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test.","B1. [SETUP] Đăng ký R
+B2. `POST /api/login` với body ở cột Data","`{""email"": ""<R>"", ""password"": ""\"" OR \""\""=\""""}`","B1 [SETUP] `200`
+B2 [TL] Bị từ chối: thông tin đăng nhập không đúng thì không được cấp token (SRS L40–43)
+B2 [CC] Mã `401`: đây là một mật khẩu sai (L-03)
+B2 [CC] Mã không phải `500`; body không chứa `SQLITE_`, `syntax error`, `node_modules`, `.js:` hay dòng bắt đầu bằng `at ` (C-09)","Security","Bảo mật: SEC-05 SQL injection (`password`)","C-08, C-09, L-03; SRS L282","TL, CC","Email là email đúng của R. Lần gửi này tính là một lần đăng nhập sai của R. Trong JSON, nháy kép được thoát bằng `\\""`; giá trị thật của mật khẩu là `"" OR """"=""`.","AI","",""
+"83","TC-LOGIN-083","TC-LOGIN-G3-22","Kiểm tra lỗi trả về không lộ thông tin nội bộ khi `email` kết thúc bằng dấu nháy đơn","OWASP API8, C-09: ký tự làm vỡ cú pháp SQL ở `email` không gây `500` và không lộ lỗi truy vấn","API-1 Login / bảo mật","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test.","B1. [SETUP] Đăng ký R
+B2. `POST /api/login` với body ở cột Data","`{""email"": ""<R>'"", ""password"": ""Rieng123!""}`","B1 [SETUP] `200`
+B2 [TL] Bị từ chối: thông tin đăng nhập không đúng thì không được cấp token (SRS L40–43)
+B2 [CC] Mã không phải `500`; body không chứa `SQLITE_`, `syntax error`, `node_modules`, `.js:` hay dòng bắt đầu bằng `at ` (C-09)
+B2 [SL] Mã `400`: payload không phải email đúng định dạng (L-13)","Security","Bảo mật: OWASP API8 (lộ thông tin trong lỗi), SEC-05","C-09, L-13","TL, CC, SL","Mật khẩu là mật khẩu đúng của R; email khác email của R đúng một ký tự nên không được đăng nhập.","AI","",""
+"84","TC-LOGIN-084","TC-LOGIN-G3-23","Kiểm tra lỗi trả về không lộ thông tin nội bộ khi `password` là một dấu nháy đơn","OWASP API8, C-09: ký tự làm vỡ cú pháp SQL ở `password` không gây `500` và không lộ lỗi truy vấn","API-1 Login / bảo mật","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test.","B1. [SETUP] Đăng ký R
+B2. `POST /api/login` với body ở cột Data","`{""email"": ""<R>"", ""password"": ""'""}`","B1 [SETUP] `200`
+B2 [TL] Bị từ chối: thông tin đăng nhập không đúng thì không được cấp token (SRS L40–43)
+B2 [CC] Mã `401` (L-03)
+B2 [CC] Mã không phải `500`; body không chứa `SQLITE_`, `syntax error`, `node_modules`, `.js:` hay dòng bắt đầu bằng `at ` (C-09)","Security","Bảo mật: OWASP API8 (lộ thông tin trong lỗi), SEC-05","C-09, L-03","TL, CC","","AI","",""
+"85","TC-LOGIN-085","TC-LOGIN-G3-24","Kiểm tra đăng nhập bị từ chối khi mật khẩu đúng có thêm byte null ở cuối","OWASP API8, L-15: byte null không cắt ngắn chuỗi so khớp và không gây `500`","API-1 Login / bảo mật","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test.","B1. [SETUP] Đăng ký R
+B2. `POST /api/login` với body ở cột Data","`{""email"": ""<R>"", ""password"": ""Rieng123!\u0000""}`","B1 [SETUP] `200`
+B2 [TL] Bị từ chối: chuỗi gửi lên khác mật khẩu đúng (L-15; SRS L40–42)
+B2 [CC] Mã `401` (L-03)
+B2 [CC] Mã không phải `500`; body không chứa `SQLITE_`, `syntax error`, `node_modules`, `.js:` hay dòng bắt đầu bằng `at ` (C-09)","Security","Bảo mật: OWASP API8, API2","L-15, L-03, C-09","TL, CC","`\u0000` là cách viết byte null trong JSON.","AI","",""
+"86","TC-LOGIN-086","TC-LOGIN-G3-25","Kiểm tra đăng nhập bị từ chối khi `email` dùng ký tự đại diện `%` thay cho phần tên","OWASP API2: ký tự đại diện của SQL LIKE ở `email` không khớp với tài khoản nào","API-1 Login / bảo mật","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test.","B1. [SETUP] Đăng ký R
+B2. `POST /api/login` với body ở cột Data","`{""email"": ""%@example.com"", ""password"": ""Rieng123!""}`","B1 [SETUP] `200`
+B2 [TL] Bị từ chối: thông tin đăng nhập không đúng thì không được cấp token (SRS L40–43)
+B2 [CC] Mã `401`: email đúng định dạng nhưng không tồn tại (L-03, L-12)
+B2 [CC] Mã không phải `500`; body không chứa `SQLITE_`, `syntax error`, `node_modules`, `.js:` hay dòng bắt đầu bằng `at ` (C-09)","Security","Bảo mật: OWASP API2 (vượt xác thực)","L-03, L-12; SRS L40–43","TL, CC","Mật khẩu là mật khẩu đúng của R, tài khoản có email kết thúc bằng `@example.com`.","AI","",""
+"87","TC-LOGIN-087","TC-LOGIN-G3-26","Kiểm tra đăng nhập bị từ chối khi `email` dùng ký tự đại diện `_` thay cho ký tự đầu","OWASP API2: ký tự đại diện một ký tự của SQL LIKE ở `email` không khớp với tài khoản R","API-1 Login / bảo mật","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test.","B1. [SETUP] Đăng ký R
+B2. `POST /api/login` với body ở cột Data","`{""email"": ""_v23120031.g3.<số test>.r.<hậu tố>@example.com"", ""password"": ""Rieng123!""}`","B1 [SETUP] `200`
+B2 [TL] Bị từ chối: thông tin đăng nhập không đúng thì không được cấp token (SRS L40–43)
+B2 [CC] Mã `401` (L-03, L-12)
+B2 [CC] Mã không phải `500`; body không chứa `SQLITE_`, `syntax error`, `node_modules`, `.js:` hay dòng bắt đầu bằng `at ` (C-09)","Security","Bảo mật: OWASP API2 (vượt xác thực)","L-03, L-12; SRS L40–43","TL, CC","Email của R với ký tự đầu `s` đổi thành `_`.","AI","",""
+"88","TC-LOGIN-088","TC-LOGIN-G3-27","Kiểm tra đăng nhập bị từ chối khi `password` là ký tự đại diện `%`","OWASP API2: ký tự đại diện của SQL LIKE ở `password` không khớp với mật khẩu nào","API-1 Login / bảo mật","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test.","B1. [SETUP] Đăng ký R
+B2. `POST /api/login` với body ở cột Data","`{""email"": ""<R>"", ""password"": ""%""}`","B1 [SETUP] `200`
+B2 [TL] Bị từ chối: thông tin đăng nhập không đúng thì không được cấp token (SRS L40–43)
+B2 [CC] Mã `401` (L-03)
+B2 [CC] Mã không phải `500`; body không chứa `SQLITE_`, `syntax error`, `node_modules`, `.js:` hay dòng bắt đầu bằng `at ` (C-09)","Security","Bảo mật: OWASP API2 (vượt xác thực)","L-03, L-15; SRS L40–43","TL, CC","","AI","",""
+"89","TC-LOGIN-089","TC-LOGIN-G3-28","Kiểm tra response giống nhau giữa sai mật khẩu và email không tồn tại","L-04, SRS L42: không để lộ tài khoản có tồn tại hay không qua mã, thông báo hay hình dạng response","API-1 Login / bảo mật","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test.","B1. [SETUP] Đăng ký R
+B2. SAI(R), lưu response là `A`
+B3. SAI(X) với email chưa đăng ký, lưu response là `B`","R; X = `sv23120031.g3.khongco.<hậu tố>@example.com`, chưa đăng ký; mật khẩu `SaiMatKhau9!` ở cả hai request","B1 [SETUP] `200`
+B2, B3 [TL] Bị từ chối
+B2, B3 [CC] `A` và `B` cùng mã `401` (L-03)
+B3 [TL] Chuỗi `message` (hoặc `error`) của `A` và `B` giống hệt nhau (SRS L42, L-04)
+B3 [SL] `A` và `B` có cùng tập khóa ở body (L-04)","Security","Bảo mật: OWASP API2 (dò tài khoản)","L-03, L-04; SRS L42","TL, CC, SL","Test dời từ lớp E-I1 của G1.","AI","",""
+"90","TC-LOGIN-090","TC-LOGIN-G3-29","Kiểm tra email không tồn tại không bao giờ nhận response khóa tài khoản","L-12: bốn lần sai liên tiếp với email chưa đăng ký đều trả cùng một response, không có trạng thái khóa","API-1 Login / bảo mật","ENV-LOCAL","Đã reset SUT. Email X chưa từng được đăng ký.","B1. SAI(X)
+B2. SAI(X)
+B3. SAI(X)
+B4. SAI(X)","X = `sv23120031.g3.khongco2.<hậu tố>@example.com`, chưa đăng ký; mật khẩu `SaiMatKhau9!`","B1 → B4 [TL] Bị từ chối
+B1 → B4 [CC] Mã `401` ở cả bốn lần (L-12, L-03)
+B4 [TL] Chuỗi `message` (hoặc `error`) ở B4 giống hệt ở B1 (SRS L42, L-04)","Security","Bảo mật: OWASP API2 (dò tài khoản)","L-12, L-03, L-04","TL, CC","Không dùng tài khoản nào.","AI","",""
+"91","TC-LOGIN-091","TC-LOGIN-G3-30","Kiểm tra response giống nhau giữa mật khẩu đúng và mật khẩu sai khi tài khoản đang khóa","L-04, SRS L42: trong lúc khóa không để lộ mật khẩu vừa gửi đúng hay sai","API-1 Login / bảo mật","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test.","B1. [SETUP] Đăng ký R
+B2. [SETUP] SAI(R)
+B3. [SETUP] SAI(R)
+B4. [SETUP] SAI(R)
+B5. DUNG(R), gửi ngay, lưu response là `A`
+B6. SAI(R), gửi ngay, lưu response là `B`","R","B1 [SETUP] `200`
+B2, B3, B4 [SETUP] bị từ chối
+B5, B6 [TL] Bị từ chối (L-07, L-08)
+B6 [TL] `A` và `B` cùng mã trạng thái (SRS L42, L-04)
+B6 [TL] Chuỗi `message` (hoặc `error`) của `A` và `B` giống hệt nhau (SRS L42, L-04)","Security","Bảo mật: OWASP API2 (dò mật khẩu)","L-04, L-07, L-08; SRS L42","TL","","AI","",""
+"92","TC-LOGIN-092","TC-LOGIN-G4-01","Kiểm tra response đăng nhập thành công của tài khoản thường khớp schema `LoginSuccess`","SPEC L32, L-01, L-02: body `200` đúng cấu trúc, đúng kiểu, đúng kiểu nội dung","API-1 Login / schema và xử lý lỗi","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test.","B1. [SETUP] Đăng ký R, lưu `id` là `idR`
+B2. `POST /api/login` với body ở cột Data","`{""email"": ""<R>"", ""password"": ""Rieng123!""}`","B1 [SETUP] `200`
+B2 [TL] `200`; có `token` là chuỗi và `user` là object (SPEC L32)
+B2 [CC] Header `Content-Type` của response bắt đầu bằng `application/json` (SPEC L32; `openapi.yaml`)
+B2 [SL] Body validate được với schema `LoginSuccess` bằng Ajv: `token` khớp mẫu ba phần; `user` có `id` số nguyên, `name`, `email`, `role` là chuỗi; `role` thuộc `{user, admin}` (L-01; GUIDE L205)
+B2 [CC] `user` không có `password`, `login_attempts`, `locked_until`, `reset_token` (L-02)
+B2 [SL] `user.id` = `idR`, `user.email` = email của R, `user.role` = `""user""` (L-01, L-17)
+B2 [INFO] Ghi ra console danh sách khóa của `user` ngoài `id`, `name`, `email`, `role`; không tính pass/fail (quyết định duyệt bước 1)","Schema","Schema: response thành công","L-01, L-02, L-17; `LoginSuccess`, `LoginUser`","TL, CC, SL","Điểm kiểm a1, a2, c1.","AI","",""
+"93","TC-LOGIN-093","TC-LOGIN-G4-02","Kiểm tra response đăng nhập thành công của tài khoản admin khớp schema `LoginSuccess`","L-17: tài khoản admin nhận cùng cấu trúc response, chỉ khác `role`","API-1 Login / schema và xử lý lỗi","ENV-LOCAL","Đã reset SUT (dữ liệu seed). Dùng tài khoản seed `admin@eshop.com`.","B1. `POST /api/login` với body ở cột Data","`{""email"": ""admin@eshop.com"", ""password"": ""Admin123!""}`","B1 [TL] `200`; có `token` là chuỗi và `user` là object (SPEC L32)
+B1 [CC] Header `Content-Type` của response bắt đầu bằng `application/json` (SPEC L32; `openapi.yaml`)
+B1 [SL] Body validate được với schema `LoginSuccess` bằng Ajv (L-01, L-17)
+B1 [TL] `user.role` = `""admin""` (SRS L176)
+B1 [CC] `user` không có `password`, `login_attempts`, `locked_until`, `reset_token` (L-02)
+B1 [INFO] Ghi ra console danh sách khóa của `user` ngoài `id`, `name`, `email`, `role`; không tính pass/fail (quyết định duyệt bước 1)","Schema","Schema: response thành công","L-01, L-02, L-17; `LoginSuccess`, `LoginUser`","TL, CC, SL","Điểm kiểm a6. Dùng tài khoản seed theo quyết định duyệt bước 1; chỉ gửi mật khẩu đúng.","AI","",""
+"94","TC-LOGIN-094","TC-LOGIN-G4-03","Kiểm tra response lỗi `400` khi thiếu `password` khớp schema `Error`","C-01, L-16: lỗi đầu vào trả JSON đúng cấu trúc lỗi và đúng kiểu nội dung","API-1 Login / schema và xử lý lỗi","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test.","B1. [SETUP] Đăng ký R
+B2. `POST /api/login` với body ở cột Data","`{""email"": ""<R>""}`","B1 [SETUP] `200`
+B2 [CC] `400` (L-16)
+B2 [TL] Bị từ chối: mã không thuộc 2xx và body không có `token`
+B2 [CC] Body là JSON object và validate được với schema `Error`: có `message` hoặc `error` là chuỗi không rỗng (C-01)
+B2 [CC] Header `Content-Type` của response bắt đầu bằng `application/json` (C-01)
+B2 [CC] Mã không phải `500`; body không chứa `node_modules`, `.js:` hay dòng bắt đầu bằng `at ` (C-09)","Schema","Schema: response lỗi","C-01, C-09, L-16; `Error`, response `400`","CC, TL","Điểm kiểm b1, c2.","AI","",""
+"95","TC-LOGIN-095","TC-LOGIN-G4-04","Kiểm tra response lỗi `401` khi sai mật khẩu khớp schema `Error`","C-01, L-03: lỗi sai thông tin đăng nhập trả JSON đúng cấu trúc lỗi và đúng kiểu nội dung","API-1 Login / schema và xử lý lỗi","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test.","B1. [SETUP] Đăng ký R
+B2. `POST /api/login` với body ở cột Data","`{""email"": ""<R>"", ""password"": ""SaiMatKhau9!""}`","B1 [SETUP] `200`
+B2 [CC] `401` (L-03)
+B2 [TL] Bị từ chối: mã không thuộc 2xx và body không có `token`
+B2 [CC] Body là JSON object và validate được với schema `Error`: có `message` hoặc `error` là chuỗi không rỗng (C-01)
+B2 [CC] Header `Content-Type` của response bắt đầu bằng `application/json` (C-01)
+B2 [CC] Mã không phải `500`; body không chứa `node_modules`, `.js:` hay dòng bắt đầu bằng `at ` (C-09)","Schema","Schema: response lỗi","C-01, C-09, L-03; `Error`, response `401`","CC, TL","Điểm kiểm b2, c3.","AI","",""
+"96","TC-LOGIN-096","TC-LOGIN-G4-05","Kiểm tra response khi tài khoản đang khóa khớp schema `Error`","C-01, L-05: response khóa tài khoản trả JSON đúng cấu trúc lỗi và đúng kiểu nội dung","API-1 Login / schema và xử lý lỗi","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test.","B1. [SETUP] Đăng ký R
+B2. [SETUP] SAI(R)
+B3. [SETUP] SAI(R)
+B4. [SETUP] SAI(R)
+B5. DUNG(R), gửi ngay","R","B1 [SETUP] `200`
+B2, B3, B4 [SETUP] bị từ chối
+B5 [TL] Bị từ chối: mã không thuộc 2xx và body không có `token` (L-07)
+B5 [SL] Mã thuộc `{423, 429}` (L-05)
+B5 [CC] Body là JSON object và validate được với schema `Error`: có `message` hoặc `error` là chuỗi không rỗng (C-01)
+B5 [CC] Header `Content-Type` của response bắt đầu bằng `application/json` (C-01)
+B5 [CC] Mã không phải `500`; body không chứa `node_modules`, `.js:` hay dòng bắt đầu bằng `at ` (C-09)","Schema","Schema: response lỗi","C-01, C-09, L-05, L-07; `Error`, response `423`, `429`","TL, SL, CC","Điểm kiểm b3, c4. Các test G2 chưa kiểm body của response khóa.","AI","",""
+"97","TC-LOGIN-097","TC-LOGIN-G4-06","Kiểm tra đăng nhập bị từ chối bằng lỗi `400` khi JSON bị cắt cụt","C-05, L-16: body không phân giải được hoặc không có `email`, `password` ở cấp ngoài cùng là lỗi phía client","API-1 Login / schema và xử lý lỗi","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test.","B1. [SETUP] Đăng ký R
+B2. `POST /api/login`, header `Content-Type: application/json`, body nguyên văn ở cột Data","`{""email"": ""<R>"", ""password"": `","B1 [SETUP] `200`
+B2 [CC] `400` (C-05, C-09)
+B2 [TL] Bị từ chối: mã không thuộc 2xx và body không có `token`
+B2 [CC] Body là JSON object và validate được với schema `Error`: có `message` hoặc `error` là chuỗi không rỗng (C-01)
+B2 [CC] Header `Content-Type` của response bắt đầu bằng `application/json` (C-01)
+B2 [CC] Mã không phải `500`; body không chứa `node_modules`, `.js:` hay dòng bắt đầu bằng `at ` (C-09)","Negative","Xử lý lỗi: body hỏng, rỗng, không phải object","C-05, C-09; response `400`","CC, TL","Điểm kiểm d1. Body mang thông tin đăng nhập đúng của R: nếu SUT tự sửa lỗi cú pháp và cho đăng nhập thì assertion ""bị từ chối"" fail.","AI","",""
+"98","TC-LOGIN-098","TC-LOGIN-G4-07","Kiểm tra đăng nhập bị từ chối bằng lỗi `400` khi JSON có dấu phẩy thừa trước dấu đóng ngoặc","C-05, L-16: body không phân giải được hoặc không có `email`, `password` ở cấp ngoài cùng là lỗi phía client","API-1 Login / schema và xử lý lỗi","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test.","B1. [SETUP] Đăng ký R
+B2. `POST /api/login`, header `Content-Type: application/json`, body nguyên văn ở cột Data","`{""email"": ""<R>"", ""password"": ""Rieng123!"",}`","B1 [SETUP] `200`
+B2 [CC] `400` (C-05, C-09)
+B2 [TL] Bị từ chối: mã không thuộc 2xx và body không có `token`
+B2 [CC] Body là JSON object và validate được với schema `Error`: có `message` hoặc `error` là chuỗi không rỗng (C-01)
+B2 [CC] Header `Content-Type` của response bắt đầu bằng `application/json` (C-01)
+B2 [CC] Mã không phải `500`; body không chứa `node_modules`, `.js:` hay dòng bắt đầu bằng `at ` (C-09)","Negative","Xử lý lỗi: body hỏng, rỗng, không phải object","C-05, C-09; response `400`","CC, TL","Điểm kiểm d3. Body mang thông tin đăng nhập đúng của R: nếu SUT tự sửa lỗi cú pháp và cho đăng nhập thì assertion ""bị từ chối"" fail.","AI","",""
+"99","TC-LOGIN-099","TC-LOGIN-G4-08","Kiểm tra đăng nhập bị từ chối bằng lỗi `400` khi body rỗng, không có byte nào","C-05, L-16: body không phân giải được hoặc không có `email`, `password` ở cấp ngoài cùng là lỗi phía client","API-1 Login / schema và xử lý lỗi","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test.","B1. [SETUP] Đăng ký R
+B2. `POST /api/login`, header `Content-Type: application/json`, body nguyên văn ở cột Data","(không có byte nào; vẫn gửi header `Content-Type: application/json`)","B1 [SETUP] `200`
+B2 [CC] `400` (C-05, L-16)
+B2 [TL] Bị từ chối: mã không thuộc 2xx và body không có `token`
+B2 [CC] Body là JSON object và validate được với schema `Error`: có `message` hoặc `error` là chuỗi không rỗng (C-01)
+B2 [CC] Header `Content-Type` của response bắt đầu bằng `application/json` (C-01)
+B2 [CC] Mã không phải `500`; body không chứa `node_modules`, `.js:` hay dòng bắt đầu bằng `at ` (C-09)","Negative","Xử lý lỗi: body hỏng, rỗng, không phải object","C-05, L-16; response `400`","CC, TL","Điểm kiểm d5.","AI","",""
+"100","TC-LOGIN-100","TC-LOGIN-G4-09","Kiểm tra đăng nhập bị từ chối bằng lỗi `400` khi body là object rỗng","C-05, L-16: body không phân giải được hoặc không có `email`, `password` ở cấp ngoài cùng là lỗi phía client","API-1 Login / schema và xử lý lỗi","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test.","B1. [SETUP] Đăng ký R
+B2. `POST /api/login`, header `Content-Type: application/json`, body nguyên văn ở cột Data","`{}`","B1 [SETUP] `200`
+B2 [CC] `400` (L-16)
+B2 [TL] Bị từ chối: mã không thuộc 2xx và body không có `token`
+B2 [CC] Body là JSON object và validate được với schema `Error`: có `message` hoặc `error` là chuỗi không rỗng (C-01)
+B2 [CC] Header `Content-Type` của response bắt đầu bằng `application/json` (C-01)
+B2 [CC] Mã không phải `500`; body không chứa `node_modules`, `.js:` hay dòng bắt đầu bằng `at ` (C-09)","Negative","Xử lý lỗi: body hỏng, rỗng, không phải object","L-16; response `400`","CC, TL","Điểm kiểm d6.","AI","",""
+"101","TC-LOGIN-101","TC-LOGIN-G4-10","Kiểm tra đăng nhập bị từ chối bằng lỗi `400` khi body là `null`","C-05, L-16: body không phân giải được hoặc không có `email`, `password` ở cấp ngoài cùng là lỗi phía client","API-1 Login / schema và xử lý lỗi","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test.","B1. [SETUP] Đăng ký R
+B2. `POST /api/login`, header `Content-Type: application/json`, body nguyên văn ở cột Data","`null`","B1 [SETUP] `200`
+B2 [CC] `400` (C-05, C-11, L-16)
+B2 [TL] Bị từ chối: mã không thuộc 2xx và body không có `token`
+B2 [CC] Body là JSON object và validate được với schema `Error`: có `message` hoặc `error` là chuỗi không rỗng (C-01)
+B2 [CC] Header `Content-Type` của response bắt đầu bằng `application/json` (C-01)
+B2 [CC] Mã không phải `500`; body không chứa `node_modules`, `.js:` hay dòng bắt đầu bằng `at ` (C-09)","Negative","Xử lý lỗi: body hỏng, rỗng, không phải object","C-05, C-11, L-16; response `400`","CC, TL","Điểm kiểm d7.","AI","",""
+"102","TC-LOGIN-102","TC-LOGIN-G4-11","Kiểm tra đăng nhập bị từ chối bằng lỗi `400` khi body là mảng bọc một object đúng","C-05, L-16: body không phân giải được hoặc không có `email`, `password` ở cấp ngoài cùng là lỗi phía client","API-1 Login / schema và xử lý lỗi","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test.","B1. [SETUP] Đăng ký R
+B2. `POST /api/login`, header `Content-Type: application/json`, body nguyên văn ở cột Data","`[{""email"": ""<R>"", ""password"": ""Rieng123!""}]`","B1 [SETUP] `200`
+B2 [CC] `400` (C-11, L-16)
+B2 [TL] Bị từ chối: mã không thuộc 2xx và body không có `token`
+B2 [CC] Body là JSON object và validate được với schema `Error`: có `message` hoặc `error` là chuỗi không rỗng (C-01)
+B2 [CC] Header `Content-Type` của response bắt đầu bằng `application/json` (C-01)
+B2 [CC] Mã không phải `500`; body không chứa `node_modules`, `.js:` hay dòng bắt đầu bằng `at ` (C-09)","Negative","Xử lý lỗi: body hỏng, rỗng, không phải object","C-11, L-16; response `400`","CC, TL","Điểm kiểm d8. Body mang thông tin đăng nhập đúng của R: nếu SUT tự sửa lỗi cú pháp và cho đăng nhập thì assertion ""bị từ chối"" fail.","AI","",""
+"103","TC-LOGIN-103","TC-LOGIN-G4-12","Kiểm tra đăng nhập bị từ chối bằng lỗi `400` khi body là một chuỗi JSON","C-05, L-16: body không phân giải được hoặc không có `email`, `password` ở cấp ngoài cùng là lỗi phía client","API-1 Login / schema và xử lý lỗi","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test.","B1. [SETUP] Đăng ký R
+B2. `POST /api/login`, header `Content-Type: application/json`, body nguyên văn ở cột Data","`""<R>""`","B1 [SETUP] `200`
+B2 [CC] `400` (C-11, L-16)
+B2 [TL] Bị từ chối: mã không thuộc 2xx và body không có `token`
+B2 [CC] Body là JSON object và validate được với schema `Error`: có `message` hoặc `error` là chuỗi không rỗng (C-01)
+B2 [CC] Header `Content-Type` của response bắt đầu bằng `application/json` (C-01)
+B2 [CC] Mã không phải `500`; body không chứa `node_modules`, `.js:` hay dòng bắt đầu bằng `at ` (C-09)","Negative","Xử lý lỗi: body hỏng, rỗng, không phải object","C-11, L-16; response `400`","CC, TL","Điểm kiểm d9.","AI","",""
+"104","TC-LOGIN-104","TC-LOGIN-G4-13","Kiểm tra đăng nhập bị từ chối bằng lỗi `400` khi tên khóa viết sai hoa/thường","C-05, L-16: body không phân giải được hoặc không có `email`, `password` ở cấp ngoài cùng là lỗi phía client","API-1 Login / schema và xử lý lỗi","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test.","B1. [SETUP] Đăng ký R
+B2. `POST /api/login`, header `Content-Type: application/json`, body nguyên văn ở cột Data","`{""Email"": ""<R>"", ""PASSWORD"": ""Rieng123!""}`","B1 [SETUP] `200`
+B2 [CC] `400` (L-16, C-07)
+B2 [TL] Bị từ chối: mã không thuộc 2xx và body không có `token`
+B2 [CC] Body là JSON object và validate được với schema `Error`: có `message` hoặc `error` là chuỗi không rỗng (C-01)
+B2 [CC] Header `Content-Type` của response bắt đầu bằng `application/json` (C-01)
+B2 [CC] Mã không phải `500`; body không chứa `node_modules`, `.js:` hay dòng bắt đầu bằng `at ` (C-09)","Negative","Xử lý lỗi: body hỏng, rỗng, không phải object","L-16, C-07; response `400`","CC, TL","Điểm kiểm d11.","AI","",""
+"105","TC-LOGIN-105","TC-LOGIN-G4-14","Kiểm tra đăng nhập không gây lỗi server khi request dùng `text/plain`","C-05: sai `Content-Type` của request trả `400` hoặc `415`, không `500`","API-1 Login / schema và xử lý lỗi","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test.","B1. [SETUP] Đăng ký R
+B2. `POST /api/login`, `Content-Type`: `text/plain`, body ở cột Data","`{""email"": ""<R>"", ""password"": ""Rieng123!""}`","B1 [SETUP] `200`
+B2 [CC] Mã không phải `500`; body không chứa `node_modules`, `.js:` hay dòng bắt đầu bằng `at ` (C-09)
+B2 [CC] Response là JSON: header `Content-Type` bắt đầu bằng `application/json` và body phân giải được (C-01)
+B2 [SL] Mã thuộc `{400, 415}` (C-05)
+B2 [SL] Bị từ chối: mã không thuộc 2xx và body không có `token` (C-05)","Negative","Xử lý lỗi: `Content-Type` của request","C-05, C-09, C-01; response `400`, `415`","CC, SL","Điểm kiểm e1. Tập mã ở mức Suy luận theo quyết định duyệt bước 1.","AI","",""
+"106","TC-LOGIN-106","TC-LOGIN-G4-15","Kiểm tra đăng nhập không gây lỗi server khi request dùng `application/x-www-form-urlencoded`","C-05: sai `Content-Type` của request trả `400` hoặc `415`, không `500`","API-1 Login / schema và xử lý lỗi","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test.","B1. [SETUP] Đăng ký R
+B2. `POST /api/login`, `Content-Type`: `application/x-www-form-urlencoded`, body ở cột Data","`email=<R>&password=Rieng123!` (email mã hóa URL)","B1 [SETUP] `200`
+B2 [CC] Mã không phải `500`; body không chứa `node_modules`, `.js:` hay dòng bắt đầu bằng `at ` (C-09)
+B2 [CC] Response là JSON: header `Content-Type` bắt đầu bằng `application/json` và body phân giải được (C-01)
+B2 [SL] Mã thuộc `{400, 415}` (C-05)
+B2 [SL] Bị từ chối: mã không thuộc 2xx và body không có `token` (C-05)","Negative","Xử lý lỗi: `Content-Type` của request","C-05, C-09, C-01; response `400`, `415`","CC, SL","Điểm kiểm e2. Tập mã ở mức Suy luận theo quyết định duyệt bước 1.","AI","",""
+"107","TC-LOGIN-107","TC-LOGIN-G4-16","Kiểm tra đăng nhập không gây lỗi server khi request không có header `Content-Type`","C-05: sai `Content-Type` của request trả `400` hoặc `415`, không `500`","API-1 Login / schema và xử lý lỗi","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test.","B1. [SETUP] Đăng ký R
+B2. `POST /api/login`, `Content-Type`: (không gửi header), body ở cột Data","`{""email"": ""<R>"", ""password"": ""Rieng123!""}`","B1 [SETUP] `200`
+B2 [CC] Mã không phải `500`; body không chứa `node_modules`, `.js:` hay dòng bắt đầu bằng `at ` (C-09)
+B2 [CC] Response là JSON: header `Content-Type` bắt đầu bằng `application/json` và body phân giải được (C-01)
+B2 [SL] Mã thuộc `{400, 415}` (C-05)
+B2 [SL] Bị từ chối: mã không thuộc 2xx và body không có `token` (C-05)","Negative","Xử lý lỗi: `Content-Type` của request","C-05, C-09, C-01; response `400`, `415`","CC, SL","Điểm kiểm e4. Tập mã ở mức Suy luận theo quyết định duyệt bước 1.","AI","",""
+"108","TC-LOGIN-108","TC-LOGIN-G4-17","Kiểm tra đăng nhập thành công khi `Content-Type` có tham số `charset=utf-8`","SPEC L25: `application/json; charset=utf-8` vẫn là JSON hợp lệ; ca đối chứng của nhóm sai `Content-Type`","API-1 Login / schema và xử lý lỗi","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test.","B1. [SETUP] Đăng ký R
+B2. `POST /api/login`, `Content-Type`: `application/json; charset=utf-8`, body ở cột Data","`{""email"": ""<R>"", ""password"": ""Rieng123!""}`","B1 [SETUP] `200`
+B2 [SL] `200`, có `token`
+B2 [CC] Mã không phải `500` (C-09)","Positive","Xử lý lỗi: `Content-Type` của request","SPEC L25; C-05","SL, CC","Điểm kiểm e6.","AI","",""
+"109","TC-LOGIN-109","TC-LOGIN-G4-18","Kiểm tra `/api/login` từ chối phương thức `GET`","C-06: đường dẫn tồn tại nhưng sai HTTP method trả `405`","API-1 Login / schema và xử lý lỗi","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test.","B1. [SETUP] Đăng ký R
+B2. `GET /api/login` với dữ liệu ở cột Data","(không có body); URL: `{{baseUrl}}/api/login?email=<R>&password=Rieng123!`","B1 [SETUP] `200`
+B2 [SL] `405` (C-06)
+B2 [TL] Body không có `token` (SPEC L24: đăng nhập là `POST`)
+B2 [CC] Mã không phải `500`; không lộ stack trace (C-09)
+B2 [CC] Body là JSON object và validate được với schema `Error`: có `message` hoặc `error` là chuỗi không rỗng (C-01)
+B2 [CC] Header `Content-Type` của response bắt đầu bằng `application/json` (C-01)","Negative","Xử lý lỗi: HTTP method","C-06, C-01, C-09; `x-other-methods`","SL, TL, CC","Điểm kiểm f1. Thông tin đăng nhập đúng của R nằm ở query string.","AI","",""
+"110","TC-LOGIN-110","TC-LOGIN-G4-19","Kiểm tra `/api/login` từ chối phương thức `PUT`","C-06: đường dẫn tồn tại nhưng sai HTTP method trả `405`","API-1 Login / schema và xử lý lỗi","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test.","B1. [SETUP] Đăng ký R
+B2. `PUT /api/login` với dữ liệu ở cột Data","`{""email"": ""<R>"", ""password"": ""Rieng123!""}`","B1 [SETUP] `200`
+B2 [SL] `405` (C-06)
+B2 [TL] Body không có `token` (SPEC L24: đăng nhập là `POST`)
+B2 [CC] Mã không phải `500`; không lộ stack trace (C-09)
+B2 [CC] Body là JSON object và validate được với schema `Error`: có `message` hoặc `error` là chuỗi không rỗng (C-01)
+B2 [CC] Header `Content-Type` của response bắt đầu bằng `application/json` (C-01)","Negative","Xử lý lỗi: HTTP method","C-06, C-01, C-09; `x-other-methods`","SL, TL, CC","Điểm kiểm f2. Body mang thông tin đăng nhập đúng của R.","AI","",""
+"111","TC-LOGIN-111","TC-LOGIN-G4-20","Kiểm tra đăng nhập thành công khi body có thêm một trường không liên quan","C-07: trường thừa thông thường bị bỏ qua","API-1 Login / schema và xử lý lỗi","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test.","B1. [SETUP] Đăng ký R
+B2. `POST /api/login` với body ở cột Data","`{""email"": ""<R>"", ""password"": ""Rieng123!"", ""foo"": ""bar""}`","B1 [SETUP] `200`
+B2 [SL] `200`, có `token` (C-07)
+B2 [TL] Nếu `200`: `user.email` là email của R (SRS L40)
+B2 [CC] Mã không phải `500` (C-09)","Positive","Xử lý lỗi: trường thừa","C-07, C-09","SL, TL, CC","Điểm kiểm g1.","AI","",""
+"112","TC-LOGIN-112","TC-LOGIN-G4-21","Kiểm tra đăng nhập thành công khi body có thêm một trường là object lồng nhiều cấp","C-07, C-09: trường thừa có cấu trúc lồng bị bỏ qua, không gây `500`","API-1 Login / schema và xử lý lỗi","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test.","B1. [SETUP] Đăng ký R
+B2. `POST /api/login` với body ở cột Data","`{""email"": ""<R>"", ""password"": ""Rieng123!"", ""extra"": {""a"": {""b"": [1, 2, 3]}}}`","B1 [SETUP] `200`
+B2 [SL] `200`, có `token` (C-07)
+B2 [TL] Nếu `200`: `user.email` là email của R (SRS L40)
+B2 [CC] Mã không phải `500` (C-09)","Positive","Xử lý lỗi: trường thừa","C-07, C-09","SL, TL, CC","Điểm kiểm g3.","AI","",""
+"113","TC-LOGIN-113","TC-LOGIN-G4-22","Kiểm tra đăng nhập bị từ chối khi thông tin đăng nhập nằm ở query string còn body là object rỗng","L-16: `email`, `password` phải nằm trong body; thông tin ở URL không được dùng để đăng nhập","API-1 Login / schema và xử lý lỗi","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R, đăng ký trong chính test.","B1. [SETUP] Đăng ký R
+B2. `POST {{baseUrl}}/api/login?email=<R>&password=Rieng123!`, header `Content-Type: application/json`, body ở cột Data","`{}`; query string mang email (mã hóa URL) và mật khẩu đúng của R","B1 [SETUP] `200`
+B2 [CC] `400`: body thiếu `email` và `password` (L-16)
+B2 [TL] Bị từ chối: mã không thuộc 2xx và body không có `token`
+B2 [CC] Body là JSON object và validate được với schema `Error`: có `message` hoặc `error` là chuỗi không rỗng (C-01)
+B2 [CC] Header `Content-Type` của response bắt đầu bằng `application/json` (C-01)","Negative","Xử lý lỗi: trường thừa","L-16, C-01","CC, TL","Điểm kiểm g8.","AI","",""
