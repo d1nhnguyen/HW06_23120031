@@ -1,0 +1,1022 @@
+[
+  {
+    "tc": "TC-LOGIN-001",
+    "title": "Kiểm tra đăng nhập thành công khi email và mật khẩu của tài khoản thường đều đúng",
+    "register": null,
+    "body": "{\"email\": \"test@eshop.com\", \"password\": \"Test1234!\"}",
+    "checks": [
+      {
+        "name": "TC-LOGIN-001 B1 [TL] Mã `200` (SPEC L32)",
+        "k": "status_eq",
+        "a": 200
+      },
+      {
+        "name": "TC-LOGIN-001 B1 [TL] `token` là chuỗi JWT gồm ba phần ngăn bởi dấu chấm (SPEC L32, L-01)",
+        "k": "jwt_token"
+      },
+      {
+        "name": "TC-LOGIN-001 B1 [TL] Có object `user` (SPEC L32)",
+        "k": "user_object"
+      },
+      {
+        "name": "TC-LOGIN-001 B1 [SL] `user` có đủ `id`, `name`, `email`, `role` (L-01)",
+        "k": "user_has",
+        "a": [
+          "id",
+          "name",
+          "email",
+          "role"
+        ]
+      },
+      {
+        "name": "TC-LOGIN-001 B1 [SL] `user.email` = `test@eshop.com` và `user.role` = `\"user\"` (L-01, L-17)",
+        "k": "user_email_role",
+        "a": {
+          "email": "test@eshop.com",
+          "role": "user"
+        }
+      },
+      {
+        "name": "TC-LOGIN-001 B1 [CC] `user` không có `password` (L-02)",
+        "k": "user_lacks",
+        "a": [
+          "password"
+        ]
+      },
+      {
+        "name": "TC-LOGIN-001 B1 [CC] `user` không có `login_attempts`, `locked_until`, `reset_token` (L-02)",
+        "k": "user_lacks",
+        "a": [
+          "login_attempts",
+          "locked_until",
+          "reset_token"
+        ]
+      }
+    ]
+  },
+  {
+    "tc": "TC-LOGIN-002",
+    "title": "Kiểm tra đăng nhập thành công khi email viết hoa toàn bộ so với lúc đăng ký",
+    "register": "{\"name\": \"SV G1 ev3\", \"email\": \"sv23120031.g1.ev3.<hậu tố>@example.com\", \"password\": \"Rieng123!\"}",
+    "body": "{\"email\": \"SV23120031.G1.EV3.<hậu tố>@EXAMPLE.COM\", \"password\": \"Rieng123!\"}",
+    "checks": [
+      {
+        "name": "TC-LOGIN-002 B1 [SL] Mã `200` và có `token` (L-14)",
+        "k": "status_200_token"
+      },
+      {
+        "name": "TC-LOGIN-002 B1 [SL] `user.email` bằng email của R khi so sánh không phân biệt hoa/thường (L-14)",
+        "k": "user_email_ci_R"
+      },
+      {
+        "name": "TC-LOGIN-002 B1 [CC] Mã không phải `500` (C-09)",
+        "k": "status_not_500"
+      }
+    ]
+  },
+  {
+    "tc": "TC-LOGIN-003",
+    "title": "Kiểm tra đăng nhập thành công khi email có khoảng trắng ở đầu và cuối",
+    "register": "{\"name\": \"SV G1 ev4\", \"email\": \"sv23120031.g1.ev4.<hậu tố>@example.com\", \"password\": \"Rieng123!\"}",
+    "body": "{\"email\": \"  sv23120031.g1.ev4.<hậu tố>@example.com  \", \"password\": \"Rieng123!\"}",
+    "checks": [
+      {
+        "name": "TC-LOGIN-003 B1 [SL] Mã `200` và có `token` (L-14)",
+        "k": "status_200_token"
+      },
+      {
+        "name": "TC-LOGIN-003 B1 [SL] `user.email` bằng email của R, không có khoảng trắng (L-14)",
+        "k": "user_email_eq_R"
+      },
+      {
+        "name": "TC-LOGIN-003 B1 [CC] Mã không phải `500` (C-09)",
+        "k": "status_not_500"
+      }
+    ]
+  },
+  {
+    "tc": "TC-LOGIN-004",
+    "title": "Kiểm tra đăng nhập bị từ chối khi email đúng định dạng nhưng chưa đăng ký",
+    "register": null,
+    "body": "{\"email\": \"sv23120031.g1.ei1.<hậu tố>@example.com\", \"password\": \"Rieng123!\"}",
+    "checks": [
+      {
+        "name": "TC-LOGIN-004 B1 [CC] Mã `401` (L-03)",
+        "k": "status_eq",
+        "a": 401
+      },
+      {
+        "name": "TC-LOGIN-004 B1 [TL] Body không có `token` (SPEC L32: token chỉ trả khi đăng nhập thành công)",
+        "k": "no_token"
+      },
+      {
+        "name": "TC-LOGIN-004 B1 [CC] Mã không phải `500` (C-09)",
+        "k": "status_not_500"
+      },
+      {
+        "name": "TC-LOGIN-004 B1 [CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)",
+        "k": "error_body"
+      }
+    ]
+  },
+  {
+    "tc": "TC-LOGIN-005",
+    "title": "Kiểm tra đăng nhập bị từ chối khi email thiếu ký tự `@`",
+    "register": "{\"name\": \"SV G1 ei2\", \"email\": \"sv23120031.g1.ei2.<hậu tố>@example.com\", \"password\": \"Rieng123!\"}",
+    "body": "{\"email\": \"sv23120031.g1.ei2.<hậu tố>example.com\", \"password\": \"Rieng123!\"}",
+    "checks": [
+      {
+        "name": "TC-LOGIN-005 B1 [SL] Mã `400` (L-13)",
+        "k": "status_eq",
+        "a": 400
+      },
+      {
+        "name": "TC-LOGIN-005 B1 [CC] Mã thuộc 4xx: không `2xx`, không `5xx` (C-02, C-09)",
+        "k": "status_4xx"
+      },
+      {
+        "name": "TC-LOGIN-005 B1 [TL] Body không có `token` (SPEC L32: token chỉ trả khi đăng nhập thành công)",
+        "k": "no_token"
+      },
+      {
+        "name": "TC-LOGIN-005 B1 [CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)",
+        "k": "error_body"
+      }
+    ]
+  },
+  {
+    "tc": "TC-LOGIN-006",
+    "title": "Kiểm tra đăng nhập bị từ chối khi email thiếu phần tên trước `@`",
+    "register": null,
+    "body": "{\"email\": \"@example.com\", \"password\": \"Rieng123!\"}",
+    "checks": [
+      {
+        "name": "TC-LOGIN-006 B1 [SL] Mã `400` (L-13)",
+        "k": "status_eq",
+        "a": 400
+      },
+      {
+        "name": "TC-LOGIN-006 B1 [CC] Mã thuộc 4xx: không `2xx`, không `5xx` (C-02, C-09)",
+        "k": "status_4xx"
+      },
+      {
+        "name": "TC-LOGIN-006 B1 [TL] Body không có `token` (SPEC L32: token chỉ trả khi đăng nhập thành công)",
+        "k": "no_token"
+      },
+      {
+        "name": "TC-LOGIN-006 B1 [CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)",
+        "k": "error_body"
+      }
+    ]
+  },
+  {
+    "tc": "TC-LOGIN-007",
+    "title": "Kiểm tra đăng nhập bị từ chối khi email thiếu tên miền sau `@`",
+    "register": "{\"name\": \"SV G1 ei4\", \"email\": \"sv23120031.g1.ei4.<hậu tố>@example.com\", \"password\": \"Rieng123!\"}",
+    "body": "{\"email\": \"sv23120031.g1.ei4.<hậu tố>@\", \"password\": \"Rieng123!\"}",
+    "checks": [
+      {
+        "name": "TC-LOGIN-007 B1 [SL] Mã `400` (L-13)",
+        "k": "status_eq",
+        "a": 400
+      },
+      {
+        "name": "TC-LOGIN-007 B1 [CC] Mã thuộc 4xx: không `2xx`, không `5xx` (C-02, C-09)",
+        "k": "status_4xx"
+      },
+      {
+        "name": "TC-LOGIN-007 B1 [TL] Body không có `token` (SPEC L32: token chỉ trả khi đăng nhập thành công)",
+        "k": "no_token"
+      },
+      {
+        "name": "TC-LOGIN-007 B1 [CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)",
+        "k": "error_body"
+      }
+    ]
+  },
+  {
+    "tc": "TC-LOGIN-008",
+    "title": "Kiểm tra đăng nhập bị từ chối khi email tên miền không có dấu chấm",
+    "register": "{\"name\": \"SV G1 ei5\", \"email\": \"sv23120031.g1.ei5.<hậu tố>@example.com\", \"password\": \"Rieng123!\"}",
+    "body": "{\"email\": \"sv23120031.g1.ei5.<hậu tố>@example\", \"password\": \"Rieng123!\"}",
+    "checks": [
+      {
+        "name": "TC-LOGIN-008 B1 [SL] Mã `400` (L-13)",
+        "k": "status_eq",
+        "a": 400
+      },
+      {
+        "name": "TC-LOGIN-008 B1 [CC] Mã thuộc 4xx: không `2xx`, không `5xx` (C-02, C-09)",
+        "k": "status_4xx"
+      },
+      {
+        "name": "TC-LOGIN-008 B1 [TL] Body không có `token` (SPEC L32: token chỉ trả khi đăng nhập thành công)",
+        "k": "no_token"
+      },
+      {
+        "name": "TC-LOGIN-008 B1 [CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)",
+        "k": "error_body"
+      }
+    ]
+  },
+  {
+    "tc": "TC-LOGIN-009",
+    "title": "Kiểm tra đăng nhập bị từ chối khi email có hai ký tự `@`",
+    "register": "{\"name\": \"SV G1 ei6\", \"email\": \"sv23120031.g1.ei6.<hậu tố>@example.com\", \"password\": \"Rieng123!\"}",
+    "body": "{\"email\": \"sv23120031.g1.ei6.<hậu tố>@@example.com\", \"password\": \"Rieng123!\"}",
+    "checks": [
+      {
+        "name": "TC-LOGIN-009 B1 [SL] Mã `400` (L-13)",
+        "k": "status_eq",
+        "a": 400
+      },
+      {
+        "name": "TC-LOGIN-009 B1 [CC] Mã thuộc 4xx: không `2xx`, không `5xx` (C-02, C-09)",
+        "k": "status_4xx"
+      },
+      {
+        "name": "TC-LOGIN-009 B1 [TL] Body không có `token` (SPEC L32: token chỉ trả khi đăng nhập thành công)",
+        "k": "no_token"
+      },
+      {
+        "name": "TC-LOGIN-009 B1 [CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)",
+        "k": "error_body"
+      }
+    ]
+  },
+  {
+    "tc": "TC-LOGIN-010",
+    "title": "Kiểm tra đăng nhập bị từ chối khi email có khoảng trắng ở giữa",
+    "register": "{\"name\": \"SV G1 ei7\", \"email\": \"sv23120031.g1.ei7.<hậu tố>@example.com\", \"password\": \"Rieng123!\"}",
+    "body": "{\"email\": \"sv23120031 g1.ei7.<hậu tố>@example.com\", \"password\": \"Rieng123!\"}",
+    "checks": [
+      {
+        "name": "TC-LOGIN-010 B1 [SL] Mã `400` (L-13)",
+        "k": "status_eq",
+        "a": 400
+      },
+      {
+        "name": "TC-LOGIN-010 B1 [CC] Mã thuộc 4xx: không `2xx`, không `5xx` (C-02, C-09)",
+        "k": "status_4xx"
+      },
+      {
+        "name": "TC-LOGIN-010 B1 [TL] Body không có `token` (SPEC L32: token chỉ trả khi đăng nhập thành công)",
+        "k": "no_token"
+      },
+      {
+        "name": "TC-LOGIN-010 B1 [CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)",
+        "k": "error_body"
+      }
+    ]
+  },
+  {
+    "tc": "TC-LOGIN-011",
+    "title": "Kiểm tra đăng nhập bị từ chối khi không gửi trường `email`",
+    "register": null,
+    "body": "{\"password\": \"Rieng123!\"}",
+    "checks": [
+      {
+        "name": "TC-LOGIN-011 B1 [CC] Mã `400` (L-16, C-02)",
+        "k": "status_eq",
+        "a": 400
+      },
+      {
+        "name": "TC-LOGIN-011 B1 [TL] Body không có `token` (SPEC L32: token chỉ trả khi đăng nhập thành công)",
+        "k": "no_token"
+      },
+      {
+        "name": "TC-LOGIN-011 B1 [CC] Mã không phải `500` (C-09)",
+        "k": "status_not_500"
+      },
+      {
+        "name": "TC-LOGIN-011 B1 [CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)",
+        "k": "error_body"
+      }
+    ]
+  },
+  {
+    "tc": "TC-LOGIN-012",
+    "title": "Kiểm tra đăng nhập bị từ chối khi `email` là `null`",
+    "register": null,
+    "body": "{\"email\": null, \"password\": \"Rieng123!\"}",
+    "checks": [
+      {
+        "name": "TC-LOGIN-012 B1 [CC] Mã `400` (L-16, C-11)",
+        "k": "status_eq",
+        "a": 400
+      },
+      {
+        "name": "TC-LOGIN-012 B1 [TL] Body không có `token` (SPEC L32: token chỉ trả khi đăng nhập thành công)",
+        "k": "no_token"
+      },
+      {
+        "name": "TC-LOGIN-012 B1 [CC] Mã không phải `500` (C-09)",
+        "k": "status_not_500"
+      },
+      {
+        "name": "TC-LOGIN-012 B1 [CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)",
+        "k": "error_body"
+      }
+    ]
+  },
+  {
+    "tc": "TC-LOGIN-013",
+    "title": "Kiểm tra đăng nhập bị từ chối khi `email` là chuỗi rỗng",
+    "register": null,
+    "body": "{\"email\": \"\", \"password\": \"Rieng123!\"}",
+    "checks": [
+      {
+        "name": "TC-LOGIN-013 B1 [CC] Mã `400` (L-16, C-12)",
+        "k": "status_eq",
+        "a": 400
+      },
+      {
+        "name": "TC-LOGIN-013 B1 [TL] Body không có `token` (SPEC L32: token chỉ trả khi đăng nhập thành công)",
+        "k": "no_token"
+      },
+      {
+        "name": "TC-LOGIN-013 B1 [CC] Mã không phải `500` (C-09)",
+        "k": "status_not_500"
+      },
+      {
+        "name": "TC-LOGIN-013 B1 [CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)",
+        "k": "error_body"
+      }
+    ]
+  },
+  {
+    "tc": "TC-LOGIN-014",
+    "title": "Kiểm tra đăng nhập bị từ chối khi `email` chỉ gồm khoảng trắng",
+    "register": null,
+    "body": "{\"email\": \"   \", \"password\": \"Rieng123!\"}",
+    "checks": [
+      {
+        "name": "TC-LOGIN-014 B1 [SL] Mã `400` (L-14, L-16)",
+        "k": "status_eq",
+        "a": 400
+      },
+      {
+        "name": "TC-LOGIN-014 B1 [CC] Mã thuộc 4xx: không `2xx`, không `5xx` (C-02, C-09)",
+        "k": "status_4xx"
+      },
+      {
+        "name": "TC-LOGIN-014 B1 [TL] Body không có `token` (SPEC L32: token chỉ trả khi đăng nhập thành công)",
+        "k": "no_token"
+      },
+      {
+        "name": "TC-LOGIN-014 B1 [CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)",
+        "k": "error_body"
+      }
+    ]
+  },
+  {
+    "tc": "TC-LOGIN-015",
+    "title": "Kiểm tra đăng nhập bị từ chối khi `email` có kiểu số",
+    "register": null,
+    "body": "{\"email\": 12345, \"password\": \"Rieng123!\"}",
+    "checks": [
+      {
+        "name": "TC-LOGIN-015 B1 [CC] Mã `400` (C-11)",
+        "k": "status_eq",
+        "a": 400
+      },
+      {
+        "name": "TC-LOGIN-015 B1 [TL] Body không có `token` (SPEC L32: token chỉ trả khi đăng nhập thành công)",
+        "k": "no_token"
+      },
+      {
+        "name": "TC-LOGIN-015 B1 [CC] Mã không phải `500` (C-09)",
+        "k": "status_not_500"
+      },
+      {
+        "name": "TC-LOGIN-015 B1 [CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)",
+        "k": "error_body"
+      }
+    ]
+  },
+  {
+    "tc": "TC-LOGIN-016",
+    "title": "Kiểm tra đăng nhập bị từ chối khi `email` có kiểu boolean",
+    "register": null,
+    "body": "{\"email\": true, \"password\": \"Rieng123!\"}",
+    "checks": [
+      {
+        "name": "TC-LOGIN-016 B1 [CC] Mã `400` (C-11)",
+        "k": "status_eq",
+        "a": 400
+      },
+      {
+        "name": "TC-LOGIN-016 B1 [TL] Body không có `token` (SPEC L32: token chỉ trả khi đăng nhập thành công)",
+        "k": "no_token"
+      },
+      {
+        "name": "TC-LOGIN-016 B1 [CC] Mã không phải `500` (C-09)",
+        "k": "status_not_500"
+      },
+      {
+        "name": "TC-LOGIN-016 B1 [CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)",
+        "k": "error_body"
+      }
+    ]
+  },
+  {
+    "tc": "TC-LOGIN-017",
+    "title": "Kiểm tra đăng nhập bị từ chối khi `email` có kiểu mảng",
+    "register": "{\"name\": \"SV G1 ei14\", \"email\": \"sv23120031.g1.ei14.<hậu tố>@example.com\", \"password\": \"Rieng123!\"}",
+    "body": "{\"email\": [\"<email của R>\"], \"password\": \"Rieng123!\"}",
+    "checks": [
+      {
+        "name": "TC-LOGIN-017 B1 [CC] Mã `400` (C-11)",
+        "k": "status_eq",
+        "a": 400
+      },
+      {
+        "name": "TC-LOGIN-017 B1 [TL] Body không có `token` (SPEC L32: token chỉ trả khi đăng nhập thành công)",
+        "k": "no_token"
+      },
+      {
+        "name": "TC-LOGIN-017 B1 [CC] Mã không phải `500` (C-09)",
+        "k": "status_not_500"
+      },
+      {
+        "name": "TC-LOGIN-017 B1 [CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)",
+        "k": "error_body"
+      }
+    ]
+  },
+  {
+    "tc": "TC-LOGIN-018",
+    "title": "Kiểm tra đăng nhập bị từ chối khi `email` có kiểu object",
+    "register": "{\"name\": \"SV G1 ei15\", \"email\": \"sv23120031.g1.ei15.<hậu tố>@example.com\", \"password\": \"Rieng123!\"}",
+    "body": "{\"email\": {\"value\": \"<email của R>\"}, \"password\": \"Rieng123!\"}",
+    "checks": [
+      {
+        "name": "TC-LOGIN-018 B1 [CC] Mã `400` (C-11)",
+        "k": "status_eq",
+        "a": 400
+      },
+      {
+        "name": "TC-LOGIN-018 B1 [TL] Body không có `token` (SPEC L32: token chỉ trả khi đăng nhập thành công)",
+        "k": "no_token"
+      },
+      {
+        "name": "TC-LOGIN-018 B1 [CC] Mã không phải `500` (C-09)",
+        "k": "status_not_500"
+      },
+      {
+        "name": "TC-LOGIN-018 B1 [CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)",
+        "k": "error_body"
+      }
+    ]
+  },
+  {
+    "tc": "TC-LOGIN-019",
+    "title": "Kiểm tra đăng nhập khi email dài 5 ký tự, ngắn nhất còn đúng định dạng",
+    "register": null,
+    "body": "{\"email\": \"a@b.c\", \"password\": \"Rieng123!\"}",
+    "checks": [
+      {
+        "name": "TC-LOGIN-019 B1 [CC] Mã thuộc 4xx: không `2xx`, không `5xx` (L-03, C-09)",
+        "k": "status_4xx"
+      },
+      {
+        "name": "TC-LOGIN-019 B1 [SL] Mã đúng `401`, không phải `400` (L-13)",
+        "k": "status_eq",
+        "a": 401
+      },
+      {
+        "name": "TC-LOGIN-019 B1 [TL] Body không có `token` (SPEC L32: token chỉ trả khi đăng nhập thành công)",
+        "k": "no_token"
+      },
+      {
+        "name": "TC-LOGIN-019 B1 [CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)",
+        "k": "error_body"
+      }
+    ]
+  },
+  {
+    "tc": "TC-LOGIN-020",
+    "title": "Kiểm tra đăng nhập bị từ chối khi email dài 4 ký tự, thiếu phần sau dấu chấm",
+    "register": null,
+    "body": "{\"email\": \"a@b.\", \"password\": \"Rieng123!\"}",
+    "checks": [
+      {
+        "name": "TC-LOGIN-020 B1 [SL] Mã `400` (L-13)",
+        "k": "status_eq",
+        "a": 400
+      },
+      {
+        "name": "TC-LOGIN-020 B1 [CC] Mã thuộc 4xx: không `2xx`, không `5xx` (C-02, C-09)",
+        "k": "status_4xx"
+      },
+      {
+        "name": "TC-LOGIN-020 B1 [TL] Body không có `token` (SPEC L32: token chỉ trả khi đăng nhập thành công)",
+        "k": "no_token"
+      },
+      {
+        "name": "TC-LOGIN-020 B1 [CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)",
+        "k": "error_body"
+      }
+    ]
+  },
+  {
+    "tc": "TC-LOGIN-021",
+    "title": "Kiểm tra đăng nhập khi email dài đúng 254 ký tự",
+    "register": null,
+    "body": "{\"email\":\"<rep:a:64>@<rep:b:63>.<rep:c:63>.<rep:d:57>.com\",\"password\":\"Rieng123!\"}",
+    "checks": [
+      {
+        "name": "TC-LOGIN-021 B1 [CC] Mã thuộc 4xx: không `2xx`, không `5xx` (L-03, C-09)",
+        "k": "status_4xx"
+      },
+      {
+        "name": "TC-LOGIN-021 B1 [SL] Mã đúng `401`, không phải `400` hay `413` (C-12)",
+        "k": "status_eq",
+        "a": 401
+      },
+      {
+        "name": "TC-LOGIN-021 B1 [TL] Body không có `token` (SPEC L32: token chỉ trả khi đăng nhập thành công)",
+        "k": "no_token"
+      },
+      {
+        "name": "TC-LOGIN-021 B1 [CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)",
+        "k": "error_body"
+      }
+    ]
+  },
+  {
+    "tc": "TC-LOGIN-022",
+    "title": "Kiểm tra đăng nhập khi email dài 255 ký tự, vượt ngưỡng một ký tự",
+    "register": null,
+    "body": "{\"email\":\"<rep:a:64>@<rep:b:63>.<rep:c:63>.<rep:d:58>.com\",\"password\":\"Rieng123!\"}",
+    "checks": [
+      {
+        "name": "TC-LOGIN-022 B1 [CC] Mã thuộc tập `{400, 413, 401}` (C-12, L-03)",
+        "k": "status_in",
+        "a": [
+          400,
+          413,
+          401
+        ]
+      },
+      {
+        "name": "TC-LOGIN-022 B1 [TL] Body không có `token` (SPEC L32: token chỉ trả khi đăng nhập thành công)",
+        "k": "no_token"
+      },
+      {
+        "name": "TC-LOGIN-022 B1 [CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)",
+        "k": "error_body"
+      }
+    ]
+  },
+  {
+    "tc": "TC-LOGIN-023",
+    "title": "Kiểm tra đăng nhập khi email dài 10 000 ký tự",
+    "register": null,
+    "body": "{\"email\":\"<rep:a:9990>@eshop.com\",\"password\":\"Rieng123!\"}",
+    "checks": [
+      {
+        "name": "TC-LOGIN-023 B1 [CC] Mã thuộc tập `{400, 413, 401}` (C-12, L-03)",
+        "k": "status_in",
+        "a": [
+          400,
+          413,
+          401
+        ]
+      },
+      {
+        "name": "TC-LOGIN-023 B1 [TL] Body không có `token` (SPEC L32: token chỉ trả khi đăng nhập thành công)",
+        "k": "no_token"
+      },
+      {
+        "name": "TC-LOGIN-023 B1 [CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)",
+        "k": "error_body"
+      }
+    ]
+  },
+  {
+    "tc": "TC-LOGIN-024",
+    "title": "Kiểm tra đăng nhập bị từ chối khi mật khẩu chỉ khác hoa/thường so với mật khẩu đúng",
+    "register": "{\"name\": \"SV G1 pi2\", \"email\": \"sv23120031.g1.pi2.<hậu tố>@example.com\", \"password\": \"Rieng123!\"}",
+    "body": "{\"email\": \"sv23120031.g1.pi2.<hậu tố>@example.com\", \"password\": \"rieng123!\"}",
+    "checks": [
+      {
+        "name": "TC-LOGIN-024 B1 [TL] Không đăng nhập được: mã không thuộc 2xx và body không có `token` (SRS L40–42, L-15)",
+        "k": "rejected"
+      },
+      {
+        "name": "TC-LOGIN-024 B1 [CC] Mã `401` (L-03)",
+        "k": "status_eq",
+        "a": 401
+      },
+      {
+        "name": "TC-LOGIN-024 B1 [CC] Mã không phải `500` (C-09)",
+        "k": "status_not_500"
+      },
+      {
+        "name": "TC-LOGIN-024 B1 [CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)",
+        "k": "error_body"
+      }
+    ]
+  },
+  {
+    "tc": "TC-LOGIN-025",
+    "title": "Kiểm tra đăng nhập bị từ chối khi mật khẩu là mật khẩu đúng thêm một khoảng trắng ở cuối",
+    "register": "{\"name\": \"SV G1 pi3\", \"email\": \"sv23120031.g1.pi3.<hậu tố>@example.com\", \"password\": \"Rieng123!\"}",
+    "body": "{\"email\": \"sv23120031.g1.pi3.<hậu tố>@example.com\", \"password\": \"Rieng123! \"}",
+    "checks": [
+      {
+        "name": "TC-LOGIN-025 B1 [TL] Không đăng nhập được: mã không thuộc 2xx và body không có `token` (SRS L40–42, L-15)",
+        "k": "rejected"
+      },
+      {
+        "name": "TC-LOGIN-025 B1 [CC] Mã `401` (L-03)",
+        "k": "status_eq",
+        "a": 401
+      },
+      {
+        "name": "TC-LOGIN-025 B1 [CC] Mã không phải `500` (C-09)",
+        "k": "status_not_500"
+      },
+      {
+        "name": "TC-LOGIN-025 B1 [CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)",
+        "k": "error_body"
+      }
+    ]
+  },
+  {
+    "tc": "TC-LOGIN-026",
+    "title": "Kiểm tra đăng nhập bị từ chối khi mật khẩu là mật khẩu đúng thêm một khoảng trắng ở đầu",
+    "register": "{\"name\": \"SV G1 pi4\", \"email\": \"sv23120031.g1.pi4.<hậu tố>@example.com\", \"password\": \"Rieng123!\"}",
+    "body": "{\"email\": \"sv23120031.g1.pi4.<hậu tố>@example.com\", \"password\": \" Rieng123!\"}",
+    "checks": [
+      {
+        "name": "TC-LOGIN-026 B1 [TL] Không đăng nhập được: mã không thuộc 2xx và body không có `token` (SRS L40–42, L-15)",
+        "k": "rejected"
+      },
+      {
+        "name": "TC-LOGIN-026 B1 [CC] Mã `401` (L-03)",
+        "k": "status_eq",
+        "a": 401
+      },
+      {
+        "name": "TC-LOGIN-026 B1 [CC] Mã không phải `500` (C-09)",
+        "k": "status_not_500"
+      },
+      {
+        "name": "TC-LOGIN-026 B1 [CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)",
+        "k": "error_body"
+      }
+    ]
+  },
+  {
+    "tc": "TC-LOGIN-027",
+    "title": "Kiểm tra đăng nhập bị từ chối khi mật khẩu là mật khẩu đúng thiếu ký tự cuối",
+    "register": "{\"name\": \"SV G1 pi5\", \"email\": \"sv23120031.g1.pi5.<hậu tố>@example.com\", \"password\": \"Rieng123!\"}",
+    "body": "{\"email\": \"sv23120031.g1.pi5.<hậu tố>@example.com\", \"password\": \"Rieng123\"}",
+    "checks": [
+      {
+        "name": "TC-LOGIN-027 B1 [TL] Không đăng nhập được: mã không thuộc 2xx và body không có `token` (SRS L40–42, L-15)",
+        "k": "rejected"
+      },
+      {
+        "name": "TC-LOGIN-027 B1 [CC] Mã `401` (L-03)",
+        "k": "status_eq",
+        "a": 401
+      },
+      {
+        "name": "TC-LOGIN-027 B1 [CC] Mã không phải `500` (C-09)",
+        "k": "status_not_500"
+      },
+      {
+        "name": "TC-LOGIN-027 B1 [CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)",
+        "k": "error_body"
+      }
+    ]
+  },
+  {
+    "tc": "TC-LOGIN-028",
+    "title": "Kiểm tra đăng nhập bị từ chối khi mật khẩu là mật khẩu đúng thừa một ký tự ở cuối",
+    "register": "{\"name\": \"SV G1 pi6\", \"email\": \"sv23120031.g1.pi6.<hậu tố>@example.com\", \"password\": \"Rieng123!\"}",
+    "body": "{\"email\": \"sv23120031.g1.pi6.<hậu tố>@example.com\", \"password\": \"Rieng123!!\"}",
+    "checks": [
+      {
+        "name": "TC-LOGIN-028 B1 [TL] Không đăng nhập được: mã không thuộc 2xx và body không có `token` (SRS L40–42, L-15)",
+        "k": "rejected"
+      },
+      {
+        "name": "TC-LOGIN-028 B1 [CC] Mã `401` (L-03)",
+        "k": "status_eq",
+        "a": 401
+      },
+      {
+        "name": "TC-LOGIN-028 B1 [CC] Mã không phải `500` (C-09)",
+        "k": "status_not_500"
+      },
+      {
+        "name": "TC-LOGIN-028 B1 [CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)",
+        "k": "error_body"
+      }
+    ]
+  },
+  {
+    "tc": "TC-LOGIN-029",
+    "title": "Kiểm tra đăng nhập trả lỗi sai thông tin khi mật khẩu không đạt quy tắc mật khẩu mạnh",
+    "register": "{\"name\": \"SV G1 pi7\", \"email\": \"sv23120031.g1.pi7.<hậu tố>@example.com\", \"password\": \"Rieng123!\"}",
+    "body": "{\"email\": \"sv23120031.g1.pi7.<hậu tố>@example.com\", \"password\": \"abc\"}",
+    "checks": [
+      {
+        "name": "TC-LOGIN-029 B1 [TL] Không đăng nhập được: mã không thuộc 2xx và body không có `token` (SRS L40–42, L-15)",
+        "k": "rejected"
+      },
+      {
+        "name": "TC-LOGIN-029 B1 [SL] Mã đúng `401`, không phải `400` (L-15)",
+        "k": "status_eq",
+        "a": 401
+      },
+      {
+        "name": "TC-LOGIN-029 B1 [CC] Mã không phải `500` (C-09)",
+        "k": "status_not_500"
+      },
+      {
+        "name": "TC-LOGIN-029 B1 [CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)",
+        "k": "error_body"
+      }
+    ]
+  },
+  {
+    "tc": "TC-LOGIN-030",
+    "title": "Kiểm tra đăng nhập bị từ chối khi `password` là `null`",
+    "register": "{\"name\": \"SV G1 pi9\", \"email\": \"sv23120031.g1.pi9.<hậu tố>@example.com\", \"password\": \"Rieng123!\"}",
+    "body": "{\"email\": \"sv23120031.g1.pi9.<hậu tố>@example.com\", \"password\": null}",
+    "checks": [
+      {
+        "name": "TC-LOGIN-030 B1 [CC] Mã `400` (L-16, C-11)",
+        "k": "status_eq",
+        "a": 400
+      },
+      {
+        "name": "TC-LOGIN-030 B1 [TL] Body không có `token` (SPEC L32: token chỉ trả khi đăng nhập thành công)",
+        "k": "no_token"
+      },
+      {
+        "name": "TC-LOGIN-030 B1 [CC] Mã không phải `500` (C-09)",
+        "k": "status_not_500"
+      },
+      {
+        "name": "TC-LOGIN-030 B1 [CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)",
+        "k": "error_body"
+      }
+    ]
+  },
+  {
+    "tc": "TC-LOGIN-031",
+    "title": "Kiểm tra đăng nhập bị từ chối khi `password` là chuỗi rỗng",
+    "register": "{\"name\": \"SV G1 pi10\", \"email\": \"sv23120031.g1.pi10.<hậu tố>@example.com\", \"password\": \"Rieng123!\"}",
+    "body": "{\"email\": \"sv23120031.g1.pi10.<hậu tố>@example.com\", \"password\": \"\"}",
+    "checks": [
+      {
+        "name": "TC-LOGIN-031 B1 [CC] Mã `400` (L-16, C-12)",
+        "k": "status_eq",
+        "a": 400
+      },
+      {
+        "name": "TC-LOGIN-031 B1 [TL] Body không có `token` (SPEC L32: token chỉ trả khi đăng nhập thành công)",
+        "k": "no_token"
+      },
+      {
+        "name": "TC-LOGIN-031 B1 [CC] Mã không phải `500` (C-09)",
+        "k": "status_not_500"
+      },
+      {
+        "name": "TC-LOGIN-031 B1 [CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)",
+        "k": "error_body"
+      }
+    ]
+  },
+  {
+    "tc": "TC-LOGIN-032",
+    "title": "Kiểm tra đăng nhập trả lỗi sai thông tin khi `password` chỉ gồm khoảng trắng",
+    "register": "{\"name\": \"SV G1 pi11\", \"email\": \"sv23120031.g1.pi11.<hậu tố>@example.com\", \"password\": \"Rieng123!\"}",
+    "body": "{\"email\": \"sv23120031.g1.pi11.<hậu tố>@example.com\", \"password\": \"   \"}",
+    "checks": [
+      {
+        "name": "TC-LOGIN-032 B1 [TL] Không đăng nhập được: mã không thuộc 2xx và body không có `token` (SRS L40–42, L-15)",
+        "k": "rejected"
+      },
+      {
+        "name": "TC-LOGIN-032 B1 [SL] Mã đúng `401`, không phải `400` (L-15; quyết định duyệt bước 1)",
+        "k": "status_eq",
+        "a": 401
+      },
+      {
+        "name": "TC-LOGIN-032 B1 [CC] Mã không phải `500` (C-09)",
+        "k": "status_not_500"
+      },
+      {
+        "name": "TC-LOGIN-032 B1 [CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)",
+        "k": "error_body"
+      }
+    ]
+  },
+  {
+    "tc": "TC-LOGIN-033",
+    "title": "Kiểm tra đăng nhập bị từ chối khi `password` có kiểu số",
+    "register": "{\"name\": \"SV G1 pi12\", \"email\": \"sv23120031.g1.pi12.<hậu tố>@example.com\", \"password\": \"Rieng123!\"}",
+    "body": "{\"email\": \"sv23120031.g1.pi12.<hậu tố>@example.com\", \"password\": 12345678}",
+    "checks": [
+      {
+        "name": "TC-LOGIN-033 B1 [CC] Mã `400` (C-11)",
+        "k": "status_eq",
+        "a": 400
+      },
+      {
+        "name": "TC-LOGIN-033 B1 [TL] Body không có `token` (SPEC L32: token chỉ trả khi đăng nhập thành công)",
+        "k": "no_token"
+      },
+      {
+        "name": "TC-LOGIN-033 B1 [CC] Mã không phải `500` (C-09)",
+        "k": "status_not_500"
+      },
+      {
+        "name": "TC-LOGIN-033 B1 [CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)",
+        "k": "error_body"
+      }
+    ]
+  },
+  {
+    "tc": "TC-LOGIN-034",
+    "title": "Kiểm tra đăng nhập bị từ chối khi `password` có kiểu boolean",
+    "register": "{\"name\": \"SV G1 pi13\", \"email\": \"sv23120031.g1.pi13.<hậu tố>@example.com\", \"password\": \"Rieng123!\"}",
+    "body": "{\"email\": \"sv23120031.g1.pi13.<hậu tố>@example.com\", \"password\": true}",
+    "checks": [
+      {
+        "name": "TC-LOGIN-034 B1 [CC] Mã `400` (C-11)",
+        "k": "status_eq",
+        "a": 400
+      },
+      {
+        "name": "TC-LOGIN-034 B1 [TL] Body không có `token` (SPEC L32: token chỉ trả khi đăng nhập thành công)",
+        "k": "no_token"
+      },
+      {
+        "name": "TC-LOGIN-034 B1 [CC] Mã không phải `500` (C-09)",
+        "k": "status_not_500"
+      },
+      {
+        "name": "TC-LOGIN-034 B1 [CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)",
+        "k": "error_body"
+      }
+    ]
+  },
+  {
+    "tc": "TC-LOGIN-035",
+    "title": "Kiểm tra đăng nhập bị từ chối khi `password` có kiểu mảng",
+    "register": "{\"name\": \"SV G1 pi14\", \"email\": \"sv23120031.g1.pi14.<hậu tố>@example.com\", \"password\": \"Rieng123!\"}",
+    "body": "{\"email\": \"sv23120031.g1.pi14.<hậu tố>@example.com\", \"password\": [\"Rieng123!\"]}",
+    "checks": [
+      {
+        "name": "TC-LOGIN-035 B1 [CC] Mã `400` (C-11)",
+        "k": "status_eq",
+        "a": 400
+      },
+      {
+        "name": "TC-LOGIN-035 B1 [TL] Body không có `token` (SPEC L32: token chỉ trả khi đăng nhập thành công)",
+        "k": "no_token"
+      },
+      {
+        "name": "TC-LOGIN-035 B1 [CC] Mã không phải `500` (C-09)",
+        "k": "status_not_500"
+      },
+      {
+        "name": "TC-LOGIN-035 B1 [CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)",
+        "k": "error_body"
+      }
+    ]
+  },
+  {
+    "tc": "TC-LOGIN-036",
+    "title": "Kiểm tra đăng nhập bị từ chối khi `password` có kiểu object",
+    "register": "{\"name\": \"SV G1 pi15\", \"email\": \"sv23120031.g1.pi15.<hậu tố>@example.com\", \"password\": \"Rieng123!\"}",
+    "body": "{\"email\": \"sv23120031.g1.pi15.<hậu tố>@example.com\", \"password\": {\"value\": \"Rieng123!\"}}",
+    "checks": [
+      {
+        "name": "TC-LOGIN-036 B1 [CC] Mã `400` (C-11)",
+        "k": "status_eq",
+        "a": 400
+      },
+      {
+        "name": "TC-LOGIN-036 B1 [TL] Body không có `token` (SPEC L32: token chỉ trả khi đăng nhập thành công)",
+        "k": "no_token"
+      },
+      {
+        "name": "TC-LOGIN-036 B1 [CC] Mã không phải `500` (C-09)",
+        "k": "status_not_500"
+      },
+      {
+        "name": "TC-LOGIN-036 B1 [CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)",
+        "k": "error_body"
+      }
+    ]
+  },
+  {
+    "tc": "TC-LOGIN-037",
+    "title": "Kiểm tra đăng nhập trả lỗi sai thông tin khi mật khẩu dài 1 ký tự",
+    "register": "{\"name\": \"SV G1 pb2\", \"email\": \"sv23120031.g1.pb2.<hậu tố>@example.com\", \"password\": \"Rieng123!\"}",
+    "body": "{\"email\": \"sv23120031.g1.pb2.<hậu tố>@example.com\", \"password\": \"a\"}",
+    "checks": [
+      {
+        "name": "TC-LOGIN-037 B1 [TL] Không đăng nhập được: mã không thuộc 2xx và body không có `token` (SRS L40–42, L-15)",
+        "k": "rejected"
+      },
+      {
+        "name": "TC-LOGIN-037 B1 [SL] Mã đúng `401`, không phải `400` (L-15, L-16)",
+        "k": "status_eq",
+        "a": 401
+      },
+      {
+        "name": "TC-LOGIN-037 B1 [CC] Mã không phải `500` (C-09)",
+        "k": "status_not_500"
+      },
+      {
+        "name": "TC-LOGIN-037 B1 [CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)",
+        "k": "error_body"
+      }
+    ]
+  },
+  {
+    "tc": "TC-LOGIN-038",
+    "title": "Kiểm tra đăng nhập trả lỗi sai thông tin khi mật khẩu dài đúng 128 ký tự",
+    "register": "{\"name\": \"SV G1 pb3\", \"email\": \"sv23120031.g1.pb3.<hậu tố>@example.com\", \"password\": \"Rieng123!\"}",
+    "body": "{\"email\":\"<email của R>\",\"password\":\"<rep:Aa1!:32>\"}",
+    "checks": [
+      {
+        "name": "TC-LOGIN-038 B1 [TL] Không đăng nhập được: mã không thuộc 2xx và body không có `token` (SRS L40–42, L-15)",
+        "k": "rejected"
+      },
+      {
+        "name": "TC-LOGIN-038 B1 [SL] Mã đúng `401`, không phải `400` hay `413` (C-12)",
+        "k": "status_eq",
+        "a": 401
+      },
+      {
+        "name": "TC-LOGIN-038 B1 [CC] Mã không phải `500` (C-09)",
+        "k": "status_not_500"
+      },
+      {
+        "name": "TC-LOGIN-038 B1 [CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)",
+        "k": "error_body"
+      }
+    ]
+  },
+  {
+    "tc": "TC-LOGIN-039",
+    "title": "Kiểm tra đăng nhập khi mật khẩu dài 129 ký tự, vượt ngưỡng một ký tự",
+    "register": "{\"name\": \"SV G1 pb4\", \"email\": \"sv23120031.g1.pb4.<hậu tố>@example.com\", \"password\": \"Rieng123!\"}",
+    "body": "{\"email\":\"<email của R>\",\"password\":\"<rep:Aa1!:32>x\"}",
+    "checks": [
+      {
+        "name": "TC-LOGIN-039 B1 [TL] Không đăng nhập được: mã không thuộc 2xx và body không có `token` (SRS L40–42, L-15)",
+        "k": "rejected"
+      },
+      {
+        "name": "TC-LOGIN-039 B1 [CC] Mã thuộc tập `{400, 413, 401}` (C-12, L-03)",
+        "k": "status_in",
+        "a": [
+          400,
+          413,
+          401
+        ]
+      },
+      {
+        "name": "TC-LOGIN-039 B1 [CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)",
+        "k": "error_body"
+      }
+    ]
+  },
+  {
+    "tc": "TC-LOGIN-040",
+    "title": "Kiểm tra đăng nhập khi mật khẩu dài 10 000 ký tự",
+    "register": "{\"name\": \"SV G1 pb5\", \"email\": \"sv23120031.g1.pb5.<hậu tố>@example.com\", \"password\": \"Rieng123!\"}",
+    "body": "{\"email\":\"<email của R>\",\"password\":\"<rep:Aa1!:2500>\"}",
+    "checks": [
+      {
+        "name": "TC-LOGIN-040 B1 [TL] Không đăng nhập được: mã không thuộc 2xx và body không có `token` (SRS L40–42, L-15)",
+        "k": "rejected"
+      },
+      {
+        "name": "TC-LOGIN-040 B1 [CC] Mã thuộc tập `{400, 413, 401}` (C-12, L-03)",
+        "k": "status_in",
+        "a": [
+          400,
+          413,
+          401
+        ]
+      },
+      {
+        "name": "TC-LOGIN-040 B1 [CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)",
+        "k": "error_body"
+      }
+    ]
+  }
+]
