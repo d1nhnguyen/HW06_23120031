@@ -207,8 +207,8 @@ paths:
             - sản phẩm trong giỏ không còn tồn tại (K-15);
             - body không phải JSON hợp lệ hoặc rỗng (C-05).
 
-            `total_amount` là số hợp lệ nhưng lệch tổng giỏ: được phép bỏ qua giá trị (trả 200/201
-            với tổng do backend tính) hoặc từ chối bằng 400 (K-01).
+            `total_amount` là số hợp lệ nhưng lệch tổng giỏ **không** thuộc nhóm này: backend bỏ qua
+            giá trị đó và vẫn tạo đơn với tổng do backend tính (K-01).
           x-inferred: true
           x-inferred-reason: "ORACLE C-02, C-05, K-01, K-03 → K-06, K-10, K-15."
           content:
