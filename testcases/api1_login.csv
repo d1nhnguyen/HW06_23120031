@@ -735,7 +735,7 @@ B2, B3 [CC] `401`, không có `token` (L-03)
 B4 [TL] Bị từ chối: mã không thuộc 2xx, không có `token` (L-06)
 B5 [SL] Bị từ chối, không cấp `token`: tài khoản R đã bị khóa sau 3 lần sai ở B2–B4 (SRS L42, L-07, L-14)
 B5 [SL] Mã thuộc `{423, 429}` (L-05)
-Mọi bước: [CC] mã không phải `500` (C-09)","State transition","Chuyển trạng thái × EP (tổ hợp)","L-14, L-05, L-06, L-07; SRS L41–42","TL, SL, CC","Vì sao AI bỏ sót: AI áp từng kỹ thuật riêng lẻ theo từng lượt (EP ở G1, state transition ở G2), không tổ hợp lớp biến thể hoa/thường với bộ đếm khóa; bản thân AI ở G1 cũng tự ghi tổ hợp này là ""ngoài lượt"".","SV","",""
+Mọi bước: [CC] mã không phải `500` (C-09)","State transition","Chuyển trạng thái × EP (tổ hợp)","L-14, L-19, L-05, L-06, L-07; SRS L41–42","TL, SL, CC","Vì sao AI bỏ sót: AI áp từng kỹ thuật riêng lẻ theo từng lượt (EP ở G1, state transition ở G2), không tổ hợp lớp biến thể hoa/thường với bộ đếm khóa; bản thân AI ở G1 cũng tự ghi tổ hợp này là ""ngoài lượt"".","SV","",""
 "115","TC-LOGIN-115","TC-LOGIN-SV-02","Kiểm tra đăng nhập bị từ chối khi ghép email của tài khoản A với mật khẩu đúng của tài khoản B","SRS L40, L-03, L-12: xác thực phải kiểm đúng cặp `(email, password)` thuộc cùng một tài khoản, và lần sai này không làm tăng bộ đếm khóa của tài khoản B","API-1 Login / bảo mật","ENV-LOCAL","Đã reset SUT. Hai tài khoản riêng A (`RiengA123!`) và B (`RiengB456!`) đăng ký trong chính test.","B1. [SETUP] Đăng ký A (`sv23120031.sv02a.<hậu tố>@example.com` / `RiengA123!`)
 B2. [SETUP] Đăng ký B (`sv23120031.sv02b.<hậu tố>@example.com` / `RiengB456!`)
 B3. `POST /api/login` với email của A và mật khẩu đúng của B
