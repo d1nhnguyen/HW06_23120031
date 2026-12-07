@@ -202,12 +202,12 @@ paths:
           description: |
             Yêu cầu bị từ chối, không tạo đơn:
             - `shipping_address` thiếu, `null`, rỗng, toàn khoảng trắng, sai kiểu, dài hơn 500 ký tự (K-04, K-05);
-            - `total_amount` có gửi nhưng là số âm, `0`, `null`, chuỗi, mảng hoặc object (K-06);
+            - `total_amount` có gửi nhưng sai kiểu: `null`, chuỗi (kể cả chuỗi số), mảng hoặc object (K-06);
             - giỏ hàng trống (K-03, K-10);
             - sản phẩm trong giỏ không còn tồn tại (K-15);
             - body không phải JSON hợp lệ hoặc rỗng (C-05).
 
-            `total_amount` là số hợp lệ nhưng lệch tổng giỏ **không** thuộc nhóm này: backend bỏ qua
+            `total_amount` là một số bất kỳ (lệch tổng giỏ, âm, `0`) **không** thuộc nhóm này: backend bỏ qua
             giá trị đó và vẫn tạo đơn với tổng do backend tính (K-01).
           x-inferred: true
           x-inferred-reason: "ORACLE C-02, C-05, K-01, K-03 → K-06, K-10, K-15."
@@ -454,14 +454,13 @@ components:
       properties:
         total_amount:
           type: number
-          minimum: 0
-          exclusiveMinimum: true
           description: |
             Có trong body mẫu của SPEC (L134) nhưng backend không được dùng giá trị này làm
-            tổng tiền của đơn (SRS L107, K-01). Nếu có gửi thì phải là số lớn hơn 0 (K-06).
+            tổng tiền của đơn (SRS L107, K-01). Mọi giá trị số, kể cả số âm và 0, đều bị bỏ qua;
+            chỉ giá trị sai kiểu mới bị từ chối 400 (K-06).
           example: 200000
           x-inferred: true
-          x-inferred-reason: "Kiểu số đọc từ body mẫu (C-11). Miền giá trị > 0 theo K-06. Không bắt buộc và không được lưu theo K-01."
+          x-inferred-reason: "Kiểu số đọc từ body mẫu (C-11). Không giới hạn miền giá trị vì mọi số đều bị bỏ qua (K-01, K-06). Không bắt buộc và không được lưu theo K-01."
         shipping_address:
           type: string
           minLength: 1
