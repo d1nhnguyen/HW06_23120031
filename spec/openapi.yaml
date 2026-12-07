@@ -29,7 +29,7 @@ info:
     - Body lỗi không chứa stack trace, đường dẫn hệ thống, câu lệnh SQL (C-09: Chuẩn chung).
     - Không assert nguyên văn thông báo lỗi; chỉ yêu cầu chuỗi không rỗng (C-10: quy ước viết test).
     - Trường thừa trong body bị bỏ qua (C-07: Suy luận), không đổi quyền (Chuẩn chung) và không đổi dữ liệu nghiệp vụ (Tài liệu).
-    - Gọi đúng đường dẫn nhưng sai HTTP method trả `405` (C-06: Suy luận), xem `x-other-methods` ở từng path.
+    - Gọi đúng đường dẫn nhưng sai HTTP method: không được thực hiện nghiệp vụ của endpoint (C-06: Tài liệu, `SPEC` ghi method của từng endpoint) và trả `405` (C-06: Suy luận), xem `x-other-methods` ở từng path.
   contact:
     name: Sinh viên 23120031
     url: https://github.com/d1nhnguyen/HW06_23120031
@@ -48,7 +48,7 @@ paths:
   /api/login:
     x-other-methods:
       x-inferred: true
-      x-inferred-reason: "ORACLE C-06: đường dẫn tồn tại nhưng sai method thì trả 405. OpenAPI không khai báo được response cho method không định nghĩa nên ghi ở extension này."
+      x-inferred-reason: "ORACLE C-06: đường dẫn tồn tại nhưng sai method thì trả 405 (Suy luận). Method khác POST không được thực hiện đăng nhập (Tài liệu, SPEC L24). OpenAPI không khai báo được response cho method không định nghĩa nên ghi ở extension này."
       status: 405
       schema: "#/components/schemas/Error"
     post:
@@ -151,7 +151,7 @@ paths:
   /api/checkout:
     x-other-methods:
       x-inferred: true
-      x-inferred-reason: "ORACLE C-06."
+      x-inferred-reason: "ORACLE C-06: mã 405 là Suy luận. Method khác POST không được tạo đơn hay xóa giỏ (Tài liệu, SPEC L130)."
       status: 405
       schema: "#/components/schemas/Error"
     post:
@@ -244,7 +244,7 @@ paths:
   /api/admin/orders/{id}/status:
     x-other-methods:
       x-inferred: true
-      x-inferred-reason: "ORACLE C-06."
+      x-inferred-reason: "ORACLE C-06: mã 405 là Suy luận. Method khác PUT không được đổi trạng thái đơn (Tài liệu, SPEC L181)."
       status: 405
       schema: "#/components/schemas/Error"
     put:
