@@ -173,6 +173,8 @@ paths:
         - Tài khoản admin được gọi như người dùng thường (K-13: Tài liệu).
         - Giỏ gắn với tài khoản, không gắn với token hay phiên (K-14: Suy luận). Checkout của một tài khoản không làm
           thay đổi giỏ hay đơn của tài khoản khác (K-14: Chuẩn chung).
+        - Token của tài khoản đã bị Admin xóa không được dùng để tạo đơn (K-17: Chuẩn chung); mã trả về là `401`
+          hoặc `403` (K-17: Suy luận).
         - Mã giảm giá nằm ngoài phạm vi endpoint này (K-11: quyết định phạm vi).
       security:
         - bearerAuth: []
