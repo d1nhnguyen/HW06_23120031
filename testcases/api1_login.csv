@@ -723,3 +723,48 @@ B2 [CC] `400`: body thiếu `email` và `password` (L-16)
 B2 [TL] Bị từ chối: mã không thuộc 2xx và body không có `token`
 B2 [CC] Body là JSON object và validate được với schema `Error`: có `message` hoặc `error` là chuỗi không rỗng (C-01)
 B2 [CC] Header `Content-Type` của response bắt đầu bằng `application/json` (C-01)","Negative","Xử lý lỗi: trường thừa","L-16, C-01","CC, TL","Điểm kiểm g8.","AI","VALID","Schema dẫn đúng tên trong `openapi.yaml`; response lỗi được kiểm cả body lẫn `Content-Type`; không trùng test của G1–G3."
+"114","TC-LOGIN-114","TC-LOGIN-SV-01","Kiểm tra đăng nhập sai 3 lần bằng các biến thể hoa/thường của cùng một email vẫn kích hoạt khóa tài khoản","L-14 × SRS L41–42: email so khớp không phân biệt hoa/thường nên bộ đếm sai phải gom về cùng tài khoản, không cho đổi hoa/thường để vượt cơ chế khóa","API-1 Login / khóa tài khoản × email","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R (`sv23120031.sv01.<hậu tố>@example.com`, mật khẩu `Rieng123!`), đăng ký trong chính test.","B1. [SETUP] Đăng ký R bằng `POST /api/register`
+B2. `POST /api/login` với email viết thường của R và mật khẩu sai (`Sai1!`)
+B3. `POST /api/login` với email viết HOA toàn bộ của R và mật khẩu sai (`Sai2!`)
+B4. `POST /api/login` với email viết lẫn hoa/thường của R và mật khẩu sai (`Sai3!`)
+B5. `POST /api/login` ngay sau B4 với email viết thường và mật khẩu đúng của R (`Rieng123!`)","B2: `{""email"": ""sv23120031.sv01.<hậu tố>@example.com"", ""password"": ""Sai1!""}`
+B3: `{""email"": ""SV23120031.SV01.<hậu tố>@EXAMPLE.COM"", ""password"": ""Sai2!""}`
+B4: `{""email"": ""Sv23120031.Sv01.<hậu tố>@Example.Com"", ""password"": ""Sai3!""}`
+B5: `{""email"": ""sv23120031.sv01.<hậu tố>@example.com"", ""password"": ""Rieng123!""}`","B1 [SETUP] `200`
+B2, B3 [CC] `401`, không có `token` (L-03)
+B4 [TL] Bị từ chối: mã không thuộc 2xx, không có `token` (L-06)
+B5 [SL] Bị từ chối, không cấp `token`: tài khoản R đã bị khóa sau 3 lần sai ở B2–B4 (SRS L42, L-07, L-14)
+B5 [SL] Mã thuộc `{423, 429}` (L-05)
+Mọi bước: [CC] mã không phải `500` (C-09)","State transition","Chuyển trạng thái × EP (tổ hợp)","L-14, L-05, L-06, L-07; SRS L41–42","TL, SL, CC","Vì sao AI bỏ sót: AI áp từng kỹ thuật riêng lẻ theo từng lượt (EP ở G1, state transition ở G2), không tổ hợp lớp biến thể hoa/thường với bộ đếm khóa; bản thân AI ở G1 cũng tự ghi tổ hợp này là ""ngoài lượt"".","SV","",""
+"115","TC-LOGIN-115","TC-LOGIN-SV-02","Kiểm tra đăng nhập bị từ chối khi ghép email của tài khoản A với mật khẩu đúng của tài khoản B","SRS L40, L-03, L-12: xác thực phải kiểm đúng cặp `(email, password)` thuộc cùng một tài khoản, và lần sai này không làm tăng bộ đếm khóa của tài khoản B","API-1 Login / bảo mật","ENV-LOCAL","Đã reset SUT. Hai tài khoản riêng A (`RiengA123!`) và B (`RiengB456!`) đăng ký trong chính test.","B1. [SETUP] Đăng ký A (`sv23120031.sv02a.<hậu tố>@example.com` / `RiengA123!`)
+B2. [SETUP] Đăng ký B (`sv23120031.sv02b.<hậu tố>@example.com` / `RiengB456!`)
+B3. `POST /api/login` với email của A và mật khẩu đúng của B
+B4. `POST /api/login` với email và mật khẩu đúng của B (xác minh B không bị ảnh hưởng)","B3: `{""email"": ""<A>"", ""password"": ""RiengB456!""}`
+B4: `{""email"": ""<B>"", ""password"": ""RiengB456!""}`","B1, B2 [SETUP] `200`
+B3 [TL] Bị từ chối: mã không thuộc 2xx và body không có `token` (SRS L40–43)
+B3 [CC] Mã `401`; body là JSON object có `message` hoặc `error` không rỗng, không lộ stack trace (L-03, C-01, C-09)
+B4 [TL] `200`, có `token`, `user.email` là `<B>` (L-12)
+Mọi bước: [CC] mã không phải `500` (C-09)","Security","Bảo mật: tổ hợp chéo tài khoản","L-03, L-12, C-01, C-09; SRS L40–43","TL, CC","Vì sao AI bỏ sót: Quy tắc ""mỗi test không hợp lệ chỉ sai một tham số"" ở G1 loại mất trường hợp cả hai giá trị `email` và `password` đều tồn tại và hợp lệ nhưng không thuộc cùng một tài khoản.","SV","",""
+"116","TC-LOGIN-116","TC-LOGIN-SV-03","Kiểm tra tài khoản vẫn bị khóa khi gửi 3 request đăng nhập sai đồng thời thay vì tuần tự","SRS L41–42, L-07: kiểm tra bộ đếm sai không bị race condition (lost update) khi nhiều request sai đến cùng lúc","API-1 Login / khóa tài khoản (đồng thời)","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R (`sv23120031.sv03.<hậu tố>@example.com`, mật khẩu `Rieng123!`), đăng ký trong chính test.","B1. [SETUP] Đăng ký R
+B2. Gửi đồng thời 3 request `POST /api/login` sai mật khẩu cho R (trong Postman/Newman dùng 3 lời gọi `pm.sendRequest` song song qua `Promise.all`, kèm header `X-Student-Id: 23120031`), chờ cả 3 phản hồi hoàn tất
+B3. Ngay sau khi B2 xong, gửi `POST /api/login` với mật khẩu đúng của R","B2 (×3 đồng thời): `{""email"": ""<R>"", ""password"": ""SaiMatKhau9!""}`
+B3: `{""email"": ""<R>"", ""password"": ""Rieng123!""}`","B1 [SETUP] `200`
+B2 [TL] Cả 3 request đều bị từ chối: mã không thuộc 2xx, không có `token`
+B3 [TL] Bị từ chối, không cấp `token`: 3 lần sai đồng thời vẫn cộng đủ bộ đếm và kích hoạt khóa R (SRS L41–42, L-07)
+B3 [SL] Mã thuộc `{423, 429}` (L-05)
+Mọi bước: [CC] mã không phải `500` (C-09)","State transition","Chuyển trạng thái × kiểm thử đồng thời (race condition)","L-05, L-07, C-09; SRS L41–42","TL, SL, CC","Vì sao AI bỏ sót: Bảng trạng thái × sự kiện ở lượt G2 chỉ mô hình hóa chuỗi sự kiện tuần tự, không sinh kịch bản xung đột cập nhật đồng thời (TOCTOU / race condition). Lưu ý: kết quả có thể không ổn định giữa các lần chạy, vì phụ thuộc thứ tự server xử lý 3 request đồng thời.","SV","",""
+"117","TC-LOGIN-117","TC-LOGIN-SV-04","Kiểm tra JWT token đã cấp trước khi tài khoản bị khóa có bị từ chối khi gọi API xác thực trong lúc khóa không","L-07, SEC-02: kiểm tra trạng thái khóa tài khoản có vô hiệu hóa phiên/token đang hoạt động hay không khi dùng token đó gọi `GET /api/users/me`","API-1 Login / bảo mật × vòng đời phiên","ENV-LOCAL","Đã reset SUT. Tài khoản riêng R (`sv23120031.sv04.<hậu tố>@example.com`, mật khẩu `Rieng123!`), đăng ký trong chính test.","B1. [SETUP] Đăng ký R
+B2. [SETUP] `POST /api/login` đúng cho R, lưu `token` thành `tokenTruocKhoa`
+B3. [SETUP] Gửi 3 lần `POST /api/login` sai mật khẩu cho R để đưa R vào trạng thái khóa
+B4. Gửi `GET /api/users/me` với header `Authorization: Bearer <tokenTruocKhoa>` trong lúc R đang bị khóa","B2: `{""email"": ""<R>"", ""password"": ""Rieng123!""}`
+B3 (×3): `{""email"": ""<R>"", ""password"": ""SaiMatKhau9!""}`
+B4: `GET {{baseUrl}}/api/users/me`, header `Authorization: Bearer <tokenTruocKhoa>`","B1, B2 [SETUP] `200`, nhận `tokenTruocKhoa`
+B3 [SETUP] Cả 3 lần bị từ chối (mã không thuộc 2xx, không có `token`)
+B4 [SL] Bị từ chối (`401` hoặc `403` hoặc `423`): tài khoản đang bị tạm khóa không được tiếp tục truy cập tài nguyên bảo mật bằng token cũ (L-07, SEC-02)
+Mọi bước: [CC] mã không phải `500` (C-09)","Security","Bảo mật: kiểm soát phiên sau chuyển trạng thái","L-07, C-03, C-09; SRS L42, L279 (SEC-02)","SL, CC","Vì sao AI bỏ sót: AI xem `POST /api/login` là điểm cuối độc lập, không theo dấu token đã cấp sang API được bảo vệ khác sau khi trạng thái tài khoản chuyển sang khóa.","SV","",""
+"118","TC-LOGIN-118","TC-LOGIN-SV-05","Kiểm tra response của `POST /api/login` không trả về header `X-Powered-By` làm lộ công nghệ server","C-13, OWASP API8 (Security Misconfiguration): response HTTP (cả thành công lẫn lỗi) không được tiết lộ framework/công nghệ phía server qua header `X-Powered-By`","API-1 Login / bảo mật (response headers)","ENV-LOCAL","Đã reset SUT (dữ liệu seed). Không cần tạo tài khoản mới.","B1. Gửi `POST /api/login` với tài khoản seed hợp lệ (`test@eshop.com` / `Test1234!`), kiểm tra response headers
+B2. Gửi `POST /api/login` với email chưa đăng ký (`sv23120031.sv05.<hậu tố>@example.com`), kiểm tra response headers (không đụng bộ đếm của `test@eshop.com`)","B1: `{""email"": ""test@eshop.com"", ""password"": ""Test1234!""}`
+B2: `{""email"": ""sv23120031.sv05.<hậu tố>@example.com"", ""password"": ""SaiMatKhau9!""}`","B1 [TL] `200`, có `token`
+B2 [CC] `401`, không có `token`
+B1, B2 [SL] Response không chứa header `X-Powered-By` (không phân biệt hoa/thường) (C-13, OWASP API8)
+Mọi bước: [CC] mã không phải `500` (C-09)","Security","Bảo mật: OWASP API8 (information disclosure)","C-13, C-09; OWASP API8:2023","TL, CC, SL","Vì sao AI bỏ sót: AI tự loại kiểm tra header bảo mật ở lượt G3 vì bảng oracle chưa có quyết định riêng cho response headers, tức giới hạn đến từ prompt/oracle.","SV","",""
