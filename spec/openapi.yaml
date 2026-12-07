@@ -206,7 +206,7 @@ paths:
           description: |
             Yêu cầu bị từ chối, không tạo đơn:
             - `shipping_address` thiếu, `null`, rỗng, toàn khoảng trắng, sai kiểu, dài hơn 500 ký tự (K-04, K-05);
-            - `total_amount` có gửi nhưng sai kiểu: `null`, chuỗi (kể cả chuỗi số), mảng hoặc object (K-06);
+            - `total_amount` có gửi nhưng sai kiểu: `null`, chuỗi (kể cả chuỗi số), boolean, mảng hoặc object (K-06);
             - giỏ hàng trống (K-03, K-10);
             - sản phẩm trong giỏ không còn tồn tại (K-15);
             - body không phải JSON hợp lệ hoặc rỗng (C-05).
