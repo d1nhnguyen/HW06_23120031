@@ -163,13 +163,16 @@ paths:
 
         Hành vi mong đợi ngoài schema (`SPEC` không viết ra; mã quyết định và mức căn cứ trong ngoặc):
         - Backend tự tính tổng tiền từ giỏ, theo giá sản phẩm trong CSDL; không bao giờ lưu
-          `total_amount` do client gửi (K-01: Tài liệu, SRS L105, L107; dùng giá trong CSDL là K-15: Suy luận).
+          `total_amount` do client gửi (K-01: Tài liệu, SRS L105, L107). Tổng không phụ thuộc `price` do client gửi ở
+          `POST /api/cart` (K-15: Chuẩn chung); khi giá trong CSDL đổi sau lúc thêm giỏ thì dùng giá hiện tại (K-15: Suy luận).
         - Đơn mới ở trạng thái `pending`, gắn với người dùng trong token, `shipping_address`
           khớp đầu vào (K-07, K-08: Tài liệu).
         - Sau khi thành công giỏ hàng bị xóa; đọc lại bằng `GET /api/cart` (K-09: Tài liệu, SRS L108).
         - Khi thất bại (4xx) không có đơn nào được tạo và giỏ hàng còn nguyên (K-16: Chuẩn chung).
         - Gửi lặp lần hai gặp giỏ trống nên nhận 400, không tạo đơn trùng (K-10: không tạo đơn trùng là Chuẩn chung, mã 400 là Suy luận).
         - Tài khoản admin được gọi như người dùng thường (K-13: Tài liệu).
+        - Giỏ gắn với tài khoản, không gắn với token hay phiên (K-14: Suy luận). Checkout của một tài khoản không làm
+          thay đổi giỏ hay đơn của tài khoản khác (K-14: Chuẩn chung).
         - Mã giảm giá nằm ngoài phạm vi endpoint này (K-11: quyết định phạm vi).
       security:
         - bearerAuth: []
