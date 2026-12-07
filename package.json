@@ -9,11 +9,15 @@
     "sut:reset": "scripts/sut.sh reset",
     "lint:openapi": "spectral lint spec/openapi.yaml --fail-severity warn",
     "smoke": "newman run postman/collection.json -e postman/env_local.json --folder \"00 Smoke\" -r cli,htmlextra --reporter-htmlextra-export reports/00_smoke.html --reporter-htmlextra-title \"EShop API – 23120031 – Smoke\"",
-    "test": "newman run postman/collection.json -e postman/env_local.json -r cli,htmlextra --reporter-htmlextra-export reports/newman.html --reporter-htmlextra-title \"EShop API – 23120031\""
+    "test": "newman run postman/collection.json -e postman/env_local.json -r cli,htmlextra --reporter-htmlextra-export reports/newman.html --reporter-htmlextra-title \"EShop API – 23120031\"",
+    "build": "node scripts/build_collection.js",
+    "test:api1:g1": "newman run postman/collection.json -e postman/env_local.json --folder \"API-1 G1 Domain\" -d postman/data/api1_login_domain.json -r cli,htmlextra,json --reporter-htmlextra-export reports/api1_g1.html --reporter-htmlextra-title \"EShop API – 23120031 – API-1 G1\" --reporter-json-export reports/api1_g1.json",
+    "report:api1:g1": "node scripts/tong_hop.js reports/api1_g1.json reports/api1_g1_tong_hop.md"
   },
   "devDependencies": {
     "@stoplight/spectral-cli": "^6.17.1",
     "newman": "^6.2.3",
-    "newman-reporter-htmlextra": "^1.23.1"
+    "newman-reporter-htmlextra": "^1.23.1",
+    "yaml": "^2.9.1"
   }
 }

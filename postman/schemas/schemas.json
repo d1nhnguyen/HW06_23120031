@@ -1,0 +1,225 @@
+{
+  "LoginRequest": {
+    "type": "object",
+    "required": [
+      "email",
+      "password"
+    ],
+    "properties": {
+      "email": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 254,
+        "pattern": "^\\s*[^\\s@]+@[^\\s@]+\\.[^\\s@]+\\s*$"
+      },
+      "password": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+      }
+    }
+  },
+  "LoginSuccess": {
+    "type": "object",
+    "required": [
+      "token",
+      "user"
+    ],
+    "properties": {
+      "token": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+$"
+      },
+      "user": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "email",
+          "role"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "user",
+              "admin"
+            ]
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "password"
+              ]
+            },
+            {
+              "required": [
+                "login_attempts"
+              ]
+            },
+            {
+              "required": [
+                "locked_until"
+              ]
+            },
+            {
+              "required": [
+                "reset_token"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "LoginUser": {
+    "type": "object",
+    "required": [
+      "id",
+      "name",
+      "email",
+      "role"
+    ],
+    "properties": {
+      "id": {
+        "type": "integer"
+      },
+      "name": {
+        "type": "string"
+      },
+      "email": {
+        "type": "string"
+      },
+      "role": {
+        "type": "string",
+        "enum": [
+          "user",
+          "admin"
+        ]
+      }
+    },
+    "not": {
+      "anyOf": [
+        {
+          "required": [
+            "password"
+          ]
+        },
+        {
+          "required": [
+            "login_attempts"
+          ]
+        },
+        {
+          "required": [
+            "locked_until"
+          ]
+        },
+        {
+          "required": [
+            "reset_token"
+          ]
+        }
+      ]
+    }
+  },
+  "CheckoutRequest": {
+    "type": "object",
+    "required": [
+      "shipping_address"
+    ],
+    "properties": {
+      "total_amount": {
+        "type": "number"
+      },
+      "shipping_address": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500,
+        "pattern": "\\S"
+      }
+    }
+  },
+  "CheckoutSuccess": {
+    "type": "object",
+    "anyOf": [
+      {
+        "required": [
+          "orderId"
+        ]
+      },
+      {
+        "required": [
+          "id"
+        ]
+      }
+    ],
+    "properties": {
+      "orderId": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "id": {
+        "type": "integer",
+        "minimum": 1
+      }
+    }
+  },
+  "UpdateStatusRequest": {
+    "type": "object",
+    "required": [
+      "status"
+    ],
+    "properties": {
+      "status": {
+        "type": "string",
+        "enum": [
+          "pending",
+          "confirmed",
+          "shipping",
+          "delivered",
+          "canceled"
+        ]
+      }
+    }
+  },
+  "UpdateStatusSuccess": {
+    "type": "object"
+  },
+  "Error": {
+    "type": "object",
+    "anyOf": [
+      {
+        "required": [
+          "message"
+        ]
+      },
+      {
+        "required": [
+          "error"
+        ]
+      }
+    ],
+    "properties": {
+      "message": {
+        "type": "string",
+        "minLength": 1
+      },
+      "error": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}
