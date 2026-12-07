@@ -25,9 +25,12 @@ TC-LOGIN-061 có hai phát hiện (một INVALID, một INCOMPLETE) và được
 
 | Nhóm | Số test | Test | Lý do |
 | ---- | ------- | ---- | ----- |
-| G1 | 32 | 001 → 005, 007 → 010, 017 → 028, 030 → 040 | Lớp tương đương và giá trị đại diện khớp bảng bước 1 đã duyệt; mỗi test chỉ sai một tham số; kết quả mong đợi dẫn đúng quyết định oracle; assertion tách đúng mức. |
+| G1 (lớp hợp lệ) | 3 | 001 → 003 | Lớp hợp lệ, giá trị đại diện khớp bảng bước 1 đã duyệt; kết quả mong đợi dẫn đúng quyết định oracle; assertion tách đúng mức. |
+| G1 (lớp không hợp lệ và biên) | 29 | 004, 005, 007 → 010, 017 → 028, 030 → 040 | Lớp tương đương và giá trị đại diện khớp bảng bước 1 đã duyệt; mỗi test chỉ sai một tham số; kết quả mong đợi dẫn đúng quyết định oracle; assertion tách đúng mức. |
 | G2 | 10 | 041 → 049, 052 | Chuỗi dựng trạng thái nguồn đúng với bảng trạng thái × sự kiện; trạng thái đích được xác nhận bằng chuỗi dò; `[SETUP]` không dùng mã cụ thể. |
-| G3 | 23 | 062 → 068, 070, 074 → 076, 079 → 089, 091 | Payload ghi nguyên văn, không phá dữ liệu; assertion "bị từ chối" ở mức Tài liệu tách khỏi mã cụ thể; dùng tài khoản riêng. |
+| G3 | 21 | 062 → 067, 074 → 076, 079 → 089, 091 | Payload ghi nguyên văn, không phá dữ liệu; assertion "bị từ chối" ở mức Tài liệu tách khỏi mã cụ thể; dùng tài khoản riêng. |
+| G3 (068, tài khoản seed) | 1 | 068 | Payload ghi nguyên văn, không phá dữ liệu; assertion "bị từ chối" ở mức Tài liệu tách khỏi mã cụ thể; dùng tài khoản seed với mật khẩu đúng theo quyết định duyệt bước 1, không đụng bộ đếm sai. |
+| G3 (070, có đổi tham chiếu) | 1 | 070 | Payload ghi nguyên văn, không phá dữ liệu; assertion "bị từ chối" ở mức Tài liệu tách khỏi mã cụ thể; dùng tài khoản riêng. Chỉ đổi mã tham chiếu chéo, không đổi nội dung test. |
 | G4 | 18 | 092 → 098, 100 → 106, 108 → 110, 113 | Schema dẫn đúng tên trong `openapi.yaml`; response lỗi được kiểm cả body lẫn `Content-Type`; không trùng test của G1–G3. |
 | **Tổng** | **83** | | |
 
