@@ -1,0 +1,530 @@
+openapi: 3.0.3
+info:
+  title: EShop API – ba endpoint của HW06 (23120031)
+  version: 1.0.0
+  description: |
+    Hợp đồng OpenAPI cho đúng ba endpoint được kiểm thử trong HW06:
+    `POST /api/login` (FR-02), `POST /api/checkout` (FR-08),
+    `PUT /api/admin/orders/{id}/status` (FR-18, FR-10).
+
+    **Nguồn.** `SPEC` = `spec/api_specification.md`; `SRS` = `README.md` của SUT
+    (ttbhanh/eshop-sut); `ORACLE` = `spec/00_oracle.md`, mục 5, do sinh viên chốt.
+    File này mô tả hành vi **mong đợi**, không mô tả hành vi thực của SUT:
+    không đọc mã nguồn backend và không gọi API khi viết.
+
+    **Quy ước `x-inferred`.** Phần nào `SPEC` không viết ra thì mang
+    `x-inferred: true` kèm `x-inferred-reason` ghi căn cứ (mã quyết định trong
+    `ORACLE` hoặc số dòng `SRS`). Phần không có `x-inferred` lấy trực tiếp từ `SPEC`.
+
+    **Chỗ oracle cho phép hai mã trạng thái.** Một số quyết định chấp nhận hai mã
+    (ví dụ 423 hoặc 429 khi tài khoản bị khóa). Khi đó cả hai mã đều được khai báo
+    và phần mô tả ghi rõ chúng thay thế cho nhau.
+
+    **Quy tắc chung không biểu diễn được bằng schema** (đều là suy luận, xem `ORACLE`):
+    - Không endpoint nào được trả `500` với bất kỳ dữ liệu nào client gửi (C-02, C-09).
+    - Body lỗi không chứa stack trace, đường dẫn hệ thống, câu lệnh SQL (C-09).
+    - Không assert nguyên văn thông báo lỗi; chỉ yêu cầu chuỗi không rỗng (C-10).
+    - Trường thừa trong body bị bỏ qua, không gây lỗi và không đổi quyền hay dữ liệu nghiệp vụ (C-07).
+    - Gọi đúng đường dẫn nhưng sai HTTP method trả `405` (C-06), xem `x-other-methods` ở từng path.
+  contact:
+    name: Sinh viên 23120031
+    url: https://github.com/d1nhnguyen/HW06_23120031
+servers:
+  - url: http://localhost:3000
+    description: Backend EShop chạy cục bộ (SPEC L5)
+tags:
+  - name: Auth
+    description: Xác thực (SPEC mục 1)
+  - name: Orders
+    description: Giỏ hàng và đơn hàng (SPEC mục 4)
+  - name: Admin
+    description: API dành cho Admin (SPEC mục 6)
+
+paths:
+  /api/login:
+    x-other-methods:
+      x-inferred: true
+      x-inferred-reason: "ORACLE C-06: đường dẫn tồn tại nhưng sai method thì trả 405. OpenAPI không khai báo được response cho method không định nghĩa nên ghi ở extension này."
+      status: 405
+      schema: "#/components/schemas/Error"
+    post:
+      tags: [Auth]
+      operationId: login
+      summary: Đăng nhập
+      description: |
+        Đăng nhập bằng email và mật khẩu, trả về JWT `token` và thông tin `user` (SPEC L23–32).
+        Không yêu cầu token.
+
+        Quy tắc đếm sai và khóa tài khoản lấy từ SRS L41–42 và các quyết định L-06 → L-12,
+        tóm tắt ở `x-lockout-rules`.
+      security: []
+      x-lockout-rules:
+        x-inferred: true
+        x-inferred-reason: "SPEC mục 1.2 không nhắc tới khóa tài khoản; nguồn là SRS L41–42 (ORACLE L-18) và các quyết định L-06 → L-12."
+        counterScope: "Theo từng tài khoản (email tồn tại). Email không tồn tại luôn nhận 401 và không ảnh hưởng tài khoản khác (L-12)."
+        increment: "Mỗi lần sai mật khẩu tăng bộ đếm đúng 1 (SRS L41). Request bị 400 không tăng bộ đếm (L-13, L-16)."
+        threshold: "Lần sai 1 và 2 trả 401. Sau lần sai thứ 3 tài khoản phải ở trạng thái khóa; lần thứ 3 có thể nhận 401 hoặc mã khóa (L-06)."
+        lockSeconds: 30
+        lockStart: "Tính từ thời điểm lần sai thứ 3; dưới 30 giây còn khóa, từ 30 giây trở đi đã mở (L-11)."
+        whileLocked: "Mật khẩu đúng cũng bị từ chối bằng mã khóa, không cấp token (L-07). Gửi sai tiếp không gia hạn thời gian khóa (L-08)."
+        afterUnlock: "Bộ đếm về 0 (L-09)."
+        resetOnSuccess: "Đăng nhập thành công xen giữa đưa bộ đếm về 0 (L-10)."
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginRequest"
+            examples:
+              sample:
+                summary: Body mẫu của SPEC (L26–31)
+                value:
+                  email: test@domain.com
+                  password: Password123!
+      responses:
+        "200":
+          description: Đăng nhập thành công (SPEC L32). Tài khoản admin nhận cùng cấu trúc, chỉ khác `user.role = "admin"` (ORACLE L-17).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LoginSuccess"
+        "400":
+          description: |
+            Dữ liệu đầu vào không hợp lệ: thiếu `email` hoặc `password`, giá trị `null`,
+            chuỗi rỗng, sai kiểu, email sai định dạng, body không phải JSON hợp lệ hoặc rỗng.
+            Không tính là một lần đăng nhập sai.
+          x-inferred: true
+          x-inferred-reason: "ORACLE C-02, C-05, C-11, C-12, L-13, L-16."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: |
+            Sai mật khẩu hoặc email không tồn tại. Hai trường hợp phải trả cùng mã
+            và cùng thông báo.
+          x-inferred: true
+          x-inferred-reason: "ORACLE L-03, L-04 (chống dò tài khoản); SRS L42."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "413":
+          description: Chuỗi quá dài (`email` > 254, `password` > 128 ký tự). Thay thế cho 400 trong trường hợp này.
+          x-inferred: true
+          x-inferred-reason: "ORACLE C-12: từ chối bằng 400 hoặc 413, hoặc xử lý ổn định; không bao giờ 500."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "415":
+          description: "`Content-Type` không phải `application/json`. Thay thế cho 400 trong trường hợp này."
+          x-inferred: true
+          x-inferred-reason: "ORACLE C-05: sai Content-Type trả 400 hoặc 415."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "423":
+          description: |
+            Tài khoản đang bị tạm khóa. Thông báo được nói là tài khoản bị tạm khóa,
+            không được cho biết mật khẩu vừa gửi đúng hay sai. Không cấp token.
+          x-inferred: true
+          x-inferred-reason: "ORACLE L-04, L-05, L-07: mã khóa là 423 hoặc 429, không dùng 401."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: Tài khoản đang bị tạm khóa. Thay thế cho 423, cùng ràng buộc.
+          x-inferred: true
+          x-inferred-reason: "ORACLE L-05: 423 hoặc 429."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  /api/checkout:
+    x-other-methods:
+      x-inferred: true
+      x-inferred-reason: "ORACLE C-06."
+      status: 405
+      schema: "#/components/schemas/Error"
+    post:
+      tags: [Orders]
+      operationId: checkout
+      summary: Đặt hàng từ giỏ hàng hiện tại
+      description: |
+        Tạo đơn hàng từ giỏ hàng của người dùng trong token (SPEC L129–137, yêu cầu token ở L112).
+
+        Hành vi mong đợi ngoài schema (đều là suy luận, mã quyết định trong ngoặc):
+        - Backend tự tính tổng tiền từ giỏ, theo giá sản phẩm trong CSDL; không bao giờ lưu
+          `total_amount` do client gửi (K-01, K-15; SRS L105, L107).
+        - Đơn mới ở trạng thái `pending`, gắn với người dùng trong token, `shipping_address`
+          khớp đầu vào (K-07, K-08).
+        - Sau khi thành công giỏ hàng bị xóa; đọc lại bằng `GET /api/cart` (K-09; SRS L108).
+        - Khi thất bại (4xx) không có đơn nào được tạo và giỏ hàng còn nguyên (K-16).
+        - Gửi lặp lần hai gặp giỏ trống nên nhận 400, không tạo đơn trùng (K-10).
+        - Tài khoản admin được gọi như người dùng thường (K-13).
+        - Mã giảm giá nằm ngoài phạm vi endpoint này (K-11).
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CheckoutRequest"
+            examples:
+              sample:
+                summary: Body mẫu của SPEC (L132–137)
+                value:
+                  total_amount: 200000
+                  shipping_address: 123 Le Loi, TP.HCM
+      responses:
+        "200":
+          description: Tạo đơn thành công.
+          x-inferred: true
+          x-inferred-reason: "SPEC không có response mẫu cho checkout. ORACLE K-02: 200 hoặc 201, body có định danh đơn."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CheckoutSuccess"
+        "201":
+          description: Tạo đơn thành công. Thay thế cho 200, cùng schema.
+          x-inferred: true
+          x-inferred-reason: "ORACLE K-02."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CheckoutSuccess"
+        "400":
+          description: |
+            Yêu cầu bị từ chối, không tạo đơn:
+            - `shipping_address` thiếu, `null`, rỗng, toàn khoảng trắng, sai kiểu, dài hơn 500 ký tự (K-04, K-05);
+            - `total_amount` có gửi nhưng là số âm, `0`, `null`, chuỗi, mảng hoặc object (K-06);
+            - giỏ hàng trống (K-03, K-10);
+            - sản phẩm trong giỏ không còn tồn tại (K-15);
+            - body không phải JSON hợp lệ hoặc rỗng (C-05).
+
+            `total_amount` là số hợp lệ nhưng lệch tổng giỏ: được phép bỏ qua giá trị (trả 200/201
+            với tổng do backend tính) hoặc từ chối bằng 400 (K-01).
+          x-inferred: true
+          x-inferred-reason: "ORACLE C-02, C-05, K-01, K-03 → K-06, K-10, K-15."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "413":
+          description: "`shipping_address` quá dài. Thay thế cho 400 trong trường hợp này."
+          x-inferred: true
+          x-inferred-reason: "ORACLE C-12."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "415":
+          description: "`Content-Type` không phải `application/json`. Thay thế cho 400 trong trường hợp này."
+          x-inferred: true
+          x-inferred-reason: "ORACLE C-05."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  /api/admin/orders/{id}/status:
+    x-other-methods:
+      x-inferred: true
+      x-inferred-reason: "ORACLE C-06."
+      status: 405
+      schema: "#/components/schemas/Error"
+    put:
+      tags: [Admin]
+      operationId: updateOrderStatus
+      summary: Admin cập nhật trạng thái đơn hàng
+      description: |
+        Chuyển trạng thái một đơn hàng (SPEC L181–182). Yêu cầu token của tài khoản có
+        quyền Admin (SPEC L173; SRS L177–179, SEC-03).
+
+        Chỉ các cạnh trong `x-state-machine.allowed` là hợp lệ; mọi cặp còn lại trong 25 cặp
+        trạng thái trả 400 và trạng thái đơn giữ nguyên (S-16).
+
+        Thứ tự kiểm tra khi request sai nhiều thứ cùng lúc (S-12):
+        xác thực (401) → phân quyền (403) → kiểm tra path và body (400) →
+        đơn có tồn tại (404) → cạnh chuyển trạng thái hợp lệ (400).
+
+        Không assert tác dụng phụ ngoài trạng thái đơn (S-15).
+      security:
+        - bearerAuth: []
+      x-state-machine:
+        states: [pending, confirmed, shipping, delivered, canceled]
+        initial: pending
+        final: [delivered, canceled]
+        allowed:
+          - { from: pending, to: confirmed }
+          - { from: confirmed, to: shipping }
+          - { from: shipping, to: delivered }
+          - { from: pending, to: canceled }
+          - { from: confirmed, to: canceled }
+        x-inferred: true
+        x-inferred-reason: |
+          SPEC L182 chỉ liệt kê 5 giá trị. Năm cạnh hợp lệ và hai trạng thái kết thúc lấy từ
+          sơ đồ FR-10 (SRS L145–160). Hai mươi cặp còn lại không hợp lệ theo ORACLE:
+          mọi cạnh vào `pending` (S-01), `shipping → canceled` kể cả với admin (S-02),
+          chuyển về chính nó (S-03), nhảy cóc (S-04), đi lùi (S-05), rời trạng thái kết thúc (SRS L160).
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Mã đơn hàng.
+          schema:
+            type: integer
+            minimum: 1
+            x-inferred: true
+            x-inferred-reason: "SPEC L181 không nêu kiểu của `:id`. ORACLE C-11: số nguyên dương."
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateStatusRequest"
+            examples:
+              sample:
+                summary: Body mẫu của SPEC (L182)
+                value:
+                  status: confirmed
+      responses:
+        "200":
+          description: |
+            Chuyển trạng thái thành công. Body là JSON object: thông báo thành công hoặc
+            thông tin đơn với trạng thái mới. Trạng thái mới được xác minh bằng API đọc lại
+            (`GET /api/admin/orders` hoặc `GET /api/orders/{id}`).
+          x-inferred: true
+          x-inferred-reason: "SPEC không có response mẫu. ORACLE S-07, S-16."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UpdateStatusSuccess"
+        "400":
+          description: |
+            Yêu cầu bị từ chối, trạng thái đơn giữ nguyên:
+            - `status` thiếu, `null`, rỗng, ngoài 5 giá trị, sai hoa/thường, có khoảng trắng, sai kiểu (S-10);
+            - `id` không phải số nguyên dương: chữ, `0`, số âm, số thập phân, số quá lớn (S-09);
+            - cạnh chuyển trạng thái không có trong `x-state-machine.allowed` (S-01 → S-06);
+            - body không phải JSON hợp lệ hoặc rỗng (C-05).
+
+            Thông báo lỗi không phản chiếu nguyên văn payload nguy hiểm (S-10).
+          x-inferred: true
+          x-inferred-reason: "ORACLE C-02, C-05, S-01 → S-06, S-09, S-10; SRS L162."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          description: Token hợp lệ nhưng `role` trong token không phải `admin`. Trả về trước mọi kiểm tra về `id` và `status`.
+          x-inferred: true
+          x-inferred-reason: "SPEC L173 và SRS L177–179 yêu cầu quyền Admin nhưng không ghi mã. ORACLE S-11, S-12."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: |
+            `id` đúng định dạng nhưng không có đơn hàng nào mang mã đó.
+            Cũng được chấp nhận thay cho 400 khi `id` sai định dạng (S-09).
+          x-inferred: true
+          x-inferred-reason: "ORACLE S-08, S-09."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "415":
+          description: "`Content-Type` không phải `application/json`. Thay thế cho 400 trong trường hợp này."
+          x-inferred: true
+          x-inferred-reason: "ORACLE C-05."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: |
+        Header `Authorization: Bearer <token>` (SPEC L59, L112, L173; SRS L43).
+        Token lấy từ `POST /api/login`.
+
+        Suy luận (ORACLE C-04): payload tối thiểu có định danh người dùng (`id` hoặc `userId`)
+        và `role`, không có `password`. Khuyến nghị có `exp`; token hết hạn trả 401.
+        Nếu server không phát token có `exp` thì trường hợp hết hạn không kiểm được bằng hộp đen.
+
+  responses:
+    Unauthorized:
+      description: |
+        Chưa xác thực: không gửi header `Authorization`, thiếu tiền tố `Bearer`,
+        token sai định dạng, sai chữ ký hoặc hết hạn. Mọi trường hợp cùng mã 401.
+      x-inferred: true
+      x-inferred-reason: "SPEC chỉ nói các API này yêu cầu token, không ghi mã lỗi. ORACLE C-03, C-04; SRS L279 (SEC-02)."
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+
+  schemas:
+    LoginRequest:
+      type: object
+      required: [email, password]
+      x-inferred: true
+      x-inferred-reason: "SPEC L26–31 chỉ có body mẫu, không nói trường nào bắt buộc. ORACLE L-16: thiếu một trong hai trường trả 400."
+      properties:
+        email:
+          type: string
+          format: email
+          minLength: 1
+          maxLength: 254
+          description: |
+            So khớp không phân biệt hoa/thường; khoảng trắng đầu và cuối được cắt trước khi
+            kiểm tra định dạng và so khớp (L-14).
+          example: test@domain.com
+          x-inferred: true
+          x-inferred-reason: "Kiểu chuỗi đọc từ body mẫu (C-11). Định dạng email kiểm ở tầng API (L-13). Giới hạn 254 ký tự (C-12). Cách so khớp (L-14)."
+        password:
+          type: string
+          minLength: 1
+          maxLength: 128
+          description: |
+            So khớp chính xác: phân biệt hoa/thường, không cắt khoảng trắng.
+            Không áp quy tắc mật khẩu mạnh của FR-01 ở bước đăng nhập (L-15).
+          example: Password123!
+          x-inferred: true
+          x-inferred-reason: "Kiểu chuỗi đọc từ body mẫu (C-11). Giới hạn 128 ký tự (C-12). Cách so khớp (L-15)."
+
+    LoginSuccess:
+      type: object
+      required: [token, user]
+      properties:
+        token:
+          type: string
+          description: Chuỗi JWT (SPEC L32).
+          pattern: '^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$'
+          x-inferred: true
+          x-inferred-reason: "SPEC L32 chỉ ghi 'chuỗi JWT'. Mẫu ba phần ngăn bởi dấu chấm theo ORACLE L-01."
+        user:
+          $ref: "#/components/schemas/LoginUser"
+
+    LoginUser:
+      type: object
+      description: |
+        Thông tin người dùng trả về khi đăng nhập. Được có thêm trường khác ngoài bốn
+        trường tối thiểu, trừ các trường bị cấm ở `not`.
+      required: [id, name, email, role]
+      x-inferred: true
+      x-inferred-reason: "SPEC L32 chỉ ghi 'thông tin user'. Bốn trường tối thiểu theo ORACLE L-01; các trường bị cấm theo L-02 (tinh thần SEC-01, OWASP API3)."
+      properties:
+        id:
+          type: integer
+          x-inferred: true
+          x-inferred-reason: "Kiểu số nguyên suy từ response mẫu của đăng ký `{\"id\": 1}` (SPEC L21)."
+        name:
+          type: string
+        email:
+          type: string
+        role:
+          type: string
+          description: "`admin` với tài khoản quản trị (SRS L176, L280). Giá trị của tài khoản thường không được tài liệu nêu."
+      not:
+        anyOf:
+          - required: [password]
+          - required: [login_attempts]
+          - required: [locked_until]
+          - required: [reset_token]
+
+    CheckoutRequest:
+      type: object
+      required: [shipping_address]
+      x-inferred: true
+      x-inferred-reason: "SPEC L132–137 chỉ có body mẫu. `shipping_address` bắt buộc theo ORACLE K-04, K-05; `total_amount` không bắt buộc theo K-01."
+      properties:
+        total_amount:
+          type: number
+          minimum: 0
+          exclusiveMinimum: true
+          description: |
+            Có trong body mẫu của SPEC (L134) nhưng backend không được dùng giá trị này làm
+            tổng tiền của đơn (SRS L107, K-01). Nếu có gửi thì phải là số lớn hơn 0 (K-06).
+          example: 200000
+          x-inferred: true
+          x-inferred-reason: "Kiểu số đọc từ body mẫu (C-11). Miền giá trị > 0 theo K-06. Không bắt buộc và không được lưu theo K-01."
+        shipping_address:
+          type: string
+          minLength: 1
+          maxLength: 500
+          pattern: '\S'
+          description: |
+            Không rỗng, không toàn khoảng trắng. Chuỗi chứa HTML hoặc script không được gây 500;
+            được lưu nguyên văn hoặc sau khi làm sạch, việc escape thuộc tầng hiển thị (K-12).
+          example: 123 Le Loi, TP.HCM
+          x-inferred: true
+          x-inferred-reason: "Kiểu chuỗi đọc từ body mẫu (C-11). Ràng buộc không rỗng và tối đa 500 ký tự theo K-04. Xử lý HTML theo K-12, SEC-04."
+
+    CheckoutSuccess:
+      type: object
+      description: Body tối thiểu có định danh đơn hàng dưới tên `orderId` hoặc `id`. Được có thêm trường khác.
+      x-inferred: true
+      x-inferred-reason: "SPEC không có response mẫu cho checkout. ORACLE K-02 chỉ yêu cầu có định danh đơn; kiểu số nguyên dương suy từ C-11 (kiểu của `:id` đơn hàng)."
+      anyOf:
+        - required: [orderId]
+        - required: [id]
+      properties:
+        orderId:
+          type: integer
+          minimum: 1
+        id:
+          type: integer
+          minimum: 1
+
+    UpdateStatusRequest:
+      type: object
+      required: [status]
+      x-inferred: true
+      x-inferred-reason: "SPEC L182 chỉ có body mẫu. `status` bắt buộc theo ORACLE S-10."
+      properties:
+        status:
+          type: string
+          enum: [pending, confirmed, shipping, delivered, canceled]
+          description: |
+            Năm giá trị chữ thường do SPEC L182 liệt kê; so khớp chính xác (S-10).
+            `pending` thuộc tập giá trị nhưng không bao giờ là đích hợp lệ (S-01):
+            request đúng schema với `status = "pending"` vẫn nhận 400.
+          example: confirmed
+
+    UpdateStatusSuccess:
+      type: object
+      description: JSON object; không quy định trường cụ thể.
+      x-inferred: true
+      x-inferred-reason: "ORACLE S-07: SPEC không quy định mẫu body, chỉ assert là JSON object và xác minh trạng thái bằng API đọc lại."
+
+    Error:
+      type: object
+      description: |
+        Body lỗi dùng chung: JSON object có ít nhất một trong hai trường chuỗi không rỗng
+        `message` hoặc `error`. Không chứa stack trace hay thông tin nội bộ (C-09).
+      x-inferred: true
+      x-inferred-reason: "SPEC không có ví dụ response lỗi nào. ORACLE C-01, C-09, C-10."
+      anyOf:
+        - required: [message]
+        - required: [error]
+      properties:
+        message:
+          type: string
+          minLength: 1
+        error:
+          type: string
+          minLength: 1
