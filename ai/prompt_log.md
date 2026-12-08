@@ -1,6 +1,6 @@
 # Nhật ký từng tương tác AI — HW06 (xuất tự động từ log Claude Code)
 
-> Sinh bởi `scripts/xuat_prompt_log.py` lúc 2026-12-08 20:40 (giờ Việt Nam, GMT+7). Công cụ AI của mọi lượt: **Claude Code**; model: **claude-fable-5-2**, **claude-opus-5-5** (ghi theo từng lượt). Ngoài Claude Code, bài có dùng AI tích hợp trong Postman một lần (xem [AI_Audit_Report](AI_Audit_Report.md)); lượt đó không có trong log này.
+> Sinh bởi `scripts/xuat_prompt_log.py` lúc 2026-12-08 20:51 (giờ Việt Nam, GMT+7). Công cụ AI của mọi lượt: **Claude Code**; model: **claude-fable-5-2**, **claude-opus-5-5** (ghi theo từng lượt). Ngoài Claude Code, bài có dùng AI tích hợp trong Postman một lần (xem [AI_Audit_Report](AI_Audit_Report.md)); lượt đó không có trong log này.
 >
 > Mỗi lượt gồm: phiên, công cụ, model, ngày giờ, prompt nguyên văn (chữ sinh viên gõ hoặc dán) và câu trả lời văn bản cuối cùng của AI trong lượt đó. Câu trả lời dài hơn 1500 ký tự bị cắt và ghi "(đã cắt, xem log gốc)". Không đưa vào: system-reminder, kết quả công cụ, ảnh, phần suy luận ẩn của model, bản tóm tắt hội thoại do công cụ tự chèn. Mọi dòng chứa địa chỉ email đã bị bỏ và thay bằng dòng "[đã bỏ một dòng chứa địa chỉ email]".
 >
@@ -13,12 +13,12 @@
 | Nhãn | Mã phiên | Vai trò | Số lượt | Lượt đầu | Lượt cuối |
 |---|---|---|---|---|---|
 | Hỏi đề | `eb23a119-6e72-4a24-9c54-1f008a9cfd3c` | trước khi bắt đầu: hỏi yêu cầu HW05 và HW06, tạo file phân công nhóm, hỏi nên chọn bộ API nào | 6 | 2026-11-26 14:38 | 2026-11-26 14:48 |
-| Kế hoạch | `a5c51ae4-e980-46cd-9e8c-2e68ae69fc5b` | phiên lập kế hoạch và soát kết quả: đọc đề, lập file kế hoạch (ngoài repo), soạn prompt cho phiên thực thi, soát kết quả từng bước (có đọc mã nguồn backend) | 111 | 2026-12-03 14:29 | 2026-12-08 20:36 |
+| Kế hoạch | `a5c51ae4-e980-46cd-9e8c-2e68ae69fc5b` | phiên lập kế hoạch và soát kết quả: đọc đề, lập file kế hoạch (ngoài repo), soạn prompt cho phiên thực thi, soát kết quả từng bước (có đọc mã nguồn backend) | 113 | 2026-12-03 14:29 | 2026-12-08 20:48 |
 | Thực thi API-1 | `bee105b9-a3c2-4c63-bde2-85b449466c1a` | phiên thực thi 1: dựng repo, bảng oracle, OpenAPI, API-1 từ Generate tới Bugs | 34 | 2026-12-06 23:22 | 2026-12-07 15:25 |
 | Thực thi API-2 | `6533eb2a-de6c-4876-af3e-ed379042c4c8` | phiên thực thi 2 (phiên mới): API-2 từ Generate tới Bugs | 18 | 2026-12-07 15:25 | 2026-12-08 14:57 |
-| Thực thi API-3 | `07fb2b38-34bc-4aed-8b2d-60c75f58cbc2` | phiên thực thi 3 (phiên mới): API-3, tạo issue, CI/CD, Agent Skill, Postman, hồ sơ nộp bài | 22 | 2026-12-08 14:59 | 2026-12-08 20:18 |
+| Thực thi API-3 | `07fb2b38-34bc-4aed-8b2d-60c75f58cbc2` | phiên thực thi 3 (phiên mới): API-3, tạo issue, CI/CD, Agent Skill, Postman, hồ sơ nộp bài | 23 | 2026-12-08 14:59 | 2026-12-08 20:49 |
 
-Tổng cộng **191 lượt**. Log gốc: `~/.claude/projects/-home-npdinh-study-Homeworks/<mã phiên>.jsonl` trên máy sinh viên.
+Tổng cộng **194 lượt**. Log gốc: `~/.claude/projects/-home-npdinh-study-Homeworks/<mã phiên>.jsonl` trên máy sinh viên.
 
 ## Mục lục
 
@@ -215,6 +215,9 @@ Tổng cộng **191 lượt**. Log gốc: `~/.claude/projects/-home-npdinh-study
 | [189](#lượt-189) | 2026-12-08 20:19 | Kế hoạch | [assistant-quote-1] bạn draft các thứ này cho tôi, tôi sẽ duyệt &lt;assistant_citations> The  |
 | [190](#lượt-190) | 2026-12-08 20:20 | Kế hoạch | về video tôi sẽ ko làm, lựa chọn tôi đã điền rồi |
 | [191](#lượt-191) | 2026-12-08 20:36 | Kế hoạch | [User attached one or more files without additional text. Respond using the conversation c |
+| [192](#lượt-192) | 2026-12-08 20:47 | Kế hoạch | Hồ sơ HW06 đã soạn xong, gồm 6 commit `[docs]`, không có trailer. Cả 6 commit mới ở máy, c |
+| [193](#lượt-193) | 2026-12-08 20:48 | Kế hoạch | tên công cụ ai đã sửa soạn là gemini neon, đồng ý với điểm tự chấm, AI critique tốt rồi nê |
+| [194](#lượt-194) | 2026-12-08 20:49 | Thực thi API-3 | Hoàn tất và đóng gói bài nộp. Được đọc `../../HW05/HW05_23120031/scripts/dong_goi.py`, `pd |
 
 ## Lượt 1
 
@@ -9062,7 +9065,37 @@ Mỗi mục một commit với tiền tố `[docs]`. Chưa xuất PDF, chưa đ�
 **Câu trả lời cuối của AI:**
 
 ````markdown
-The VALID group reasons were the planner's suggested wording ("Lý do audit gợi ý"), which the student adopted. The log also says TH wrote the wording of C-13 and L-19. Correcting both rows:
+Hồ sơ HW06 đã soạn xong, gồm 6 commit `[docs]`, không có trailer. Cả 6 commit mới ở máy, chưa push. Số liệu điền bằng `scripts/so_lieu.py`; lệnh `--kiem` báo khớp ở cả 3 file README.md, report/BAO_CAO.md và bugs/README.md.
+
+## Các file đã tạo hoặc cập nhật
+
+| Mục | File | Commit |
+|---|---|---|
+| 1 | [report/23120031_HW06_testcases.xlsx](report/23120031_HW06_testcases.xlsx), sinh bằng [scripts/xuat_excel.py](scripts/xuat_excel.py); số liệu lấy từ [scripts/so_lieu.py](scripts/so_lieu.py) | 6742b13 |
+| 2 | [report/BAO_CAO.md](report/BAO_CAO.md) | 0842ca1 |
+| 3 | [bugs/README.md](bugs/README.md) | 2b539ca |
+| 4 | [ai/AI_Audit_Report.md](ai/AI_Audit_Report.md), [ai/prompt_log.md](ai/prompt_log.md), sinh bằng [scripts/xuat_prompt_log.py](scripts/xuat_prompt_log.py) | b1623e3 |
+| 5 | [README.md](README.md) | f585f81 |
+| 6 | [git_log.txt](git_log.txt) | 79e21b1 |
+| 7 | Bỏ qua theo lựa chọn của bạn. `ai/AI_Critique.md` vẫn chưa được git theo dõi và tôi không đụng tới | — |
+
+## Số liệu chính trong bảng tóm tắt
+
+| | API-1 | API-2 | API-3 | Tổng |
+|---|---|---|---|---|
+| AI sinh (bản thô) | 116 | 97 | 107 | 320 |
+| AI, sau khi loại trùng | 113 | 94 | 102 | 309 |
+| Sinh viên thêm | 5 | 5 | 5 | 15 |
+| Đã chạy | 118 | 99 | 107 | **324** |
+| Passed | 43 | 3 | 75 | 121 |
+| Passed, có đề xuất | 31 | 1 | 3 | 35 |
+| Failed | 44 | 95 | 29 | 168 |
+| Blocked | 0 | 0 | 0 | 0 |
+| Bug mới | 5 | 5 | 2 | **12** (issue #120–131) |
+| Issue có từ trước gặp lại | 4 | 4 | 1 | 9 |
+
+- **Bug do test của sinh v
+… (đã cắt, xem log gốc)
 ````
 
 ## Lượt 189
@@ -9195,4 +9228,178 @@ Chọn theo sự thật:
 
 Khai "AI soạn theo ý tưở
 … (đã cắt, xem log gốc)
+````
+
+## Lượt 192
+
+- **Phiên:** `a5c51ae4-e980-46cd-9e8c-2e68ae69fc5b` (Kế hoạch)
+- **Công cụ AI:** Claude Code (qua ứng dụng T3 Code) 2.1.333, model claude-fable-5-2 (Claude Fable 5.2)
+- **Ngày giờ (giờ Việt Nam):** 2026-12-08 20:47:11
+
+**Prompt (nguyên văn):**
+
+````text
+Hồ sơ HW06 đã soạn xong, gồm 6 commit `[docs]`, không có trailer. Cả 6 commit mới ở máy, chưa push. Số liệu điền bằng `scripts/so_lieu.py`; lệnh `--kiem` báo khớp ở cả 3 file README.md, report/BAO_CAO.md và bugs/README.md.
+
+## Các file đã tạo hoặc cập nhật
+
+| Mục | File | Commit |
+|---|---|---|
+| 1 | [report/23120031_HW06_testcases.xlsx](report/23120031_HW06_testcases.xlsx), sinh bằng [scripts/xuat_excel.py](scripts/xuat_excel.py); số liệu lấy từ [scripts/so_lieu.py](scripts/so_lieu.py) | 6742b13 |
+| 2 | [report/BAO_CAO.md](report/BAO_CAO.md) | 0842ca1 |
+| 3 | [bugs/README.md](bugs/README.md) | 2b539ca |
+| 4 | [ai/AI_Audit_Report.md](ai/AI_Audit_Report.md), [ai/prompt_log.md](ai/prompt_log.md), sinh bằng [scripts/xuat_prompt_log.py](scripts/xuat_prompt_log.py) | b1623e3 |
+| 5 | [README.md](README.md) | f585f81 |
+| 6 | [git_log.txt](git_log.txt) | 79e21b1 |
+| 7 | Bỏ qua theo lựa chọn của bạn. `ai/AI_Critique.md` vẫn chưa được git theo dõi và tôi không đụng tới | — |
+
+## Số liệu chính trong bảng tóm tắt
+
+| | API-1 | API-2 | API-3 | Tổng |
+|---|---|---|---|---|
+| AI sinh (bản thô) | 116 | 97 | 107 | 320 |
+| AI, sau khi loại trùng | 113 | 94 | 102 | 309 |
+| Sinh viên thêm | 5 | 5 | 5 | 15 |
+| Đã chạy | 118 | 99 | 107 | **324** |
+| Passed | 43 | 3 | 75 | 121 |
+| Passed, có đề xuất | 31 | 1 | 3 | 35 |
+| Failed | 44 | 95 | 29 | 168 |
+| Blocked | 0 | 0 | 0 | 0 |
+| Bug mới | 5 | 5 | 2 | **12** (issue #120–131) |
+| Issue có từ trước gặp lại | 4 | 4 | 1 | 9 |
+
+- **Bug do test của sinh viên phát hiện:** 4 trên 12 bug mới.
+- **Nhãn audit:** 259 VALID, 40 INCOMPLETE, 10 INVALID.
+- **Newman:** 2734 request, 5391 assertion, 447 assertion fail.
+
+## Những chỗ cần bạn quyết
+
+1. **Ô để trống trong AI Audit Report.**
+   - Mục 1 có dòng "(sinh viên điền)": cần ghi tên công cụ AI đã soạn các dòng Extend, vì log của 5 phiên không có dấu vết.
+   - Dòng "AI Critique" trong bảng "ai làm gì" cũng đang để trống.
+2. **Bản nháp `ai/AI_Critique.md` hiện có là do phiên lập kế hoạch viết lúc 20:21.** Nếu bạn giữ hoặc sửa từ bản nháp này thì cần khai báo trung thực trong AI Audit Report. Nếu tự viết lại thì nên xóa bản nháp. Nếu không, liên kết tới file này trong README và BAO_CAO sẽ gãy.
+3. **Cột Self-Assessed Grade trong bảng tự chấm ở README đang để trống.** Điểm bạn tự chấm cũng dùng để đặt tên file zip: `23120031_HW06_AI_API_<điểm>.zip`.
+4. **Nhật ký prompt có cả phiên "Hỏi đề" ngày 11-26.** Phiên này hỏi về đề HW06 nên tôi đưa vào. Nếu bạn thấy không cần thì báo tôi bỏ.
+5. **Cần sinh lại nhật ký prompt và git log trước khi nộp.**
+   - Phiên lập kế hoạch và phiên này vẫn đang mở, nên `ai/prompt_log.md` chưa có các lượt cuối. Chạy lại `python3 scripts/xuat_prompt_log.py` sau phiên cuối cùng.
+   - Một file không thể chứa chính commit của nó, nên `git_log.txt` đã commit chưa có dòng của 79e21b1. Ở commit cuối cùng (ví dụ commit thêm AI Critique), chạy lại `git log --graph --all --stat > git_log.txt` và đưa file vào chính commit đó; khi ấy git log vẫn thiếu đúng commit cuối đó.
+6. **`git_log.txt` có địa chỉ email trong các dòng Author** vì đó là đầu ra mặc định của git. Yêu cầu bỏ email chỉ áp dụng cho nhật ký prompt nên tôi giữ nguyên. Nếu bạn muốn ẩn email thì cần dùng `--format` riêng, nhưng khi đó không còn đúng lệnh mà đề yêu cầu.
+7. **Có push 6 commit `[docs]` lên GitHub không?** Repo này public và CI sẽ chạy khi push.
+
+Tôi chưa xuất PDF và chưa đóng gói.
+````
+
+**Câu trả lời cuối của AI:**
+
+````markdown
+Hồ sơ soạn tốt và nhất quán: sáu commit `[docs]` có đủ sáu mục, số liệu do script điền và tự kiểm khớp. Tôi kiểm thêm phần email: `ai/prompt_log.md`, AI Audit, báo cáo chính và README không chứa địa chỉ email nào của bạn.
+
+## Trả lời bảy điểm
+
+| # | Quyết định |
+|---|---|
+| 1 | Cần bạn điền, xem bên dưới |
+| 2 | Giữ bản nháp AI Critique, bạn sửa lại rồi khai là "AI soạn nháp, sinh viên sửa và duyệt" |
+| 3 | Cần bạn chốt điểm, xem bên dưới |
+| 4 | Giữ phiên "Hỏi đề" ngày 26/11. Nó thuộc quá trình làm bài, bỏ đi thì nhật ký thiếu |
+| 5 | Đồng ý. Sinh lại nhật ký prompt và git log ở commit cuối cùng, tôi sẽ đưa vào prompt đóng gói |
+| 6 | Giữ nguyên `git_log.txt` theo đúng lệnh giảng viên yêu cầu. Email tác giả vốn đã công khai trong chính các commit trên GitHub, nên file này không lộ thêm gì |
+| 7 | Push ngay. CI sẽ chạy và phải xanh, vì sáu commit chỉ thêm tài liệu |
+
+## Ba thứ tôi cần từ bạn để ra prompt cuối
+
+**1. Tên công cụ AI đã soạn các dòng test Extend.** Bạn đã chọn khai là có AI khác hỗ trợ, và executor để sẵn ô "(sinh viên điền)" ở mục 1 của AI Audit. Cần tên công cụ và, nếu nhớ, khoảng ngày dùng (07–08/12). Nếu công cụ đó cũng soạn phần quyết định của bảng oracle thì ghi luôn.
+
+**2. Điểm tự chấm.** Đề xuất của tôi ở tin trước là 27 / 26 / 28 / 7, tổng 088. Bạn xác nhận hoặc cho con số khác.
+
+**3. AI Critique.** File vẫn là bản nháp tôi viết lúc 20:21, chưa sửa chữ nào. Bạn sửa bằng lời mình, xóa dòng "bản nháp do AI soạn" ở đầu, rồi báo tôi. Giữ độ dài trong 200–300
+… (đã cắt, xem log gốc)
+````
+
+## Lượt 193
+
+- **Phiên:** `a5c51ae4-e980-46cd-9e8c-2e68ae69fc5b` (Kế hoạch)
+- **Công cụ AI:** Claude Code (qua ứng dụng T3 Code) 2.1.333, model claude-fable-5-2 (Claude Fable 5.2)
+- **Ngày giờ (giờ Việt Nam):** 2026-12-08 20:48:54
+
+**Prompt (nguyên văn):**
+
+````text
+tên công cụ ai đã sửa soạn là gemini neon, đồng ý với điểm tự chấm, AI critique tốt rồi nên tôi không sửa gì
+````
+
+**Câu trả lời cuối của AI:**
+
+````markdown
+Đã ghi nhận cả ba. Điểm tự chấm là 27 / 26 / 28 / 7, tên file nộp là `23120031_HW06_AI_API_088.zip`.
+
+Hai lưu ý trước khi gửi prompt:
+
+- **"Gemini Neon":** tôi ghi đúng tên bạn nêu vào AI Audit. Tôi không biết công cụ nào mang tên này, nên bạn kiểm lại tên chính thức (ví dụ "Gemini" kèm tên phiên bản) để người chấm tra được.
+- **AI Critique không sửa:** được, nhưng khi đó phải khai đúng là "AI soạn, sinh viên đọc và duyệt, không sửa". Tôi đã đưa câu này vào prompt. Bạn nên đọc lại file ít nhất một lần nữa, vì đây là phần người chấm vấn đáp hay hỏi nhất và bạn cần nói lại được ba ý của nó.
+
+Về dung lượng: thư mục `reports/` nặng 332 MB (riêng JSON 113 MB, HTML 59 MB). Bài HW05 phải giữ zip dưới 20 MB cho Moodle, nên lần này cũng đóng gói theo cách đó.
+
+## Prompt cuối gửi executor
+
+> Hoàn tất và đóng gói bài nộp. Được đọc `../../HW05/HW05_23120031/scripts/dong_goi.py`, `pdf.css` và `nop/GHI_CHU_DONG_GOI.txt` để làm theo cùng cách.
+>
+> **Nội dung cần điền**
+> 1. `ai/AI_Audit_Report.md`:
+>    - Mục 1, dòng "(sinh viên điền)": công cụ là **Gemini Neon** (tên do sinh viên cung cấp), dùng ngày 07–08/12/2026 để soạn các dòng test Extend theo ý tưởng của sinh viên; lượt soạn này không có trong log Claude Code.
+>    - Dòng AI Critique trong bảng "ai làm gì": phiên lập kế hoạch soạn lúc 20:21 ngày 08/12/2026; sinh viên đọc và duyệt, không sửa nội dung.
+>    - Nếu báo cáo còn chỗ nào ghi "AI soạn" mà chưa rõ công cụ nào (ví dụ phần quyết định của bảng oracle) thì liệt kê ra và hỏi tôi, k
+… (đã cắt, xem log gốc)
+````
+
+## Lượt 194
+
+- **Phiên:** `07fb2b38-34bc-4aed-8b2d-60c75f58cbc2` (Thực thi API-3)
+- **Công cụ AI:** Claude Code (VS Code extension) 2.1.337, model claude-opus-5-5 (Claude Opus 5.5)
+- **Ngày giờ (giờ Việt Nam):** 2026-12-08 20:49:29
+
+**Prompt (nguyên văn):**
+
+````text
+Hoàn tất và đóng gói bài nộp. Được đọc `../../HW05/HW05_23120031/scripts/dong_goi.py`, `pdf.css` và `nop/GHI_CHU_DONG_GOI.txt` để làm theo cùng cách.
+
+**Nội dung cần điền**
+
+1. `ai/AI_Audit_Report.md`:
+   - Mục 1, dòng "(sinh viên điền)": công cụ là **Gemini Neon** (tên do sinh viên cung cấp), dùng ngày 07–08/12/2026 để soạn các dòng test Extend theo ý tưởng của sinh viên; lượt soạn này không có trong log Claude Code.
+   - Dòng AI Critique trong bảng "ai làm gì": phiên lập kế hoạch soạn lúc 20:21 ngày 08/12/2026; sinh viên đọc và duyệt, không sửa nội dung.
+   - Nếu báo cáo còn chỗ nào ghi "AI soạn" mà chưa rõ công cụ nào (ví dụ phần quyết định của bảng oracle) thì liệt kê ra và hỏi tôi, không tự điền.
+2. `ai/AI_Critique.md`: thay dòng "bản nháp do AI soạn…" bằng dòng ghi nguồn như trên. Không sửa nội dung. Kiểm độ dài 200–300 từ.
+3. `README.md`, bảng tự chấm: API 1 = 27, API 2 = 26, API 3 = 28, Agent Skills = 7, Total = 88. Ghi một dòng dưới bảng: không có video demo; skill chưa được chạy thử trên endpoint mới.
+
+**Xuất và đóng gói**
+4. Sinh lại `ai/prompt_log.md` (gồm các lượt mới nhất của mọi phiên).
+5. Xuất PDF: `report/BAO_CAO.pdf`, `ai/AI_Audit_Report.pdf`, `ai/AI_Critique.pdf`, `README.pdf`. Mở từng file kiểm: ảnh hiện, bảng không tràn lề, tiếng Việt không lỗi phông.
+6. Commit `[docs] AI Critique, điểm tự chấm, PDF và nhật ký prompt bản cuối`. Trong chính commit này sinh lại `git_log.txt` bằng `git log --graph --all --stat`. Push, chờ CI xanh.
+7. Viết `scripts/dong_goi.py`, dựng thư mục `nop/` và file `23120031_HW06_AI_API_088.zip` (cả hai đã có trong `.gitignore`). Zip phải dưới 20 MB và có đủ các mục đề yêu cầu:
+
+- báo cáo chính và AI Audit, AI Critique (Markdown + PDF);
+- file ghi link repo GitHub;
+- `postman/collection.json`, hai environment, globals, data file;
+- báo cáo Newman HTML của ba lần chạy chính thức;
+- `report/postman_features.md`;
+- `ci/README.md` kèm ảnh;
+- Excel test case;
+- `skill-design/` (sơ đồ PNG, file `.drawio`, pseudocode) và `.claude/skills/eshop-api-testgen/`;
+- `spec/openapi.yaml` kèm file audit;
+- `bugs/` kèm ảnh issue;
+- `git_log.txt`;
+- `README.md` và `README.pdf`;
+- CSV test case, bảng oracle, `reports/*_tong_hop.md`, `*_phan_tich.md`.
+
+Không đưa vào zip: `node_modules`, `.git`, các file `reports/*.json`, báo cáo của lượt chạy thử và khảo sát. Với phần bị bỏ, đổi liên kết trong Markdown thành link GitHub và ghi lại trong `nop/GHI_CHU_DONG_GOI.txt`. Nếu vẫn quá 20 MB thì giảm màu ảnh PNG như HW05 và ghi chú lại.
+8. Kiểm file zip: giải nén ra thư mục tạm, đếm file, mở thử một PDF và file Excel, dò liên kết gãy trong các file Markdown, xác nhận không có `node_modules` và không có địa chỉ email ngoài `git_log.txt`.
+
+Báo lại: kích thước zip, danh sách thư mục cấp một trong zip, kết quả CI, những gì đã bỏ khỏi zip, và mọi chỗ còn cần tôi quyết.
+````
+
+**Câu trả lời cuối của AI:**
+
+````markdown
+AI Critique có 295 từ trong thân bài, nằm trong khoảng 200–300. Tiếp theo tôi điền điểm tự chấm và sinh lại nhật ký prompt.
 ````

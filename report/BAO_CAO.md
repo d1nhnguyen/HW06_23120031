@@ -99,18 +99,18 @@ Toàn bộ test case, kèm kết quả và bug, ở [`report/23120031_HW06_testc
 
 ### Generate
 
-<!--n:api1_ai_tho-->116<!--/n--> test thô qua bốn lượt; gộp còn <!--n:api1_ai-->113<!--/n--> sau khi loại <!--n:api1_loai_trung-->3<!--/n--> test trùng (bảng trong [`testcases/api1_login_gop.md`](../testcases/api1_login_gop.md)). G2 mô hình hóa trạng thái của một tài khoản: bộ đếm sai, khóa, hết khóa. Mọi test làm thay đổi bộ đếm dùng tài khoản đăng ký riêng trong chính test, không đụng tài khoản seed.
+AI sinh <!--n:api1_ai_tho-->116<!--/n--> test thô qua bốn lượt; gộp còn <!--n:api1_ai-->113<!--/n--> sau khi loại <!--n:api1_loai_trung-->3<!--/n--> test trùng (bảng trong [`testcases/api1_login_gop.md`](../testcases/api1_login_gop.md)). G2 mô hình hóa trạng thái của một tài khoản: bộ đếm sai, khóa, hết khóa. Mọi test làm thay đổi bộ đếm dùng tài khoản đăng ký riêng trong chính test, không đụng tài khoản seed.
 
 ### Audit
 
-<!--n:api1_invalid-->10<!--/n--> INVALID, <!--n:api1_incomplete-->17<!--/n--> INCOMPLETE, <!--n:api1_valid-->86<!--/n--> VALID ([`testcases/audit/api1_login_audit.md`](../testcases/audit/api1_login_audit.md)). Phát hiện chính:
+Nhãn audit: <!--n:api1_invalid-->10<!--/n--> INVALID, <!--n:api1_incomplete-->17<!--/n--> INCOMPLETE, <!--n:api1_valid-->86<!--/n--> VALID ([`testcases/audit/api1_login_audit.md`](../testcases/audit/api1_login_audit.md)). Phát hiện chính:
 
 - Toàn bộ test INVALID là test G2 dùng mã khóa cụ thể (mức Suy luận) làm điều kiện `[SETUP]` của lần sai thứ ba, trái ràng buộc đã giao cho AI ở chính lượt đó. Nếu SUT khóa đúng nhưng trả mã khác, các test này sẽ Blocked oan. Sửa: `[SETUP]` chỉ đòi "bị từ chối".
 - Tiền điều kiện thừa (đăng ký tài khoản mà request không dùng tới), assertion có điều kiện ("nếu `200` thì…" pass mà không kiểm gì), và test body rỗng không ghi cách tắt header `Content-Type` mà Postman tự thêm.
 
 ### Extend
 
-<!--n:api1_sv-->5<!--/n--> test của sinh viên và hai quyết định oracle mới, C-13 (header `X-Powered-By`) và L-19 (biến thể hoa/thường của email có cộng vào cùng bộ đếm):
+Thêm <!--n:api1_sv-->5<!--/n--> test của sinh viên và hai quyết định oracle mới, C-13 (header `X-Powered-By`) và L-19 (biến thể hoa/thường của email có cộng vào cùng bộ đếm):
 
 <!-- so_lieu:extend_api1 -->
 | Test | Tiêu đề | Kết quả | Bug/Issue |
@@ -165,17 +165,17 @@ Bug mới BUG-74 → BUG-78; gặp lại #33 (bộ đếm tăng 2 mỗi lần sa
 
 ### Generate
 
-<!--n:api2_ai_tho-->97<!--/n--> test thô; gộp còn <!--n:api2_ai-->94<!--/n--> sau khi loại <!--n:api2_loai_trung-->3<!--/n--> test trùng ([`testcases/api2_checkout_gop.md`](../testcases/api2_checkout_gop.md)). Trong lúc sinh, bảng oracle được tách thêm K-14 (cô lập giữa các tài khoản) và K-15 (tổng tiền không phụ thuộc giá do client gửi) lên mức Chuẩn chung, và C-06 (sai method không được thực hiện nghiệp vụ) lên mức Tài liệu. Kiểm chứng "giỏ đã xóa" và "tổng do backend tính" bằng cách đọc lại qua `GET /api/cart` và `GET /api/orders/my-orders`.
+AI sinh <!--n:api2_ai_tho-->97<!--/n--> test thô; gộp còn <!--n:api2_ai-->94<!--/n--> sau khi loại <!--n:api2_loai_trung-->3<!--/n--> test trùng ([`testcases/api2_checkout_gop.md`](../testcases/api2_checkout_gop.md)). Trong lúc sinh, bảng oracle được tách thêm K-14 (cô lập giữa các tài khoản) và K-15 (tổng tiền không phụ thuộc giá do client gửi) lên mức Chuẩn chung, và C-06 (sai method không được thực hiện nghiệp vụ) lên mức Tài liệu. Kiểm chứng "giỏ đã xóa" và "tổng do backend tính" bằng cách đọc lại qua `GET /api/cart` và `GET /api/orders/my-orders`.
 
 ### Audit
 
-<!--n:api2_incomplete-->6<!--/n--> INCOMPLETE, <!--n:api2_valid-->88<!--/n--> VALID ([`testcases/audit/api2_checkout_audit.md`](../testcases/audit/api2_checkout_audit.md)). Phát hiện chính: lỗi cô lập giỏ giữa hai tài khoản còn ở mức `[SL]` sau khi K-14 đã nâng lên Chuẩn chung; một test đổi hai biến cùng lúc (giá giả ở giỏ và `total_amount`); mức căn cứ của sai `Content-Type` lệch với API-1.
+Nhãn audit: <!--n:api2_incomplete-->6<!--/n--> INCOMPLETE, <!--n:api2_valid-->88<!--/n--> VALID ([`testcases/audit/api2_checkout_audit.md`](../testcases/audit/api2_checkout_audit.md)). Phát hiện chính: lỗi cô lập giỏ giữa hai tài khoản còn ở mức `[SL]` sau khi K-14 đã nâng lên Chuẩn chung; một test đổi hai biến cùng lúc (giá giả ở giỏ và `total_amount`); mức căn cứ của sai `Content-Type` lệch với API-1.
 
 Commit `39c7007` (bản thô G4 và bản gộp) lẫn 5 dòng test của sinh viên đã có sẵn trong file; lịch sử được giữ nguyên, ghi chú ở đầu file audit.
 
 ### Extend
 
-<!--n:api2_sv-->5<!--/n--> test của sinh viên và quyết định K-17 (token của tài khoản đã bị Admin xóa):
+Thêm <!--n:api2_sv-->5<!--/n--> test của sinh viên và quyết định K-17 (token của tài khoản đã bị Admin xóa):
 
 <!-- so_lieu:extend_api2 -->
 | Test | Tiêu đề | Kết quả | Bug/Issue |
@@ -232,15 +232,15 @@ Bug mới BUG-79 → BUG-83; gặp lại #4, #5, #6, #48, và BUG-75, BUG-76, BU
 
 ### Generate
 
-<!--n:api3_ai_tho-->107<!--/n--> test thô; gộp còn <!--n:api3_ai-->102<!--/n--> sau khi loại <!--n:api3_loai_trung-->5<!--/n--> test G1 trùng với test G4 ([`testcases/api3_status_gop.md`](../testcases/api3_status_gop.md)). G2 lập ma trận 5 × 5 (trạng thái hiện tại × giá trị `status` gửi lên) theo sơ đồ FR-10; mỗi phép chuyển bị từ chối được đọc lại qua `GET /api/orders/my-orders` bằng token của chủ đơn (S-16) để chắc trạng thái giữ nguyên.
+AI sinh <!--n:api3_ai_tho-->107<!--/n--> test thô; gộp còn <!--n:api3_ai-->102<!--/n--> sau khi loại <!--n:api3_loai_trung-->5<!--/n--> test G1 trùng với test G4 ([`testcases/api3_status_gop.md`](../testcases/api3_status_gop.md)). G2 lập ma trận 5 × 5 (trạng thái hiện tại × giá trị `status` gửi lên) theo sơ đồ FR-10; mỗi phép chuyển bị từ chối được đọc lại qua `GET /api/orders/my-orders` bằng token của chủ đơn (S-16) để chắc trạng thái giữ nguyên.
 
 ### Audit
 
-<!--n:api3_incomplete-->17<!--/n--> INCOMPLETE, <!--n:api3_valid-->85<!--/n--> VALID ([`testcases/audit/api3_status_audit.md`](../testcases/audit/api3_status_audit.md)). Phát hiện chính: tiền điều kiện đăng nhập admin thừa ở các test kiểm token sai; một biến dùng cho hai thứ (mã tài khoản và mã đơn); body kiểu Text của Postman tự sinh `Content-Type: text/plain` khác với header test khai báo. Các test này được thêm `[SETUP]` kiểm request thực gửi đi; kết quả đối chiếu với log của Newman ở [`reports/api3_kiem_request.md`](../reports/api3_kiem_request.md).
+Nhãn audit: <!--n:api3_incomplete-->17<!--/n--> INCOMPLETE, <!--n:api3_valid-->85<!--/n--> VALID ([`testcases/audit/api3_status_audit.md`](../testcases/audit/api3_status_audit.md)). Phát hiện chính: tiền điều kiện đăng nhập admin thừa ở các test kiểm token sai; một biến dùng cho hai thứ (mã tài khoản và mã đơn); body kiểu Text của Postman tự sinh `Content-Type: text/plain` khác với header test khai báo. Các test này được thêm `[SETUP]` kiểm request thực gửi đi; kết quả đối chiếu với log của Newman ở [`reports/api3_kiem_request.md`](../reports/api3_kiem_request.md).
 
 ### Extend
 
-<!--n:api3_sv-->5<!--/n--> test của sinh viên và quyết định S-17 (đơn do admin đặt, đơn của tài khoản đã bị xóa):
+Thêm <!--n:api3_sv-->5<!--/n--> test của sinh viên và quyết định S-17 (đơn do admin đặt, đơn của tài khoản đã bị xóa):
 
 <!-- so_lieu:extend_api3 -->
 | Test | Tiêu đề | Kết quả | Bug/Issue |
@@ -310,7 +310,7 @@ Bug mới BUG-84 (token `role: user` đổi được trạng thái đơn của b
 | API-3 | 2 | BUG-84, BUG-85 | #30 | BUG-75 (#121), BUG-76 (#122), BUG-77 (#123), BUG-79 (#125), BUG-81 (#127) |
 <!-- /so_lieu:bug_theo_api -->
 
-<!--n:bug_moi-->12<!--/n--> bug mới đã tạo issue trên `d1nhnguyen/eshop-sut`, trong đó <!--n:bug_sv-->4<!--/n--> bug do test của sinh viên tìm ra. Bảng đầy đủ, mức nghiêm trọng và ảnh chụp từng issue ở [bugs/README.md](../bugs/README.md). "Issue có từ trước" là issue đã có trên repo trước HW06 và gắn với ít nhất một test Failed qua [`postman/data/known_bugs.json`](../postman/data/known_bugs.json).
+Có <!--n:bug_moi-->12<!--/n--> bug mới đã tạo issue trên `d1nhnguyen/eshop-sut`, trong đó <!--n:bug_sv-->4<!--/n--> bug do test của sinh viên tìm ra. Bảng đầy đủ, mức nghiêm trọng và ảnh chụp từng issue ở [bugs/README.md](../bugs/README.md). "Issue có từ trước" là issue đã có trên repo trước HW06 và gắn với ít nhất một test Failed qua [`postman/data/known_bugs.json`](../postman/data/known_bugs.json).
 
 ## 8. Tính năng Postman và CI/CD
 

@@ -45,11 +45,13 @@ Theo mục 15 "Assessment Template" của đề.
 
 | No. | Criteria | Grade | Self-Assessed Grade |
 |---|---|---|---|
-| 1 | API 1 — full pipeline (generate + audit + extend + execute + bugs) | 30 | |
-| 2 | API 2 — full pipeline (same criteria) | 30 | |
-| 3 | API 3 — full pipeline (same criteria) | 30 | |
-| 4 | Agent Skills (AI-driven test generator) | 10 | |
-| | **Total** | **100** | |
+| 1 | API 1 — full pipeline (generate + audit + extend + execute + bugs) | 30 | 27 |
+| 2 | API 2 — full pipeline (same criteria) | 30 | 26 |
+| 3 | API 3 — full pipeline (same criteria) | 30 | 28 |
+| 4 | Agent Skills (AI-driven test generator) | 10 | 7 |
+| | **Total** | **100** | **88** |
+
+Không có video demo; Agent Skill chưa được chạy thử trên một endpoint mới.
 
 ## Hồ sơ theo yêu cầu nộp bài
 
