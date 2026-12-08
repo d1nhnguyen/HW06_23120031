@@ -1,0 +1,24 @@
+# Đối chiếu request thực gửi đi với log của Newman
+
+Nguồn: reports/api3_g1.json, reports/api3_g2.json, reports/api3_g3.json, reports/api3_g4.json, reports/api3_sv.json, reports/api3_race.json
+
+Các assertion [SETUP] về request thực gửi đi được kiểm lại bằng request mà Newman ghi trong file JSON (header có cờ `disabled` không tính là đã gửi). Cột "Script" là kết quả của chính assertion đó trong lần chạy.
+
+| Test | Bước | Nội dung | Lần chạy | Theo log | Script | Log ghi |
+| --- | --- | --- | --- | --- | --- | --- |
+| TC-STATUS-007 | B8 | Request thực gửi đi có đường dẫn `/api/admin/orders//status` (hai dấu `/` liền nhau) | reports/api3_g1.json#0 | Khớp | đạt | đường dẫn /api/admin/orders//status; Content-Type: application/json; Authorization: Bearer eyJhbGciO…; body: "{\"status\": \"confirmed\"}" |
+| TC-STATUS-009 | B8 | Request thực gửi đi có đường dẫn chứa `%20` ngay trước mã đơn | reports/api3_g1.json#0 | Khớp | đạt | đường dẫn /api/admin/orders/%209/status; Content-Type: application/json; Authorization: Bearer eyJhbGciO…; body: "{\"status\": \"confirmed\"}" |
+| TC-STATUS-026 | B7 | Request thực gửi đi có header `Authorization` với giá trị rỗng | reports/api3_g1.json#0 | Khớp | đạt | đường dẫn /api/admin/orders/26/status; Content-Type: application/json; Authorization: (rỗng); body: "{\"status\": \"confirmed\"}" |
+| TC-STATUS-071 | B7 | Request thực gửi đi không có header `Authorization` | reports/api3_g3.json#0 | Khớp | đạt | đường dẫn /api/admin/orders/999999/status; Content-Type: application/json; Authorization: (không có); body: "{\"status\": \"confirmed\"}" |
+| TC-STATUS-085 | B7 | Request thực gửi đi không có header `Authorization` | reports/api3_g4.json#0 | Khớp | đạt | đường dẫn /api/admin/orders/87/status; Content-Type: application/json; Authorization: (không có); body: "{\"status\": \"confirmed\"}" |
+| TC-STATUS-088 | B8 | Request thực gửi đi có header `Content-Type: application/json` và body đúng nguyên văn cột Data (kiểm ở Postman Console) | reports/api3_g4.json#0 | Khớp | đạt | đường dẫn /api/admin/orders/90/status; Content-Type: application/json; Authorization: Bearer eyJhbGciO…; body: "{\"status\": \"confirmed\"" |
+| TC-STATUS-089 | B8 | Request thực gửi đi không có body và có header `Content-Type: application/json` | reports/api3_g4.json#0 | Khớp | đạt | đường dẫn /api/admin/orders/91/status; Content-Type: application/json; Authorization: Bearer eyJhbGciO…; body: (không có) |
+| TC-STATUS-090 | B8 | Request thực gửi đi có header `Content-Type: application/json` và body đúng nguyên văn cột Data (kiểm ở Postman Console) | reports/api3_g4.json#0 | Khớp | đạt | đường dẫn /api/admin/orders/92/status; Content-Type: application/json; Authorization: Bearer eyJhbGciO…; body: "[{\"status\": \"confirmed\"}]" |
+| TC-STATUS-091 | B8 | Request thực gửi đi có header `Content-Type: application/json` và body đúng nguyên văn cột Data (kiểm ở Postman Console) | reports/api3_g4.json#0 | Khớp | đạt | đường dẫn /api/admin/orders/93/status; Content-Type: application/json; Authorization: Bearer eyJhbGciO…; body: "\"confirmed\"" |
+| TC-STATUS-092 | B8 | Request thực gửi đi có header `Content-Type: application/json` và body đúng nguyên văn cột Data (kiểm ở Postman Console) | reports/api3_g4.json#0 | Khớp | đạt | đường dẫn /api/admin/orders/94/status; Content-Type: application/json; Authorization: Bearer eyJhbGciO…; body: "1" |
+| TC-STATUS-093 | B8 | Request thực gửi đi có header `Content-Type: application/json` và body đúng nguyên văn cột Data (kiểm ở Postman Console) | reports/api3_g4.json#0 | Khớp | đạt | đường dẫn /api/admin/orders/95/status; Content-Type: application/json; Authorization: Bearer eyJhbGciO…; body: "null" |
+| TC-STATUS-095 | B8 | Request thực gửi đi có header `Content-Type: application/x-www-form-urlencoded` và body `status=confirmed` đúng nguyên văn cột Data (kiểm ở Postman Console) | reports/api3_g4.json#0 | Khớp | đạt | đường dẫn /api/admin/orders/97/status; Content-Type: application/x-www-form-urlencoded; Authorization: Bearer eyJhbGciO…; body: "status=confirmed" |
+| TC-STATUS-096 | B8 | Request thực gửi đi không có header `Content-Type` | reports/api3_g4.json#0 | Khớp | đạt | đường dẫn /api/admin/orders/98/status; Content-Type: (không có); Authorization: Bearer eyJhbGciO…; body: "{\"status\": \"confirmed\"}" |
+| TC-STATUS-101 | B8 | Body thực gửi đi chứa hai lần chuỗi `"status"` | reports/api3_g4.json#0 | Khớp | đạt | đường dẫn /api/admin/orders/103/status; Content-Type: application/json; Authorization: Bearer eyJhbGciO…; body: "{\"status\": \"confirmed\", \"status\": \"delivered\"}" |
+
+X-Student-Id: 1286/1286 bản ghi request riêng trong JSON có `X-Student-Id: 23120031`. Newman đếm 1326 request; 40 request không có bản ghi riêng: reporter JSON ghi đè bản ghi của request chứa `pm.sendRequest` bằng request phụ về sau cùng, nên với mỗi request như vậy log chỉ còn request phụ cuối cùng.

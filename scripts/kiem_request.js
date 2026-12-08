@@ -2,7 +2,10 @@
 // Đối chiếu các assertion [SETUP] về request thực gửi đi ("Request thực gửi đi …", "Body thực gửi đi …")
 // với request mà Newman ghi lại trong file kết quả JSON, độc lập với script của request.
 // Header Newman ghi kèm `"disabled": true` (header tự sinh đã tắt bằng disabledSystemHeaders) không được gửi đi.
-// Kiểm thêm: mọi request Newman ghi lại, kể cả request phụ của pm.sendRequest, đều có X-Student-Id.
+// Kiểm thêm: mọi bản ghi request trong JSON đều có X-Student-Id.
+// Giới hạn của reporter JSON: request phụ của pm.sendRequest không có bản ghi riêng. Reporter ghi đè bản ghi của
+// request chứa pm.sendRequest bằng request phụ về sau cùng và lặp lại cùng bản ghi đó; script khử trùng theo cursor
+// nên số bản ghi riêng ít hơn số request Newman đếm (run.stats.requests.total).
 //
 //   node scripts/kiem_request.js --csv testcases/api3_status.csv [--out reports/x.md] <file.json>...
 // Thoát với mã 1 nếu có chỗ không khớp hoặc có câu chưa có cách đối chiếu.
@@ -75,12 +78,14 @@ const rows = [];
 let bad = 0;
 const noId = [];
 let total = 0;
+let counted = 0;
 for (const file of opt.files) {
   if (!fs.existsSync(file)) {
     console.error('kiem_request: không có file ' + file + ', bỏ qua');
     continue;
   }
   const run = JSON.parse(fs.readFileSync(file, 'utf8')).run;
+  counted += (run.stats && run.stats.requests && run.stats.requests.total) || 0;
   const seen = new Set();
   for (const ex of run.executions) {
     const cur = ex.cursor || {};
@@ -116,10 +121,10 @@ out.push('| Test | Bước | Nội dung | Lần chạy | Theo log | Script | Log
 for (const r of rows) out.push(`| ${r.tc} | ${r.step} | ${r.text.replace(/\|/g, '\\|')} | ${r.file} | ${r.verdict} | ${r.script} | ${r.desc.replace(/\|/g, '\\|')} |`);
 out.push('');
 if (missing.length) out.push('Không tìm thấy trong log (test chưa chạy?):', '', ...missing.map((w) => `- ${w.tc} ${w.step}: ${w.text}`), '');
-out.push(`X-Student-Id: ${total - noId.length}/${total} request Newman ghi lại (kể cả request phụ của pm.sendRequest) có \`X-Student-Id: ${STUDENT_ID}\`.`);
+out.push(`X-Student-Id: ${total - noId.length}/${total} bản ghi request riêng trong JSON có \`X-Student-Id: ${STUDENT_ID}\`. Newman đếm ${counted} request; ${counted - total} request không có bản ghi riêng: reporter JSON ghi đè bản ghi của request chứa \`pm.sendRequest\` bằng request phụ về sau cùng, nên với mỗi request như vậy log chỉ còn request phụ cuối cùng.`);
 if (noId.length) out.push('', 'Request thiếu hoặc sai X-Student-Id:', '', ...noId.map((x) => '- ' + x));
 out.push('');
 const text = out.join('\n');
 if (opt.out) fs.writeFileSync(opt.out, text);
-console.log(`kiem_request: ${rows.length} assertion đối chiếu, ${rows.filter((r) => r.verdict === 'Khớp').length} khớp log; ${missing.length} không thấy trong log; X-Student-Id ${total - noId.length}/${total}` + (opt.out ? `; ghi ${opt.out}` : ''));
+console.log(`kiem_request: ${rows.length} assertion đối chiếu, ${rows.filter((r) => r.verdict === 'Khớp').length} khớp log; ${missing.length} không thấy trong log; X-Student-Id ${total - noId.length}/${total} bản ghi riêng (Newman đếm ${counted} request)` + (opt.out ? `; ghi ${opt.out}` : ''));
 process.exit(bad ? 1 : 0);
