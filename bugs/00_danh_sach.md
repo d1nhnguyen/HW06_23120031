@@ -6,19 +6,19 @@
 | SUT | `d1nhnguyen/eshop-sut`, commit `85af3ba` |
 | Đối chiếu trùng | `gh issue list -R d1nhnguyen/eshop-sut --state all --limit 300` ngày 07/12/2026: 119 issue (số BUG cao nhất là BUG-73). Đã đọc thân #33, #34, #35, #94, #116 và tìm từ khóa trong tiêu đề, thân, bình luận của cả 119 issue |
 | Quy tắc | Chỉ assertion `[TL]` hoặc `[CC]` fail mới thành bug; assertion `[SL]` fail là đề xuất cải thiện (mục 3) |
-| Trạng thái | Nháp. Chưa tạo issue và chưa bình luận trên GitHub |
+| Trạng thái | Đã tạo issue ngày 08/12/2026 (tài khoản `d1nhnguyen`, nhãn `bug`, `HW06`), số issue ở cột "Nháp · Issue". Không bình luận vào issue đã có |
 
 Từ khóa đã tìm và không có issue nào trùng với bug mới: `stack`, `text/html`, `destructure`, `syntaxerror`, `x-powered-by`, `race`, `users/me`, `sai kiểu`, `mảng`. Các từ `500`, `404`, `405`, `content-type`, `đồng thời`, `null` có kết quả nhưng thuộc chức năng khác (sản phẩm, mã giảm giá, giao diện, hiệu năng), không phải `POST /api/login`.
 
 ## 1. Bug mới
 
-| Mã | Tiêu đề issue | Test phát hiện | Mức căn cứ | Mức nghiêm trọng | Test của sinh viên? | Nháp |
+| Mã | Tiêu đề issue | Test phát hiện | Mức căn cứ | Mức nghiêm trọng | Test của sinh viên? | Nháp · Issue |
 | --- | --- | --- | --- | --- | --- | --- |
-| BUG-74 | `[API] [BUG-74] [FR-02] POST /api/login trả 401 "Invalid email or password" thay vì 400 khi thiếu trường, giá trị null, rỗng hoặc sai kiểu` | 011, 012, 013, 015–018, 030, 031, 033–036, 047, 048, 094, 099, 100, 102, 104, 113 (21 test) | Chuẩn chung | Minor / Thấp | Không | [BUG-74](issues/BUG-74.md) |
-| BUG-75 | `[API] [BUG-75] [FR-02, FR-08, FR-18] Body JSON hỏng gửi tới backend (POST /api/login, POST /api/checkout, PUT /api/admin/orders/:id/status) nhận trang HTML chứa stack trace và đường dẫn file trên server` | 097, 098, 101, 103 | Chuẩn chung | Medium / Trung bình | Không | [BUG-75](issues/BUG-75.md) |
-| BUG-76 | `[API] [BUG-76] [FR-02, FR-08, FR-18] Backend trả 500 kèm stack trace khi Content-Type không phải application/json hoặc không có Content-Type (POST /api/login, POST /api/checkout, PUT /api/admin/orders/:id/status)` | 105, 106, 107 | Chuẩn chung | Major / Cao | Không | [BUG-76](issues/BUG-76.md) |
-| BUG-77 | `[API] [BUG-77] [FR-02, FR-08, FR-18] Gọi API bằng sai method hoặc sai đường dẫn nhận trang HTML "Cannot <METHOD> <đường dẫn>" thay vì body lỗi JSON (/api/login, /api/checkout, /api/admin/orders/:id/status)` | 109, 110 | Chuẩn chung | Minor / Thấp | Không | [BUG-77](issues/BUG-77.md) |
-| BUG-78 | `[API] [BUG-78] [FR-02] Ba request đăng nhập sai gửi đồng thời không khóa được tài khoản: lần đăng nhập đúng ngay sau đó vẫn được cấp token` | 116 | Tài liệu (FR-02, README L41–42) | Major / Cao | **Có** (TC-LOGIN-116, `SV-03`) | [BUG-78](issues/BUG-78.md) |
+| BUG-74 | `[API] [BUG-74] [FR-02] POST /api/login trả 401 "Invalid email or password" thay vì 400 khi thiếu trường, giá trị null, rỗng hoặc sai kiểu` | 011, 012, 013, 015–018, 030, 031, 033–036, 047, 048, 094, 099, 100, 102, 104, 113 (21 test) | Chuẩn chung | Minor / Thấp | Không | [BUG-74](issues/BUG-74.md) · [#120](https://github.com/d1nhnguyen/eshop-sut/issues/120) |
+| BUG-75 | `[API] [BUG-75] [FR-02, FR-08, FR-18] Body JSON hỏng gửi tới backend (POST /api/login, POST /api/checkout, PUT /api/admin/orders/:id/status) nhận trang HTML chứa stack trace và đường dẫn file trên server` | 097, 098, 101, 103 | Chuẩn chung | Medium / Trung bình | Không | [BUG-75](issues/BUG-75.md) · [#121](https://github.com/d1nhnguyen/eshop-sut/issues/121) |
+| BUG-76 | `[API] [BUG-76] [FR-02, FR-08, FR-18] Backend trả 500 kèm stack trace khi Content-Type không phải application/json hoặc không có Content-Type (POST /api/login, POST /api/checkout, PUT /api/admin/orders/:id/status)` | 105, 106, 107 | Chuẩn chung | Major / Cao | Không | [BUG-76](issues/BUG-76.md) · [#122](https://github.com/d1nhnguyen/eshop-sut/issues/122) |
+| BUG-77 | `[API] [BUG-77] [FR-02, FR-08, FR-18] Gọi API bằng sai method hoặc sai đường dẫn nhận trang HTML "Cannot <METHOD> <đường dẫn>" thay vì body lỗi JSON (/api/login, /api/checkout, /api/admin/orders/:id/status)` | 109, 110 | Chuẩn chung | Minor / Thấp | Không | [BUG-77](issues/BUG-77.md) · [#123](https://github.com/d1nhnguyen/eshop-sut/issues/123) |
+| BUG-78 | `[API] [BUG-78] [FR-02] Ba request đăng nhập sai gửi đồng thời không khóa được tài khoản: lần đăng nhập đúng ngay sau đó vẫn được cấp token` | 116 | Tài liệu (FR-02, README L41–42) | Major / Cao | **Có** (TC-LOGIN-116, `SV-03`) | [BUG-78](issues/BUG-78.md) · [#124](https://github.com/d1nhnguyen/eshop-sut/issues/124) |
 
 Ghi chú:
 
@@ -65,19 +65,19 @@ Không soạn issue mới cho bốn hiện tượng trên.
 | SUT | `d1nhnguyen/eshop-sut`, commit `85af3ba` |
 | Đối chiếu trùng | `gh issue list -R d1nhnguyen/eshop-sut --state all --limit 300` ngày 08/12/2026: 119 issue (số BUG cao nhất trên GitHub là BUG-73). Đã đọc thân và bình luận của #4, #5, #6, #48, và tìm từ khóa trong tiêu đề, thân, bình luận của cả 119 issue. Đã đối chiếu thêm với các nháp BUG-74 → BUG-78 của API-1 (mục trên, chưa tạo issue) |
 | Quy tắc | Chỉ assertion `[TL]` hoặc `[CC]` fail mới thành bug; assertion `[SL]` fail là đề xuất cải thiện (mục 3). Hiện tượng đã có issue hoặc đã có nháp thì chỉ ghi tham chiếu (mục 2) |
-| Trạng thái | Nháp. Chưa tạo issue và chưa bình luận trên GitHub |
+| Trạng thái | Đã tạo issue ngày 08/12/2026 (tài khoản `d1nhnguyen`, nhãn `bug`, `HW06`), số issue ở cột "Nháp · Issue". Không bình luận vào issue đã có |
 
 Từ khóa đã tìm và không có issue nào trùng với bug mới: `403`, `401`, `token`, `jwt`, `orders/`, `my-orders`, `IDOR`, `xóa tài khoản`, `bị xóa`, `shipping`, `địa chỉ`, `stack`, `413`, `payload`, `text/html`. Các kết quả có được đều thuộc chức năng khác: #117 SQL injection, #118 API sản phẩm không cần token, #30 và #31 chuyển trạng thái đơn, #116 response đăng nhập, #50 màn hình Thanh toán thiếu thông tin nhận hàng (GUI). Từ `trùng đơn` chỉ khớp bình luận của #4 (xem mục 2).
 
 ## 1. Bug mới
 
-| Mã | Tiêu đề issue | Test phát hiện | Mức căn cứ | Mức nghiêm trọng | Test của sinh viên? | Nháp |
+| Mã | Tiêu đề issue | Test phát hiện | Mức căn cứ | Mức nghiêm trọng | Test của sinh viên? | Nháp · Issue |
 | --- | --- | --- | --- | --- | --- | --- |
-| BUG-79 | `[API] [BUG-79] [SEC-02] Token sai định dạng, sai chữ ký hoặc bị giả mạo nhận 403 "Forbidden" thay vì 401 ở POST /api/checkout và PUT /api/admin/orders/:id/status` | 038, 040, 042, 043, 045, 046, 061–065 (11 test) | Chuẩn chung | Minor / Thấp | Không | [BUG-79](issues/BUG-79.md) |
-| BUG-80 | `[API] [BUG-80] [FR-08] POST /api/checkout nhận shipping_address kiểu số, boolean, mảng, object hoặc null và tạo đơn với địa chỉ "12345", "1", "[object Object]" hoặc null` | 028, 029, 030, 031, 053, 085 | Chuẩn chung | Medium / Trung bình | Không | [BUG-80](issues/BUG-80.md) |
-| BUG-81 | `[API] [BUG-81] [FR-08, FR-18] Body lớn hơn giới hạn gửi tới POST /api/checkout hoặc PUT /api/admin/orders/:id/status nhận 413 kèm trang HTML chứa stack trace và đường dẫn file trên server` | 094 | Chuẩn chung | Medium / Trung bình | Không | [BUG-81](issues/BUG-81.md) |
-| BUG-82 | `[API] [BUG-82] [FR-08] Token của tài khoản đã bị Admin xóa vẫn dùng được: POST /api/checkout tạo đơn cho tài khoản không còn tồn tại` | 096 | Chuẩn chung (K-17) | Major / Cao | **Có** (TC-CHECKOUT-096, `SV-02`) | [BUG-82](issues/BUG-82.md) |
-| BUG-83 | `[API] [BUG-83] [FR-11] GET /api/orders/:id trả đơn hàng của người khác khi không gửi token hoặc dùng token của tài khoản khác` | 098 | Tài liệu (`SPEC` L112, `SRS` L166, L279) | Critical / Cao | **Có** (TC-CHECKOUT-098, `SV-04`) | [BUG-83](issues/BUG-83.md) |
+| BUG-79 | `[API] [BUG-79] [SEC-02] Token sai định dạng, sai chữ ký hoặc bị giả mạo nhận 403 "Forbidden" thay vì 401 ở POST /api/checkout và PUT /api/admin/orders/:id/status` | 038, 040, 042, 043, 045, 046, 061–065 (11 test) | Chuẩn chung | Minor / Thấp | Không | [BUG-79](issues/BUG-79.md) · [#125](https://github.com/d1nhnguyen/eshop-sut/issues/125) |
+| BUG-80 | `[API] [BUG-80] [FR-08] POST /api/checkout nhận shipping_address kiểu số, boolean, mảng, object hoặc null và tạo đơn với địa chỉ "12345", "1", "[object Object]" hoặc null` | 028, 029, 030, 031, 053, 085 | Chuẩn chung | Medium / Trung bình | Không | [BUG-80](issues/BUG-80.md) · [#126](https://github.com/d1nhnguyen/eshop-sut/issues/126) |
+| BUG-81 | `[API] [BUG-81] [FR-08, FR-18] Body lớn hơn giới hạn gửi tới POST /api/checkout hoặc PUT /api/admin/orders/:id/status nhận 413 kèm trang HTML chứa stack trace và đường dẫn file trên server` | 094 | Chuẩn chung | Medium / Trung bình | Không | [BUG-81](issues/BUG-81.md) · [#127](https://github.com/d1nhnguyen/eshop-sut/issues/127) |
+| BUG-82 | `[API] [BUG-82] [FR-08] Token của tài khoản đã bị Admin xóa vẫn dùng được: POST /api/checkout tạo đơn cho tài khoản không còn tồn tại` | 096 | Chuẩn chung (K-17) | Major / Cao | **Có** (TC-CHECKOUT-096, `SV-02`) | [BUG-82](issues/BUG-82.md) · [#128](https://github.com/d1nhnguyen/eshop-sut/issues/128) |
+| BUG-83 | `[API] [BUG-83] [FR-11] GET /api/orders/:id trả đơn hàng của người khác khi không gửi token hoặc dùng token của tài khoản khác` | 098 | Tài liệu (`SPEC` L112, `SRS` L166, L279) | Critical / Cao | **Có** (TC-CHECKOUT-098, `SV-04`) | [BUG-83](issues/BUG-83.md) · [#129](https://github.com/d1nhnguyen/eshop-sut/issues/129) |
 
 Ghi chú:
 
@@ -87,7 +87,7 @@ Ghi chú:
   - 095 và 097 chỉ fail ở hiện tượng đã có issue (#4, #5; mục 2).
   - 099 là Passed, có đề xuất (mục 3).
 - BUG-79 không làm lọt request: không token giả mạo nào tạo được đơn, các assertion `[TL]` "không tạo đơn, giỏ còn nguyên" đều pass. Chỉ mã trạng thái sai. Thiếu tiền tố `Bearer` (039) hoặc chỉ có `Bearer` (041) nhận đúng `401`; hai test này pass.
-- BUG-81 cùng dạng với BUG-75 (trang lỗi HTML có stack trace khi đọc body thất bại) nhưng khác nguyên nhân (body quá lớn, không phải JSON hỏng). Có thể gộp với BUG-75 khi tạo issue; nháp BUG-81 đã ghi điều này.
+- BUG-81 cùng dạng với BUG-75 (trang lỗi HTML có stack trace khi đọc body thất bại) nhưng khác nguyên nhân (body quá lớn, không phải JSON hỏng). Hai bug được báo thành hai issue riêng, dẫn chéo nhau ở mục "Liên quan" (#121 và #127).
 - Các nháp này không ghi phần `total_amount: null` của đơn (thấy trong BUG-82, BUG-83) vì đó là hiện tượng của #5.
 
 ## 2. Bug đã có issue hoặc đã có nháp
@@ -97,9 +97,9 @@ Ghi chú:
 | #4 `[BUG-04]` | Thanh toán xong không xóa sản phẩm trong giỏ hàng | H1, 69 test: checkout trả `200` mà `GET /api/cart` sau đó vẫn còn hàng (danh sách ở bảng H1 của `reports/api2_phan_tich.md`). H4: 048, 055, 095 | Tái hiện hoàn toàn qua API, không cần giao diện. Giỏ không được xóa ở mọi biến thể: tài khoản admin (037), giỏ nhiều sản phẩm (049), cùng sản phẩm thêm hai lần (051), hai lần đặt liên tiếp (052, 097: giỏ của lần đặt thứ hai còn cả dòng của lần thứ nhất). **Hệ quả đặt trùng đơn** (bình luận của #4 đã nêu ở giao diện): gửi lại đúng request checkout ngay sau lần thành công tạo đơn thứ hai, cả khi gửi bằng cùng token (048) và bằng token khác của cùng tài khoản (055). Ba request gửi đồng thời trên một giỏ (095) tạo 3 đơn ở 20/20 lần lặp chính thức và 60/60 lần khảo sát. **Đây không phải lỗi xử lý đồng thời**: gửi lần lượt cũng tạo thêm đơn, nên 095 cùng gốc với 048, 055 |
 | #5 `[BUG-05]`, #6 `[BUG-06]` | Thanh toán dùng số tiền người dùng nhập; số tiền thanh toán âm | H2, 26 test: 001–021, 047, 057, 088, 095, 097 | Đơn lưu nguyên giá trị client gửi với mọi kiểu: số lệch tổng giỏ (002, 003, 015, 016, 018), `0` (004), số âm (005, 017; #6), số thập phân (006), số rất lớn tới `9007199254740992` (007, 019, 020), chuỗi số (009, lưu thành số), chuỗi `"abc"` và `""` (010, 011), mảng hoặc object lưu thành `"[object Object]"` (012, 013), `true` lưu thành `1` (014). **Không gửi `total_amount` thì đơn có `total_amount: null`** (001, 095, 097), dù SRS L105 yêu cầu backend tự tính; giá trị `null` hoặc `1e309` (008, 021) cũng cho `null`. Body là mảng bọc một object đúng (088) vẫn tạo đơn với tổng `null` |
 | #48 `[GUI] [BUG-02]` | Giỏ trống vẫn tạo được đơn hàng | H3: 047, 057 | Ở tầng API, tài khoản chưa từng đặt hàng, giỏ trống vẫn checkout được (`200`) và đơn mang đúng `total_amount` client gửi (047: `200000` cho giỏ rỗng). **057 không phải lỗi lộ giỏ giữa hai tài khoản:** B có giỏ trống gửi `total_amount` bằng tổng giỏ của A (TA) và nhận đơn tổng TA. Giỏ của A không bị đọc hay xóa; đơn của B chỉ mang con số B tự gửi. Đây là hệ quả của #5 cộng #48. Riêng phần "giỏ trống phải bị từ chối" chỉ ở mức Suy luận (K-03), là đề xuất ở mục 3 |
-| BUG-75 (nháp API-1) | Body JSON hỏng nhận trang HTML có stack trace | 087 | Xảy ra cả ở `POST /api/checkout`: JSON thiếu `}` cuối nhận `400` kèm trang HTML `SyntaxError` có stack trace. Khi tạo issue nên ghi đây là hành vi chung của backend, không riêng `/api/login` |
-| BUG-76 (nháp API-1) | `Content-Type` không phải JSON làm server trả `500` có stack trace | 089, 090 | Xảy ra cả ở `POST /api/checkout` với `text/plain` và `application/x-www-form-urlencoded`: `500`, trang HTML `TypeError: Cannot destructure property 'total_amount' of 'req.body'` chỉ tới `server.js:299`. Giỏ còn nguyên, không có đơn mới |
-| BUG-77 (nháp API-1) | Sai HTTP method nhận trang HTML "Cannot GET" | 091, 092 | `PUT /api/checkout` và `GET /api/checkout` nhận `404` HTML "Cannot PUT/GET /api/checkout". Không tạo đơn, giỏ còn nguyên |
+| BUG-75 ([#121](https://github.com/d1nhnguyen/eshop-sut/issues/121)) | Body JSON hỏng nhận trang HTML có stack trace | 087 | Xảy ra cả ở `POST /api/checkout`: JSON thiếu `}` cuối nhận `400` kèm trang HTML `SyntaxError` có stack trace. Khi tạo issue nên ghi đây là hành vi chung của backend, không riêng `/api/login` |
+| BUG-76 ([#122](https://github.com/d1nhnguyen/eshop-sut/issues/122)) | `Content-Type` không phải JSON làm server trả `500` có stack trace | 089, 090 | Xảy ra cả ở `POST /api/checkout` với `text/plain` và `application/x-www-form-urlencoded`: `500`, trang HTML `TypeError: Cannot destructure property 'total_amount' of 'req.body'` chỉ tới `server.js:299`. Giỏ còn nguyên, không có đơn mới |
+| BUG-77 ([#123](https://github.com/d1nhnguyen/eshop-sut/issues/123)) | Sai HTTP method nhận trang HTML "Cannot GET" | 091, 092 | `PUT /api/checkout` và `GET /api/checkout` nhận `404` HTML "Cannot PUT/GET /api/checkout". Không tạo đơn, giỏ còn nguyên |
 
 Không soạn issue mới cho các hiện tượng trên.
 
@@ -130,7 +130,7 @@ Không soạn issue mới cho các hiện tượng trên.
 | SUT | `d1nhnguyen/eshop-sut`, commit `85af3ba` |
 | Đối chiếu trùng | `gh issue list -R d1nhnguyen/eshop-sut --state all --limit 300` ngày 08/12/2026: 119 issue (số BUG cao nhất trên GitHub là BUG-73). Đã đọc thân và bình luận của #30, #31, #118, và tìm từ khóa trong tiêu đề, thân, bình luận của cả 119 issue. Đã đối chiếu thêm với các nháp BUG-74 → BUG-83 của API-1 và API-2 (chưa tạo issue) |
 | Quy tắc | Chỉ assertion `[TL]` hoặc `[CC]` fail mới thành bug; assertion `[SL]` fail là đề xuất cải thiện (mục 3). Hiện tượng đã có issue hoặc đã có nháp thì chỉ ghi tham chiếu, và bổ sung test vào nháp (mục 2) |
-| Trạng thái | Nháp. Chưa tạo issue và chưa bình luận trên GitHub |
+| Trạng thái | Đã tạo issue ngày 08/12/2026 (tài khoản `d1nhnguyen`, nhãn `bug`, `HW06`), số issue ở cột "Nháp · Issue". Không bình luận vào issue đã có |
 
 Từ khóa không có kết quả nào: `phân quyền`, `race`, `lost update`, `forbidden`, `text/html`, `stack`, `destructure`, `syntaxerror`. Các từ sau có kết quả nhưng không trùng bug mới:
 
@@ -147,10 +147,10 @@ Kết quả gần nhất:
 
 ## 1. Bug mới
 
-| Mã | Tiêu đề issue | Test phát hiện | Mức căn cứ | Mức nghiêm trọng | Test của sinh viên? | Nháp |
+| Mã | Tiêu đề issue | Test phát hiện | Mức căn cứ | Mức nghiêm trọng | Test của sinh viên? | Nháp · Issue |
 | --- | --- | --- | --- | --- | --- | --- |
-| BUG-84 | `[API] [BUG-84] [SEC-03] Token của tài khoản role user gọi được PUT /api/admin/orders/:id/status và đổi được trạng thái đơn hàng của bất kỳ ai` | 065, 086; hệ quả: 072, 073 | Tài liệu (`SRS` L176–179, L280; `SPEC` L173) | Critical / Cao | Không | [BUG-84](issues/BUG-84.md) |
-| BUG-85 | `[API] [BUG-85] [FR-10] Hai yêu cầu đổi trạng thái gửi đồng thời cho cùng một đơn confirmed (sang shipping và sang canceled) đều nhận 200; gửi lần lượt thì yêu cầu thứ hai bị từ chối` | 103 (13/20 lần lặp) | Tài liệu (`SRS` L145–162, L236) | Major / Cao | **Có** (TC-STATUS-103, `SV-01`) | [BUG-85](issues/BUG-85.md) |
+| BUG-84 | `[API] [BUG-84] [SEC-03] Token của tài khoản role user gọi được PUT /api/admin/orders/:id/status và đổi được trạng thái đơn hàng của bất kỳ ai` | 065, 086; hệ quả: 072, 073 | Tài liệu (`SRS` L176–179, L280; `SPEC` L173) | Critical / Cao | Không | [BUG-84](issues/BUG-84.md) · [#130](https://github.com/d1nhnguyen/eshop-sut/issues/130) |
+| BUG-85 | `[API] [BUG-85] [FR-10] Hai yêu cầu đổi trạng thái gửi đồng thời cho cùng một đơn confirmed (sang shipping và sang canceled) đều nhận 200; gửi lần lượt thì yêu cầu thứ hai bị từ chối` | 103 (13/20 lần lặp) | Tài liệu (`SRS` L145–162, L236) | Major / Cao | **Có** (TC-STATUS-103, `SV-01`) | [BUG-85](issues/BUG-85.md) · [#131](https://github.com/d1nhnguyen/eshop-sut/issues/131) |
 
 Ghi chú:
 
@@ -165,11 +165,11 @@ Ghi chú:
 | --- | --- | --- | --- |
 | #30 `[BUG-30]` | Đơn đã hủy chuyển được sang "Đã giao" | H3: 054, 062 (`[TL]` "không đổi được trạng thái" nhận `200`; `[TL]` đọc lại thấy `delivered`) | Tái hiện qua API bằng token admin, không cần Web Admin. Ở 062, từ `canceled` lần lượt thử bốn trạng thái còn lại: `pending`, `confirmed`, `shipping` đều bị từ chối đúng, chỉ `delivered` được nhận. Như vậy lỗi chỉ nằm ở một cạnh `canceled → delivered` |
 | #31 `[BUG-31]` | User hủy được đơn đang giao | Không test nào của API-3 gặp lại | API-3 là API của admin; #31 thuộc API hủy của user. Ghi để đối chiếu trùng |
-| BUG-79 (nháp API-2) | Token sai định dạng, sai chữ ký hoặc giả mạo nhận `403` thay vì `401` | H1: 026, 028, 030, 031, 033, 034, 066, 067, 068, 069 | Cùng `403 {"error":"Forbidden"}` ở API Admin; không token nào đổi được trạng thái đơn. Đã bổ sung test vào nháp và đổi tiêu đề thành `[SEC-02]`, nêu cả hai API |
-| BUG-75 (nháp API-1) | Body JSON hỏng nhận trang HTML có stack trace | H4: 088, 091, 092, 093; API-2: 087 | Xảy ra ở cả ba API: JSON thiếu `}`, chuỗi JSON, số, `null` đều nhận `400` HTML `SyntaxError` có stack trace tới `node_modules/body-parser`. Đã bổ sung test vào nháp và đổi tiêu đề thành `[FR-02, FR-08, FR-18]` |
-| BUG-76 (nháp API-1) | `Content-Type` không phải JSON làm server trả `500` có stack trace | H5: 094, 095, 096; API-2: 089, 090 | `500` HTML `TypeError: Cannot destructure property 'status' of 'req.body'` tại `server.js:526`. Đơn vẫn `pending`. Đã bổ sung test vào nháp và đổi tiêu đề thành `[FR-02, FR-08, FR-18]` |
-| BUG-77 (nháp API-1) | Sai method hoặc đường dẫn nhận trang HTML "Cannot …" | H6: 007, 097, 098, 099; API-2: 091, 092 | `PATCH`, `POST`, `GET` tới `/api/admin/orders/:id/status`, và `PUT` với `:id` rỗng, nhận `404` HTML "Cannot …". Đã bổ sung test vào nháp và đổi tiêu đề thành `[FR-02, FR-08, FR-18]` |
-| BUG-81 (nháp API-2) | Body vượt giới hạn nhận `413` kèm trang HTML có stack trace | H7: 102 | Cùng `413` HTML `PayloadTooLargeError` ở API Admin; đơn vẫn `pending`. Đã bổ sung test vào nháp và đổi tiêu đề thành `[FR-08, FR-18]` |
+| BUG-79 ([#125](https://github.com/d1nhnguyen/eshop-sut/issues/125)) | Token sai định dạng, sai chữ ký hoặc giả mạo nhận `403` thay vì `401` | H1: 026, 028, 030, 031, 033, 034, 066, 067, 068, 069 | Cùng `403 {"error":"Forbidden"}` ở API Admin; không token nào đổi được trạng thái đơn. Đã bổ sung test vào nháp và đổi tiêu đề thành `[SEC-02]`, nêu cả hai API |
+| BUG-75 ([#121](https://github.com/d1nhnguyen/eshop-sut/issues/121)) | Body JSON hỏng nhận trang HTML có stack trace | H4: 088, 091, 092, 093; API-2: 087 | Xảy ra ở cả ba API: JSON thiếu `}`, chuỗi JSON, số, `null` đều nhận `400` HTML `SyntaxError` có stack trace tới `node_modules/body-parser`. Đã bổ sung test vào nháp và đổi tiêu đề thành `[FR-02, FR-08, FR-18]` |
+| BUG-76 ([#122](https://github.com/d1nhnguyen/eshop-sut/issues/122)) | `Content-Type` không phải JSON làm server trả `500` có stack trace | H5: 094, 095, 096; API-2: 089, 090 | `500` HTML `TypeError: Cannot destructure property 'status' of 'req.body'` tại `server.js:526`. Đơn vẫn `pending`. Đã bổ sung test vào nháp và đổi tiêu đề thành `[FR-02, FR-08, FR-18]` |
+| BUG-77 ([#123](https://github.com/d1nhnguyen/eshop-sut/issues/123)) | Sai method hoặc đường dẫn nhận trang HTML "Cannot …" | H6: 007, 097, 098, 099; API-2: 091, 092 | `PATCH`, `POST`, `GET` tới `/api/admin/orders/:id/status`, và `PUT` với `:id` rỗng, nhận `404` HTML "Cannot …". Đã bổ sung test vào nháp và đổi tiêu đề thành `[FR-02, FR-08, FR-18]` |
+| BUG-81 ([#127](https://github.com/d1nhnguyen/eshop-sut/issues/127)) | Body vượt giới hạn nhận `413` kèm trang HTML có stack trace | H7: 102 | Cùng `413` HTML `PayloadTooLargeError` ở API Admin; đơn vẫn `pending`. Đã bổ sung test vào nháp và đổi tiêu đề thành `[FR-08, FR-18]` |
 
 Không soạn issue mới cho các hiện tượng trên.
 

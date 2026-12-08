@@ -1,6 +1,6 @@
 # [API] [BUG-80] [FR-08] POST /api/checkout nhận shipping_address kiểu số, boolean, mảng, object hoặc null và tạo đơn với địa chỉ "12345", "1", "[object Object]" hoặc null
 
-**Nhãn:** `bug`, `HW06` · **Trạng thái:** nháp, chưa tạo issue
+**Nhãn:** `bug`, `HW06` · **Trạng thái:** đã tạo issue [#126](https://github.com/d1nhnguyen/eshop-sut/issues/126) ngày 08/12/2026
 
 **Người báo:** 23120031 · **Ngày:** 2026-12-08 · **Thành phần:** Backend – `POST /api/checkout` · **Mức độ / Ưu tiên:** Medium / Trung bình · **Tái hiện được:** Luôn luôn
 

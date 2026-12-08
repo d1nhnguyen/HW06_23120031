@@ -1,6 +1,6 @@
 # [API] [BUG-82] [FR-08] Token của tài khoản đã bị Admin xóa vẫn dùng được: POST /api/checkout tạo đơn cho tài khoản không còn tồn tại
 
-**Nhãn:** `bug`, `HW06` · **Trạng thái:** nháp, chưa tạo issue
+**Nhãn:** `bug`, `HW06` · **Trạng thái:** đã tạo issue [#128](https://github.com/d1nhnguyen/eshop-sut/issues/128) ngày 08/12/2026
 
 **Người báo:** 23120031 · **Ngày:** 2026-12-08 · **Thành phần:** Backend – xác thực token của `POST /api/checkout` · **Mức độ / Ưu tiên:** Major / Cao · **Tái hiện được:** Luôn luôn
 

@@ -1,6 +1,6 @@
 # [API] [BUG-84] [SEC-03] Token của tài khoản role user gọi được PUT /api/admin/orders/:id/status và đổi được trạng thái đơn hàng của bất kỳ ai
 
-**Nhãn:** `bug`, `HW06` · **Trạng thái:** nháp, chưa tạo issue
+**Nhãn:** `bug`, `HW06` · **Trạng thái:** đã tạo issue [#130](https://github.com/d1nhnguyen/eshop-sut/issues/130) ngày 08/12/2026
 
 **Người báo:** 23120031 · **Ngày:** 2026-12-08 · **Thành phần:** Backend – phân quyền API Admin (quan sát ở `PUT /api/admin/orders/:id/status`) · **Mức độ / Ưu tiên:** Critical / Cao · **Tái hiện được:** Luôn luôn
 
@@ -95,7 +95,7 @@ Quan sát thêm:
 ## Liên quan
 
 - #118 (API sản phẩm không cần token): cùng loại lỗi kiểm soát truy cập, khác endpoint và khác cơ chế. Ở #118 không cần token; ở bug này token phải hợp lệ nhưng `role` không được kiểm.
-- BUG-79 (nháp): token giả mạo nhận `403` thay vì `401`. Sau BUG-79, API này trả `403` cho token không hợp lệ, nhưng lại trả `200` cho token hợp lệ của người dùng thường. Thứ tự này ngược với ý nghĩa của hai mã.
+- #125 (BUG-79): token giả mạo nhận `403` thay vì `401`. Như #125 cho thấy, API này trả `403` cho token không hợp lệ, nhưng lại trả `200` cho token hợp lệ của người dùng thường. Thứ tự này ngược với ý nghĩa của hai mã.
 
 ## Test phát hiện
 

@@ -1,6 +1,6 @@
 # [API] [BUG-83] [FR-11] GET /api/orders/:id trả đơn hàng của người khác khi không gửi token hoặc dùng token của tài khoản khác
 
-**Nhãn:** `bug`, `HW06` · **Trạng thái:** nháp, chưa tạo issue
+**Nhãn:** `bug`, `HW06` · **Trạng thái:** đã tạo issue [#129](https://github.com/d1nhnguyen/eshop-sut/issues/129) ngày 08/12/2026
 
 **Người báo:** 23120031 · **Ngày:** 2026-12-08 · **Thành phần:** Backend – `GET /api/orders/:id` · **Mức độ / Ưu tiên:** Critical / Cao · **Tái hiện được:** Luôn luôn
 

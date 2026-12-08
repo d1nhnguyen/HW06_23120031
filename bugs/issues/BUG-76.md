@@ -1,6 +1,6 @@
 # [API] [BUG-76] [FR-02, FR-08, FR-18] Backend trả 500 kèm stack trace khi Content-Type không phải application/json hoặc không có Content-Type (POST /api/login, POST /api/checkout, PUT /api/admin/orders/:id/status)
 
-**Nhãn:** `bug`, `HW06` · **Trạng thái:** nháp, chưa tạo issue
+**Nhãn:** `bug`, `HW06` · **Trạng thái:** đã tạo issue [#122](https://github.com/d1nhnguyen/eshop-sut/issues/122) ngày 08/12/2026
 
 **Người báo:** 23120031 · **Ngày:** 2026-12-07 · **Thành phần:** Backend – các handler đọc `req.body` (quan sát ở `POST /api/login`, `POST /api/checkout`, `PUT /api/admin/orders/:id/status`) · **Mức độ / Ưu tiên:** Major / Cao · **Tái hiện được:** Luôn luôn
 

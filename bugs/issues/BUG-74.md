@@ -1,6 +1,6 @@
 # [API] [BUG-74] [FR-02] POST /api/login trả 401 "Invalid email or password" thay vì 400 khi thiếu trường, giá trị null, rỗng hoặc sai kiểu
 
-**Nhãn:** `bug`, `HW06` · **Trạng thái:** nháp, chưa tạo issue
+**Nhãn:** `bug`, `HW06` · **Trạng thái:** đã tạo issue [#120](https://github.com/d1nhnguyen/eshop-sut/issues/120) ngày 08/12/2026
 
 **Người báo:** 23120031 · **Ngày:** 2026-12-07 · **Thành phần:** Backend – `POST /api/login` · **Mức độ / Ưu tiên:** Minor / Thấp · **Tái hiện được:** Luôn luôn
 

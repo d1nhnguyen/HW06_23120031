@@ -1,6 +1,6 @@
 # [API] [BUG-85] [FR-10] Hai yêu cầu đổi trạng thái gửi đồng thời cho cùng một đơn confirmed (sang shipping và sang canceled) đều nhận 200; gửi lần lượt thì yêu cầu thứ hai bị từ chối
 
-**Nhãn:** `bug`, `HW06` · **Trạng thái:** nháp, chưa tạo issue
+**Nhãn:** `bug`, `HW06` · **Trạng thái:** đã tạo issue [#131](https://github.com/d1nhnguyen/eshop-sut/issues/131) ngày 08/12/2026
 
 **Người báo:** 23120031 · **Ngày:** 2026-12-08 · **Thành phần:** Backend – `PUT /api/admin/orders/:id/status` (kiểm tra chuyển trạng thái khi có request đồng thời) · **Mức độ / Ưu tiên:** Major / Cao · **Tái hiện được:** Thường xuyên (13/20 lần lặp của test, 20/20 lần tái hiện bằng curl)
 

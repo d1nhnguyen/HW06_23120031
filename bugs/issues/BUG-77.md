@@ -1,6 +1,6 @@
 # [API] [BUG-77] [FR-02, FR-08, FR-18] Gọi API bằng sai method hoặc sai đường dẫn nhận trang HTML "Cannot <METHOD> <đường dẫn>" thay vì body lỗi JSON (/api/login, /api/checkout, /api/admin/orders/:id/status)
 
-**Nhãn:** `bug`, `HW06` · **Trạng thái:** nháp, chưa tạo issue
+**Nhãn:** `bug`, `HW06` · **Trạng thái:** đã tạo issue [#123](https://github.com/d1nhnguyen/eshop-sut/issues/123) ngày 08/12/2026
 
 **Người báo:** 23120031 · **Ngày:** 2026-12-07 · **Thành phần:** Backend – định tuyến, xử lý route không tồn tại (quan sát ở `/api/login`, `/api/checkout`, `/api/admin/orders/:id/status`) · **Mức độ / Ưu tiên:** Minor / Thấp · **Tái hiện được:** Luôn luôn
 

@@ -1,6 +1,6 @@
 # [API] [BUG-79] [SEC-02] Token sai định dạng, sai chữ ký hoặc bị giả mạo nhận 403 "Forbidden" thay vì 401 ở POST /api/checkout và PUT /api/admin/orders/:id/status
 
-**Nhãn:** `bug`, `HW06` · **Trạng thái:** nháp, chưa tạo issue
+**Nhãn:** `bug`, `HW06` · **Trạng thái:** đã tạo issue [#125](https://github.com/d1nhnguyen/eshop-sut/issues/125) ngày 08/12/2026
 
 **Người báo:** 23120031 · **Ngày:** 2026-12-08 · **Thành phần:** Backend – xác thực token (quan sát ở `POST /api/checkout` và `PUT /api/admin/orders/:id/status`) · **Mức độ / Ưu tiên:** Minor / Thấp · **Tái hiện được:** Luôn luôn
 
@@ -73,7 +73,7 @@ Lần chạy chính thức API-3 ngày 08/12/2026 cho kết quả giống hệt 
 
 Response này nhận được với: header `Authorization` rỗng (026); scheme `Basic` kèm thông tin đăng nhập đúng của admin (028); `Bearer khongphaijwt` (030); token admin bị sửa chữ ký (031); token dài 1 ký tự (033) hoặc 4 000 ký tự (034); token sửa `role` thành `admin`, giữ chữ ký cũ (066); token tự ký bằng 5 khóa dễ đoán (067); token `alg: none` (068, 069). Không token nào đổi được trạng thái đơn: đọc lại vẫn `pending`. Không có token (085, 071), chỉ có `Bearer` (029), hoặc thiếu tiền tố `Bearer` (027) thì nhận `401 {"error":"Unauthorized"}`.
 
-Ở API này lỗi gây nhầm lẫn rõ hơn, vì `403` còn là mã đúng cho người đã đăng nhập nhưng không phải admin (SEC-03). Client không phân biệt được "token hỏng, cần đăng nhập lại" với "không có quyền admin". Còn token hợp lệ của tài khoản thường thì lại nhận `200` (BUG-84).
+Ở API này lỗi gây nhầm lẫn rõ hơn, vì `403` còn là mã đúng cho người đã đăng nhập nhưng không phải admin (SEC-03). Client không phân biệt được "token hỏng, cần đăng nhập lại" với "không có quyền admin". Còn token hợp lệ của tài khoản thường thì lại nhận `200` (#130, BUG-84).
 
 ## Mức độ nghiêm trọng
 

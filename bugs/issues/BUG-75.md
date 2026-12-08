@@ -1,6 +1,6 @@
 # [API] [BUG-75] [FR-02, FR-08, FR-18] Body JSON hỏng gửi tới backend (POST /api/login, POST /api/checkout, PUT /api/admin/orders/:id/status) nhận trang HTML chứa stack trace và đường dẫn file trên server
 
-**Nhãn:** `bug`, `HW06` · **Trạng thái:** nháp, chưa tạo issue
+**Nhãn:** `bug`, `HW06` · **Trạng thái:** đã tạo issue [#121](https://github.com/d1nhnguyen/eshop-sut/issues/121) ngày 08/12/2026
 
 **Người báo:** 23120031 · **Ngày:** 2026-12-07 · **Thành phần:** Backend – xử lý lỗi phân tích body JSON, chung cho mọi API (quan sát ở `POST /api/login`, `POST /api/checkout`, `PUT /api/admin/orders/:id/status`) · **Mức độ / Ưu tiên:** Medium / Trung bình · **Tái hiện được:** Luôn luôn
 
@@ -65,6 +65,10 @@ Kết quả chạy chính thức ngày 08/12/2026 cho thấy đây là hành vi 
 ## Mức độ nghiêm trọng
 
 **Medium / Trung bình.** Không vượt được xác thực, nhưng người chưa đăng nhập lấy được thông tin nội bộ của server chỉ bằng một request sai cú pháp; client chờ JSON thì nhận HTML.
+
+## Liên quan
+
+Hiện tượng cùng dạng với #127 (BUG-81, body lớn hơn giới hạn nhận `413` kèm trang HTML có stack trace và đường dẫn file): lỗi phát sinh khi đọc body được trả bằng trang lỗi mặc định. Bug này nói về JSON sai cú pháp; BUG-81 nói về body vượt giới hạn kích thước. Hai bug được báo riêng và dẫn chéo nhau; nếu sửa chung một chỗ (trả lỗi JSON cho mọi lỗi đọc body) thì có thể đóng cùng lúc.
 
 ## Test phát hiện
 

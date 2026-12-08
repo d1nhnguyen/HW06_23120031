@@ -1,6 +1,6 @@
 # [API] [BUG-78] [FR-02] Ba request đăng nhập sai gửi đồng thời không khóa được tài khoản: lần đăng nhập đúng ngay sau đó vẫn được cấp token
 
-**Nhãn:** `bug`, `HW06` · **Trạng thái:** nháp, chưa tạo issue
+**Nhãn:** `bug`, `HW06` · **Trạng thái:** đã tạo issue [#124](https://github.com/d1nhnguyen/eshop-sut/issues/124) ngày 08/12/2026
 
 **Người báo:** 23120031 · **Ngày:** 2026-12-07 · **Thành phần:** Backend – `POST /api/login` (bộ đếm đăng nhập sai và khóa tài khoản) · **Mức độ / Ưu tiên:** Major / Cao · **Tái hiện được:** Không ổn định: 38/60 lần lặp (xem dưới)
 
