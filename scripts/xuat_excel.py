@@ -6,12 +6,20 @@
   #N là issue có từ trước trên d1nhnguyen/eshop-sut).
 - Sheet Summary: số test theo API × lượt × trạng thái, số test AI sinh và sinh viên thêm, nhãn audit theo lượt,
   assertion theo mức, bug mới và issue có từ trước được gặp lại.
+- Sheet Bug report: 12 bug mới, theo các cột của sheet "Bug report" trong template Test report của môn
+  (ID, Function name, Problem summary, How to reproduce it, Reported by, Date, Assigned to, Status, Comment),
+  thêm Issue, mức nghiêm trọng, test phát hiện. Bước tái hiện lấy từ nháp bugs/issues/BUG-NN.md; trạng thái issue
+  đọc bằng `gh issue list` lúc xuất file (cần gh đã đăng nhập).
 
 Mọi số liệu lấy qua scripts/so_lieu.py, cùng nguồn với các bảng trong README.md và report/BAO_CAO.md.
 
 Cần openpyxl (pip install openpyxl). Dùng:
     python3 scripts/xuat_excel.py
 """
+import datetime
+import json
+import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -165,6 +173,54 @@ def sheet_summary(wb, d):
     ws.column_dimensions["H"].width = 30
 
 
+def trang_thai_issue():
+    """Trạng thái hiện tại của các issue nhãn HW06 trên d1nhnguyen/eshop-sut."""
+    try:
+        out = subprocess.run(["gh", "issue", "list", "--repo", "d1nhnguyen/eshop-sut", "--label", "HW06",
+                              "--state", "all", "--limit", "100", "--json", "number,state"],
+                             capture_output=True, text=True, check=True).stdout
+    except (OSError, subprocess.CalledProcessError) as e:
+        raise SystemExit(f"không đọc được trạng thái issue bằng gh: {e}")
+    return {i["number"]: i["state"].capitalize() for i in json.loads(out)}
+
+
+def doc_nhap(b):
+    """Người báo, ngày và các bước tái hiện (bỏ dấu rào code) từ nháp bugs/issues/BUG-NN.md."""
+    t = (sl.ROOT / "bugs" / b["nhap"]).read_text(encoding="utf-8")
+    nguoi = re.search(r"\*\*Người báo:\*\* ([^·\n]+)", t).group(1).strip()
+    ngay = re.search(r"\*\*Ngày:\*\* ([\d-]+)", t).group(1)
+    buoc = t.split("## Các bước tái hiện", 1)[1].split("\n## ", 1)[0].strip()
+    buoc = "\n".join(l for l in buoc.splitlines() if not l.strip().startswith("```"))
+    return nguoi, ngay, buoc
+
+
+def sheet_bug(wb, d):
+    ws = wb.create_sheet("Bug report")
+    tt = trang_thai_issue()
+    ngay_kiem = datetime.date.today().strftime("%d/%m/%Y")
+    header = ["ID", "Issue", "Function name", "Problem summary", "Mức nghiêm trọng", "Test phát hiện",
+              "Test của sinh viên", "How to reproduce it", "Reported by", "Date", "Assigned to", "Status", "Comment"]
+    rows = []
+    for b in d["bugs"]:
+        nguoi, ngay, buoc = doc_nhap(b)
+        if b["issue"] not in tt:
+            raise SystemExit(f"{b['ma']}: không thấy issue #{b['issue']} nhãn HW06")
+        api = next(a for a in d["apis"] if a["ma"] == b["api"])
+        rows.append([b["ma"], f"#{b['issue']} https://github.com/d1nhnguyen/eshop-sut/issues/{b['issue']}",
+                     f"{api['ma']} {api['endpoint']} ({api['fr']})", b["tieu_de"], b["nghiem_trong"],
+                     f"{sl.test_theo_api(b['tests'])} ({len(b['tests'])} test)",
+                     ", ".join(b["test_sv"]) or "—", buoc[:MAX_CELL], nguoi, ngay, "",
+                     tt[b["issue"]],
+                     f"Mức căn cứ: {b['muc_can_cu']}. Nháp: bugs/{b['nhap']}. "
+                     f"Ảnh bằng chứng: evidence/bugs/23120031_{b['ma']}_bang_chung_20261208.png"])
+    row = ghi_bang(ws, 1, "Bug report – 12 bug mới của HW06", header, rows,
+                   f"Theo sheet \"Bug report\" của template Test report. Status đọc từ GitHub ngày {ngay_kiem}; "
+                   "Assigned to để trống vì issue chưa được giao cho ai.")
+    for col, w in zip("ABCDEFGHIJKLM", (9, 22, 24, 50, 14, 30, 18, 70, 11, 11, 11, 9, 40)):
+        ws.column_dimensions[col].width = w
+    ws.freeze_panes = "B4"
+
+
 def main():
     d = sl.tong_hop()
     wb = Workbook()
@@ -172,12 +228,13 @@ def main():
     for a in d["apis"]:
         sheet_test(wb, a)
     sheet_summary(wb, d)
+    sheet_bug(wb, d)
     wb.properties.creator = "23120031"
     wb.properties.title = "HW06 API Testing – test cases"
     OUT.parent.mkdir(parents=True, exist_ok=True)
     wb.save(OUT)
     print(f"{OUT.relative_to(sl.ROOT)}: " + ", ".join(f"{a['sheet']} {a['tong']} dòng" for a in d["apis"])
-          + ", Summary")
+          + ", Summary, Bug report")
 
 
 if __name__ == "__main__":
