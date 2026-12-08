@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "EShop API – 23120031",
-    "description": "HW06 – API Testing trên EShop (SUT: ttbhanh/eshop-sut). Sinh viên 23120031.\n\nBa API: POST /api/login (FR-02), POST /api/checkout (FR-08), PUT /api/admin/orders/:id/status (FR-18, FR-10).\n\nPre-request cấp collection gắn header X-Student-Id cho mọi request.",
+    "description": "HW06 – API Testing trên EShop (SUT: ttbhanh/eshop-sut). Sinh viên 23120031.\n\nBa API: POST /api/login (FR-02), POST /api/checkout (FR-08), PUT /api/admin/orders/:id/status (FR-18, FR-10).\n\nPre-request cấp collection gắn header X-Student-Id cho mọi request và, khi chạy kèm postman/globals.json, in giá trị của bốn phạm vi biến (global, collection, environment, data).",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -30,7 +30,14 @@
           "// Gắn header X-Student-Id cho MỌI request của collection, giá trị lấy từ biến collection `studentId`.",
           "// Lưu ý: request phụ gọi bằng pm.sendRequest không đi qua script này, phải tự gắn header.",
           "pm.request.headers.upsert({ key: 'X-Student-Id', value: pm.collectionVariables.get('studentId') });",
-          "console.log('[pre-request] ' + pm.info.requestName + ' | X-Student-Id: ' + pm.request.headers.get('X-Student-Id'));"
+          "console.log('[pre-request] ' + pm.info.requestName + ' | X-Student-Id: ' + pm.request.headers.get('X-Student-Id'));",
+          "// Bốn phạm vi biến, in ra khi có biến global `courseCode` (chạy Newman với -g postman/globals.json):",
+          "// global courseCode, collection studentId, environment baseUrl, data (dòng dữ liệu của lần lặp, nếu có).",
+          "if (pm.globals.has('courseCode')) {",
+          "  var data = pm.iterationData.toObject();",
+          "  console.log('[biến] global courseCode=' + pm.globals.get('courseCode') + ' | collection studentId=' + pm.collectionVariables.get('studentId') +",
+          "    ' | environment baseUrl=' + pm.environment.get('baseUrl') + ' | data ' + (Object.keys(data).length ? 'tc=' + data.tc : '(không có file dữ liệu)'));",
+          "}"
         ]
       }
     }
@@ -184,6 +191,480 @@
               ]
             }
           }
+        }
+      ]
+    },
+    {
+      "name": "00 Mock",
+      "description": "Ba request ứng với ba API, mỗi request có hai example response (thành công, lỗi) lấy từ `examples.mock` trong spec/openapi.yaml. Dùng để tạo Postman mock server và monitor; chạy với postman/env_mock.json. Test chỉ kiểm mã trạng thái và schema. Không phải test case: test của ba API nằm ở các folder API-1, API-2, API-3. Sinh bằng scripts/build_collection.js; không sửa tay.",
+      "item": [
+        {
+          "name": "MOCK-1 POST /api/login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Chỉ kiểm mã trạng thái và schema (từ spec/openapi.yaml): chạy được trên mock server, không phụ thuộc dữ liệu của SUT.",
+                  "var EXPECT = {\"200\":{\"name\":\"LoginSuccess\",\"schema\":{\"type\":\"object\",\"required\":[\"token\",\"user\"],\"properties\":{\"token\":{\"type\":\"string\",\"pattern\":\"^[A-Za-z0-9_-]+\\\\.[A-Za-z0-9_-]+\\\\.[A-Za-z0-9_-]+$\"},\"user\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"email\",\"role\"],\"properties\":{\"id\":{\"type\":\"integer\"},\"name\":{\"type\":\"string\"},\"email\":{\"type\":\"string\"},\"role\":{\"type\":\"string\",\"enum\":[\"user\",\"admin\"]}},\"not\":{\"anyOf\":[{\"required\":[\"password\"]},{\"required\":[\"login_attempts\"]},{\"required\":[\"locked_until\"]},{\"required\":[\"reset_token\"]}]}}}}},\"401\":{\"name\":\"Error\",\"schema\":{\"type\":\"object\",\"anyOf\":[{\"required\":[\"message\"]},{\"required\":[\"error\"]}],\"properties\":{\"message\":{\"type\":\"string\",\"minLength\":1},\"error\":{\"type\":\"string\",\"minLength\":1}}}}};",
+                  "var code = String(pm.response.code);",
+                  "pm.test('[MOCK] MOCK-1 POST /api/login: mã trạng thái thuộc {200, 401}', function () {",
+                  "  pm.expect(Object.keys(EXPECT), \"mã nhận được: \" + code).to.include(code);",
+                  "});",
+                  "pm.test('[MOCK] MOCK-1 POST /api/login: body khớp schema của mã trạng thái', function () {",
+                  "  var e = EXPECT[code];",
+                  "  pm.expect(e, \"không có schema cho mã \" + code).to.be.ok;",
+                  "  var Ajv = require('ajv');",
+                  "  var validate = new Ajv({ allErrors: true }).compile(e.schema);",
+                  "  pm.expect(validate(pm.response.json()), \"không khớp schema \" + e.name + \": \" + JSON.stringify(validate.errors)).to.equal(true);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-mock-response-code",
+                "value": "401",
+                "disabled": true,
+                "description": "Bật để mock trả example lỗi"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"test@domain.com\",\n  \"password\": \"Password123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "description": "Ví dụ request lấy từ `examples.sample` của POST /api/login trong spec/openapi.yaml."
+          },
+          "response": [
+            {
+              "name": "200 Đăng nhập thành công",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"test@domain.com\",\n  \"password\": \"Password123!\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "login"
+                  ]
+                }
+              },
+              "status": "Đăng nhập thành công",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Miwicm9sZSI6InVzZXIifQ.Y2h1LWt5LW1pbmgtaG9h\",\n  \"user\": {\n    \"id\": 2,\n    \"name\": \"Test User\",\n    \"email\": \"test@domain.com\",\n    \"role\": \"user\"\n  }\n}"
+            },
+            {
+              "name": "401 Sai email hoặc mật khẩu",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"test@domain.com\",\n  \"password\": \"Password123!\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "login"
+                  ]
+                }
+              },
+              "status": "Sai email hoặc mật khẩu",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": \"Email hoặc mật khẩu không đúng\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "MOCK-2 POST /api/checkout",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Chỉ kiểm mã trạng thái và schema (từ spec/openapi.yaml): chạy được trên mock server, không phụ thuộc dữ liệu của SUT.",
+                  "var EXPECT = {\"200\":{\"name\":\"CheckoutSuccess\",\"schema\":{\"type\":\"object\",\"anyOf\":[{\"required\":[\"orderId\"]},{\"required\":[\"id\"]}],\"properties\":{\"orderId\":{\"type\":\"integer\",\"minimum\":1},\"id\":{\"type\":\"integer\",\"minimum\":1}}}},\"401\":{\"name\":\"Error\",\"schema\":{\"type\":\"object\",\"anyOf\":[{\"required\":[\"message\"]},{\"required\":[\"error\"]}],\"properties\":{\"message\":{\"type\":\"string\",\"minLength\":1},\"error\":{\"type\":\"string\",\"minLength\":1}}}}};",
+                  "var code = String(pm.response.code);",
+                  "pm.test('[MOCK] MOCK-2 POST /api/checkout: mã trạng thái thuộc {200, 401}', function () {",
+                  "  pm.expect(Object.keys(EXPECT), \"mã nhận được: \" + code).to.include(code);",
+                  "});",
+                  "pm.test('[MOCK] MOCK-2 POST /api/checkout: body khớp schema của mã trạng thái', function () {",
+                  "  var e = EXPECT[code];",
+                  "  pm.expect(e, \"không có schema cho mã \" + code).to.be.ok;",
+                  "  var Ajv = require('ajv');",
+                  "  var validate = new Ajv({ allErrors: true }).compile(e.schema);",
+                  "  pm.expect(validate(pm.response.json()), \"không khớp schema \" + e.name + \": \" + JSON.stringify(validate.errors)).to.equal(true);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Miwicm9sZSI6InVzZXIifQ.Y2h1LWt5LW1pbmgtaG9h"
+              },
+              {
+                "key": "x-mock-response-code",
+                "value": "401",
+                "disabled": true,
+                "description": "Bật để mock trả example lỗi"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"total_amount\": 200000,\n  \"shipping_address\": \"123 Le Loi, TP.HCM\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/checkout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "checkout"
+              ]
+            },
+            "description": "Ví dụ request lấy từ `examples.sample` của POST /api/checkout trong spec/openapi.yaml."
+          },
+          "response": [
+            {
+              "name": "200 Tạo đơn thành công",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Miwicm9sZSI6InVzZXIifQ.Y2h1LWt5LW1pbmgtaG9h"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"total_amount\": 200000,\n  \"shipping_address\": \"123 Le Loi, TP.HCM\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/checkout",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "checkout"
+                  ]
+                }
+              },
+              "status": "Tạo đơn thành công",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"message\": \"Đặt hàng thành công\",\n  \"orderId\": 1\n}"
+            },
+            {
+              "name": "401 Thiếu hoặc sai token",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Miwicm9sZSI6InVzZXIifQ.Y2h1LWt5LW1pbmgtaG9h"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"total_amount\": 200000,\n  \"shipping_address\": \"123 Le Loi, TP.HCM\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/checkout",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "checkout"
+                  ]
+                }
+              },
+              "status": "Thiếu hoặc sai token",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": \"Unauthorized\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "MOCK-3 PUT /api/admin/orders/:id/status",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Chỉ kiểm mã trạng thái và schema (từ spec/openapi.yaml): chạy được trên mock server, không phụ thuộc dữ liệu của SUT.",
+                  "var EXPECT = {\"200\":{\"name\":\"UpdateStatusSuccess\",\"schema\":{\"type\":\"object\"}},\"403\":{\"name\":\"Error\",\"schema\":{\"type\":\"object\",\"anyOf\":[{\"required\":[\"message\"]},{\"required\":[\"error\"]}],\"properties\":{\"message\":{\"type\":\"string\",\"minLength\":1},\"error\":{\"type\":\"string\",\"minLength\":1}}}}};",
+                  "var code = String(pm.response.code);",
+                  "pm.test('[MOCK] MOCK-3 PUT /api/admin/orders/:id/status: mã trạng thái thuộc {200, 403}', function () {",
+                  "  pm.expect(Object.keys(EXPECT), \"mã nhận được: \" + code).to.include(code);",
+                  "});",
+                  "pm.test('[MOCK] MOCK-3 PUT /api/admin/orders/:id/status: body khớp schema của mã trạng thái', function () {",
+                  "  var e = EXPECT[code];",
+                  "  pm.expect(e, \"không có schema cho mã \" + code).to.be.ok;",
+                  "  var Ajv = require('ajv');",
+                  "  var validate = new Ajv({ allErrors: true }).compile(e.schema);",
+                  "  pm.expect(validate(pm.response.json()), \"không khớp schema \" + e.name + \": \" + JSON.stringify(validate.errors)).to.equal(true);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Miwicm9sZSI6InVzZXIifQ.Y2h1LWt5LW1pbmgtaG9h"
+              },
+              {
+                "key": "x-mock-response-code",
+                "value": "403",
+                "disabled": true,
+                "description": "Bật để mock trả example lỗi"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"confirmed\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/1/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "1",
+                "status"
+              ]
+            },
+            "description": "Ví dụ request lấy từ `examples.sample` của PUT /api/admin/orders/{id}/status trong spec/openapi.yaml."
+          },
+          "response": [
+            {
+              "name": "200 Đổi trạng thái thành công",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Miwicm9sZSI6InVzZXIifQ.Y2h1LWt5LW1pbmgtaG9h"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"confirmed\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/orders/1/status",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "orders",
+                    "1",
+                    "status"
+                  ]
+                }
+              },
+              "status": "Đổi trạng thái thành công",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"message\": \"Đã cập nhật trạng thái đơn hàng\"\n}"
+            },
+            {
+              "name": "403 Token không có quyền admin",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Miwicm9sZSI6InVzZXIifQ.Y2h1LWt5LW1pbmgtaG9h"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"confirmed\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/orders/1/status",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "orders",
+                    "1",
+                    "status"
+                  ]
+                }
+              },
+              "status": "Token không có quyền admin",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": \"Forbidden\"\n}"
+            }
+          ]
         }
       ]
     },

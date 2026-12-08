@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "EShop API – 23120031",
-    "description": "HW06 – API Testing trên EShop (SUT: ttbhanh/eshop-sut). Sinh viên 23120031.\n\nBa API: POST /api/login (FR-02), POST /api/checkout (FR-08), PUT /api/admin/orders/:id/status (FR-18, FR-10).\n\nPre-request cấp collection gắn header X-Student-Id cho mọi request.",
+    "description": "HW06 – API Testing trên EShop (SUT: ttbhanh/eshop-sut). Sinh viên 23120031.\n\nBa API: POST /api/login (FR-02), POST /api/checkout (FR-08), PUT /api/admin/orders/:id/status (FR-18, FR-10).\n\nPre-request cấp collection gắn header X-Student-Id cho mọi request và, khi chạy kèm postman/globals.json, in giá trị của bốn phạm vi biến (global, collection, environment, data).",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -30,7 +30,14 @@
           "// Gắn header X-Student-Id cho MỌI request của collection, giá trị lấy từ biến collection `studentId`.",
           "// Lưu ý: request phụ gọi bằng pm.sendRequest không đi qua script này, phải tự gắn header.",
           "pm.request.headers.upsert({ key: 'X-Student-Id', value: pm.collectionVariables.get('studentId') });",
-          "console.log('[pre-request] ' + pm.info.requestName + ' | X-Student-Id: ' + pm.request.headers.get('X-Student-Id'));"
+          "console.log('[pre-request] ' + pm.info.requestName + ' | X-Student-Id: ' + pm.request.headers.get('X-Student-Id'));",
+          "// Bốn phạm vi biến, in ra khi có biến global `courseCode` (chạy Newman với -g postman/globals.json):",
+          "// global courseCode, collection studentId, environment baseUrl, data (dòng dữ liệu của lần lặp, nếu có).",
+          "if (pm.globals.has('courseCode')) {",
+          "  var data = pm.iterationData.toObject();",
+          "  console.log('[biến] global courseCode=' + pm.globals.get('courseCode') + ' | collection studentId=' + pm.collectionVariables.get('studentId') +",
+          "    ' | environment baseUrl=' + pm.environment.get('baseUrl') + ' | data ' + (Object.keys(data).length ? 'tc=' + data.tc : '(không có file dữ liệu)'));",
+          "}"
         ]
       }
     }

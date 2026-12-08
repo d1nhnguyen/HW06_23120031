@@ -12,7 +12,8 @@
 //   postman/defs/api1_login.js         phần CSV không tự mô tả được (API-1)
 //   postman/defs/api2_checkout.js      phần CSV không tự mô tả được (API-2); phần dựng test nằm ở scripts/build_api2.js
 //   postman/defs/api3_status.js        phần CSV không tự mô tả được (API-3); phần dựng test nằm ở scripts/build_api3.js
-//   spec/openapi.yaml                  schema, trích qua scripts/build_schemas.js
+//   spec/openapi.yaml                  schema, trích qua scripts/build_schemas.js; ví dụ request/response của folder 00 Mock
+//   scripts/build_mock.js              folder 00 Mock (mock server, monitor), đặt ngay sau 00 Smoke
 const fs = require('fs');
 const path = require('path');
 const { build: buildSchemas } = require('./build_schemas');
@@ -26,6 +27,7 @@ const API2 = require(rel('postman/defs/api2_checkout.js'));
 const { build: buildApi2 } = require('./build_api2');
 const API3 = require(rel('postman/defs/api3_status.js'));
 const { build: buildApi3 } = require('./build_api3');
+const { build: buildMock } = require('./build_mock');
 const LEVELS = 'SETUP|TL|CC|SL|INFO';
 
 function fail(msg) {
@@ -400,6 +402,9 @@ function main() {
   const groups = buildMulti(csvRows);
 
   const collection = JSON.parse(fs.readFileSync(rel('postman/defs/base_collection.json'), 'utf8'));
+  // Folder 00 Mock: đứng sau 00 Smoke, trước các folder test của ba API
+  const mock = buildMock({ schemas, fail, script });
+  collection.item.splice(1, 0, mock);
   collection.item.push({
     name: API1.parent,
     description: 'POST /api/login (FR-02). Sinh bằng scripts/build_collection.js; không sửa tay.',
@@ -454,6 +459,7 @@ function main() {
     total3 += g.tests;
   }
   console.log(`Tổng API-3: ${total3} test`);
+  console.log(`"${mock.name}": ${mock.item.length} request, ${mock.item.reduce((n, i) => n + i.response.length, 0)} example response`);
 }
 
 main();

@@ -92,6 +92,17 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/LoginSuccess"
+              examples:
+                mock:
+                  summary: Đăng nhập thành công
+                  description: Ví dụ minh họa cho example response của folder `00 Mock` (mock server). SPEC không có response mẫu; đây không phải response ghi lại từ SUT.
+                  value:
+                    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Miwicm9sZSI6InVzZXIifQ.Y2h1LWt5LW1pbmgtaG9h
+                    user:
+                      id: 2
+                      name: Test User
+                      email: test@domain.com
+                      role: user
         "400":
           description: |
             Dữ liệu đầu vào không hợp lệ: thiếu `email` hoặc `password`, giá trị `null`,
@@ -113,6 +124,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
+              examples:
+                mock:
+                  summary: Sai email hoặc mật khẩu
+                  description: Ví dụ minh họa cho example response của folder `00 Mock` (mock server). SPEC không có response mẫu; đây không phải response ghi lại từ SUT.
+                  value:
+                    error: Email hoặc mật khẩu không đúng
         "413":
           description: Chuỗi quá dài (`email` > 254, `password` > 128 ký tự). Thay thế cho 400 trong trường hợp này.
           x-inferred: true
@@ -199,6 +216,13 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/CheckoutSuccess"
+              examples:
+                mock:
+                  summary: Tạo đơn thành công
+                  description: Ví dụ minh họa cho example response của folder `00 Mock` (mock server). SPEC không có response mẫu; đây không phải response ghi lại từ SUT.
+                  value:
+                    message: Đặt hàng thành công
+                    orderId: 1
         "201":
           description: Tạo đơn thành công. Thay thế cho 200, cùng schema.
           x-inferred: true
@@ -321,6 +345,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/UpdateStatusSuccess"
+              examples:
+                mock:
+                  summary: Đổi trạng thái thành công
+                  description: Ví dụ minh họa cho example response của folder `00 Mock` (mock server). SPEC không có response mẫu; đây không phải response ghi lại từ SUT.
+                  value:
+                    message: Đã cập nhật trạng thái đơn hàng
         "400":
           description: |
             Yêu cầu bị từ chối, trạng thái đơn giữ nguyên:
@@ -346,6 +376,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
+              examples:
+                mock:
+                  summary: Token không có quyền admin
+                  description: Ví dụ minh họa cho example response của folder `00 Mock` (mock server). SPEC không có response mẫu; đây không phải response ghi lại từ SUT.
+                  value:
+                    error: Forbidden
         "404":
           description: |
             `id` đúng định dạng nhưng không có đơn hàng nào mang mã đó.
@@ -399,6 +435,12 @@ components:
         application/json:
           schema:
             $ref: "#/components/schemas/Error"
+          examples:
+            mock:
+              summary: Thiếu hoặc sai token
+              description: Ví dụ minh họa cho example response của folder `00 Mock` (mock server). SPEC không có response mẫu; đây không phải response ghi lại từ SUT.
+              value:
+                error: Unauthorized
 
   schemas:
     LoginRequest:
