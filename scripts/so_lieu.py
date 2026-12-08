@@ -22,6 +22,7 @@ import argparse
 import csv
 import json
 import re
+import subprocess
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -90,6 +91,20 @@ def doc_trang_thai(api):
 
 
 TEN_ASSERTION = re.compile(r"^TC-[A-Z]+-\d+ B\d+ \[(SETUP|TL|CC|SL|INFO)\] ")
+
+
+def doc_chay_lap(api):
+    """Test chạy lặp: mã TC → (số lần Failed, số lần chạy), từ bảng "Lần | Trạng thái" của apiN_tong_hop.md."""
+    t = _read(api["tong_hop"])
+    if "## Test chạy lặp" not in t:
+        return {}
+    phan = t.split("## Test chạy lặp")[1].split("\n## ")[0]
+    out = {}
+    for khoi_tc in re.split(r"^### ", phan, flags=re.M)[1:]:
+        tc = khoi_tc.split()[0]
+        lan = re.findall(r"^\| \d+ \| ([^|]+?) \|", khoi_tc, re.M)
+        out[tc] = (sum(x == "Failed" for x in lan), len(lan))
+    return out
 
 
 def thong_ke_newman(nguon):
@@ -168,6 +183,13 @@ def doc_oracle():
     return out
 
 
+def doc_commit():
+    """(hash, ngày, message) của mọi commit, cũ trước."""
+    out = subprocess.run(["git", "log", "--reverse", "--format=%h%x09%ad%x09%s", "--date=format:%d/%m/%Y"],
+                         cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    return [tuple(line.split("\t", 2)) for line in out.splitlines()]
+
+
 # ---------------------------------------------------------------- tổng hợp
 
 def nhan_issue(so, bug_theo_issue):
@@ -204,6 +226,7 @@ def tong_hop():
         a["sv"] = sum(r["Người thêm"] == "SV" for r in rows)
         a["loai_trung"] = a["ai_tho"] - a["ai"]
         a["tong"] = len(rows)
+        a["chay_lap"] = doc_chay_lap(api)
         a["tt"] = Counter(r["Kết quả"] for r in rows)
         a["tt_luot"] = {g: Counter(r["Kết quả"] for r in rows if r["Lượt"] == g) for g in LUOT}
         a["nhan"] = Counter(r["Nhãn audit"] for r in rows if r["Người thêm"] == "AI")
@@ -221,6 +244,7 @@ def tong_hop():
         b["tests"] = tests
         b["test_sv"] = [tc for tc in tests if tat_ca[tc]["Người thêm"] == "SV"]
     d["issue_cu"] = sorted({i for a in d["apis"] for i in a["issue_cu"]})
+    d["commit"] = doc_commit()
     return d
 
 
@@ -309,6 +333,19 @@ def khoi(d, link_bug="bugs/issues"):
                 + [f"**{tong(lambda a, x=x: a['newman'][x])}**" for x in ("request", "assertion", "assertion_fail")])
     k["execute_tong"] = bang(["API", "Số test"] + TRANG_THAI + ["Request", "Assertion", "Assertion fail"], rows)
 
+    # Test của sinh viên (Extend) và commit theo bước, từng API
+    for a in A:
+        rows = [[r["TC ID"], r["TC Title"].replace("|", "\\|"), r["Kết quả"], r["Bug/Issue"] or "—"]
+                for r in a["rows"] if r["Người thêm"] == "SV"]
+        k[f"extend_{a['key']}"] = bang(["Test", "Tiêu đề", "Kết quả", "Bug/Issue"], rows)
+        rows = []
+        for buoc in ("generate", "audit", "extend", "execute"):
+            cs = [c for c in d["commit"] if c[2].startswith(f"[{a['ma']}][{buoc}]")]
+            rows.append([buoc.capitalize(), "<br>".join(f"`{h}` {m}" for h, _, m in cs)])
+        cs = [c for c in d["commit"] if c[2].startswith("[bugs]") and (a["ma"] in c[2] or c[2].startswith("[bugs] Tạo"))]
+        rows.append(["Bugs", "<br>".join(f"`{h}` {m}" for h, _, m in cs)])
+        k[f"commit_{a['key']}"] = bang(["Bước", "Commit"], rows)
+
     # Assertion theo mức trong lần chạy chính thức (đọc từ JSON của Newman)
     rows = []
     for a in A:
@@ -382,10 +419,20 @@ def khoi(d, link_bug="bugs/issues"):
         for nh in NHAN:
             n[f"{a['key']}_{nh.lower()}"] = a["nhan"][nh]
         n[f"{a['key']}_bug_moi"] = len(a["bug_moi"])
+        for x in ("request", "assertion", "assertion_fail"):
+            n[f"{a['key']}_{x}"] = a["newman"][x]
+        for tc, (f, tot) in a["chay_lap"].items():
+            n["lap_" + tc.rsplit("-", 1)[1] + "_" + a["key"]] = f"{f}/{tot}"
+    n["assertion"] = tong(lambda a: a["newman"]["assertion"])
+    n["assertion_fail"] = tong(lambda a: a["newman"]["assertion_fail"])
+    n["request"] = tong(lambda a: a["newman"]["request"])
+    n["oracle_sl"] = sum("SL" in r["muc"] for r in o)
+    n["oracle_chi_sl"] = sum(r["muc"] == ["SL"] for r in o)
+    n["de_xuat_tl_cc_fail"] = tong(lambda a: a["muc_fail"]["TL"] + a["muc_fail"]["CC"])
     return k, n
 
 
-BLOCK = re.compile(r"(<!-- so_lieu:(\w+) -->\n)(.*?)(\n<!-- /so_lieu:\2 -->)", re.S)
+BLOCK = re.compile(r"(<!-- so_lieu:(\w+) -->)(.*?)(<!-- /so_lieu:\2 -->)", re.S)
 INLINE = re.compile(r"(<!--n:(\w+)-->)(.*?)(<!--/n-->)")
 
 
@@ -396,7 +443,7 @@ def dien(text, k, n, rel):
         if m.group(2) not in k:
             thieu.append(m.group(2))
             return m.group(0)
-        return m.group(1) + k[m.group(2)] + m.group(4)
+        return m.group(1) + "\n" + k[m.group(2)] + "\n" + m.group(4)
 
     def sub_inline(m):
         if m.group(2) not in n:
