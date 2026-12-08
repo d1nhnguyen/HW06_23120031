@@ -352,6 +352,14 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
+        "413":
+          description: "Body vượt giới hạn kích thước của bộ phân giải JSON. Thay thế cho 400 trong trường hợp này."
+          x-inferred: true
+          x-inferred-reason: "ORACLE C-12: từ chối bằng 400 hoặc 413, hoặc xử lý ổn định; không bao giờ 500."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
         "415":
           description: "`Content-Type` không phải `application/json`. Thay thế cho 400 trong trường hợp này."
           x-inferred: true
