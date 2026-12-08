@@ -70,7 +70,13 @@ Bảy tính năng theo danh sách của đề.
 - **Kết quả trên SUT đã biết trước là đỏ.** 168 test fail vì bug đã có issue. Monitor trên SUT sẽ báo lỗi ở mọi lượt, không phân biệt được lỗi mới với lỗi cũ. Việc chạy lại test thật và so với danh sách lỗi đã biết do CI đảm nhận (`scripts/cong_ci.js`, `postman/data/known_bugs.json`).
 - **Mock cho một endpoint công khai, ổn định.** Monitor trên mock minh họa đúng phần tính năng (lịch chạy, environment, thông báo khi fail), và kiểm rằng hợp đồng mô tả trong `spec/openapi.yaml` vẫn nhất quán với test script.
 
-## 4. Cách chạy lại
+## 4. Token giả và Postman Vault
+
+Khi import collection vào Postman 12, bộ quét bí mật của Postman tự thay các chuỗi trông giống JWT bằng biến Vault. Các token giả dùng cho test bảo mật bị thay như vậy. Trong repo, một số token giả được ghi sẵn trong collection (TC-CHECKOUT-063 → 065: token `alg: none` và token tự ký bằng khóa dễ đoán); các test khác dựng token lúc chạy bằng script. Biến Vault chỉ nằm trong Vault của tài khoản đã import, còn bản trong repo không có các biến này: `postman/collection.json` giữ nguyên chuỗi token, và Newman, CI chạy trên bản đó.
+
+Example 200 của `MOCK-1` cũng từng bị thay: `token` thành `{{json_web_token_02er}}`. Mock server trên cloud không đọc được Vault, nên trả nguyên tên biến, và test schema fail vì giá trị đó không khớp pattern ba phần của `token`. Vì vậy `token` trong `examples.mock` của login 200 (`spec/openapi.yaml`) dùng chuỗi giữ chỗ `mock-header.mock-payload.mock-signature`. Chuỗi này vẫn khớp pattern của schema `LoginSuccess` (build kiểm điều này), nhưng không bắt đầu bằng `eyJ` như phần header của một JWT thật, nên bộ quét không coi là bí mật. `MOCK-2` và `MOCK-3` gửi cùng chuỗi này trong header `Authorization`.
+
+## 5. Cách chạy lại
 
 ```bash
 npm run build                 # sinh lại collection, gồm folder 00 Mock

@@ -298,7 +298,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Miwicm9sZSI6InVzZXIifQ.Y2h1LWt5LW1pbmgtaG9h\",\n  \"user\": {\n    \"id\": 2,\n    \"name\": \"Test User\",\n    \"email\": \"test@domain.com\",\n    \"role\": \"user\"\n  }\n}"
+              "body": "{\n  \"token\": \"mock-header.mock-payload.mock-signature\",\n  \"user\": {\n    \"id\": 2,\n    \"name\": \"Test User\",\n    \"email\": \"test@domain.com\",\n    \"role\": \"user\"\n  }\n}"
             },
             {
               "name": "401 Sai email hoặc mật khẩu",
@@ -377,7 +377,7 @@
               },
               {
                 "key": "Authorization",
-                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Miwicm9sZSI6InVzZXIifQ.Y2h1LWt5LW1pbmgtaG9h"
+                "value": "Bearer mock-header.mock-payload.mock-signature"
               },
               {
                 "key": "x-mock-response-code",
@@ -419,7 +419,7 @@
                   },
                   {
                     "key": "Authorization",
-                    "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Miwicm9sZSI6InVzZXIifQ.Y2h1LWt5LW1pbmgtaG9h"
+                    "value": "Bearer mock-header.mock-payload.mock-signature"
                   }
                 ],
                 "body": {
@@ -464,7 +464,7 @@
                   },
                   {
                     "key": "Authorization",
-                    "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Miwicm9sZSI6InVzZXIifQ.Y2h1LWt5LW1pbmgtaG9h"
+                    "value": "Bearer mock-header.mock-payload.mock-signature"
                   }
                 ],
                 "body": {
@@ -534,7 +534,7 @@
               },
               {
                 "key": "Authorization",
-                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Miwicm9sZSI6InVzZXIifQ.Y2h1LWt5LW1pbmgtaG9h"
+                "value": "Bearer mock-header.mock-payload.mock-signature"
               },
               {
                 "key": "x-mock-response-code",
@@ -579,7 +579,7 @@
                   },
                   {
                     "key": "Authorization",
-                    "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Miwicm9sZSI6InVzZXIifQ.Y2h1LWt5LW1pbmgtaG9h"
+                    "value": "Bearer mock-header.mock-payload.mock-signature"
                   }
                 ],
                 "body": {
@@ -627,7 +627,7 @@
                   },
                   {
                     "key": "Authorization",
-                    "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Miwicm9sZSI6InVzZXIifQ.Y2h1LWt5LW1pbmgtaG9h"
+                    "value": "Bearer mock-header.mock-payload.mock-signature"
                   }
                 ],
                 "body": {

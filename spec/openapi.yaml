@@ -97,7 +97,7 @@ paths:
                   summary: Đăng nhập thành công
                   description: Ví dụ minh họa cho example response của folder `00 Mock` (mock server). SPEC không có response mẫu; đây không phải response ghi lại từ SUT.
                   value:
-                    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Miwicm9sZSI6InVzZXIifQ.Y2h1LWt5LW1pbmgtaG9h
+                    token: mock-header.mock-payload.mock-signature
                     user:
                       id: 2
                       name: Test User
