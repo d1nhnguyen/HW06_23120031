@@ -8,6 +8,8 @@
 //   alias     tên response đã lưu ("A"); script build đổi thành mã bước theo cột Procedure
 //   once      dòng ghi nhiều bước nhưng chỉ kiểm một lần, ở bước cuối được liệt kê
 //   register  phép kiểm thay thế khi bước là đăng ký tài khoản (response đăng ký không có token)
+//   at        (API-3) bước duy nhất được phép mang assertion này
+//   dataBody  (API-3) script build điền body ở cột Data của bước vào tham số
 
 function ticks(s) {
   return [...s.matchAll(/`([^`]+)`/g)].map((m) => m[1]);
@@ -138,7 +140,107 @@ const API2 = [
   { re: /^Request thực gửi đi không có header `Authorization`$/, make: () => ({ k: 'sent_no_auth' }) },
 ];
 
+// ---- API-3 Status ----
+// Đặt trước các luật của API-2 và luật chung. `at`: bước duy nhất được phép mang assertion này
+// (assertion đọc response của bước đó); `dataBody`: script build điền body ở cột Data của bước.
+const STATUS_CONSISTENT = new RegExp(
+  '^Kết quả thuộc đúng một trong hai trường hợp: ' +
+    '\\(a\\) (B\\d+|request với `\\w+`|request đang kiểm) trả mã 4xx với body validate được với schema `Error` và `status` của đơn `(\\w+)`(?: ở (B\\d+))? = `"(\\w+)"`; ' +
+    '\\(b\\) (B\\d+|request đó) trả mã `200` và `status` của đơn `(\\w+)`(?: ở (B\\d+))? = `"(\\w+)"`\\. Mọi kết quả khác là fail \\([^()]*\\)$'
+);
+const STATUS_DELETED = new RegExp(
+  '^Kết quả thuộc đúng một trong hai trường hợp: ' +
+    '\\(a\\) (B\\d+) trả mã `404` với body là JSON object có `message` hoặc `error` là chuỗi không rỗng và danh sách ở (B\\d+) không có đơn `(\\w+)`; ' +
+    '\\(b\\) (B\\d+) trả mã `200` và đơn `(\\w+)` ở (B\\d+) có `status` = `"(\\w+)"`\\. Mọi kết quả khác là fail \\([^()]*\\)$'
+);
+
+const API3 = [
+  {
+    re: STATUS_CONSISTENT,
+    make: (m, text) => {
+      const [, putA, selA, readA, sA, putB, selB, readB, sB] = m;
+      if ((putB !== 'request đó' && putB !== putA) || selA !== selB || readA !== readB) throw new Error('assertion nhất quán: hai trường hợp nhắc tới bước hoặc đơn khác nhau: ' + text);
+      return { k: 'st_consistent', a: { put: putA, sel: selA, read: readA || null, a: sA, b: sB }, once: true };
+    },
+  },
+  {
+    re: STATUS_DELETED,
+    make: (m, text) => {
+      const [, putA, listA, selA, putB, selB, listB, sB] = m;
+      if (putA !== putB || listA !== listB || selA !== selB) throw new Error('assertion nhất quán: hai trường hợp nhắc tới bước hoặc đơn khác nhau: ' + text);
+      return { k: 'st_consistent_del', a: { put: putA, sel: selA, b: sB }, at: listA, once: true };
+    },
+  },
+
+  // Các request đồng thời (TC-STATUS-103)
+  { re: /^Đúng 1 request thành công \(`200`\) và request còn lại bị từ chối: mã không thuộc 2xx/, make: () => ({ k: 'conc2_one_200' }) },
+  { re: /^Request bị từ chối trả `400`/, make: () => ({ k: 'conc2_rejected_400' }) },
+  { re: /^Không request nào nhận mã `500`/, make: () => ({ k: 'conc_not_500' }) },
+  {
+    re: /^`status` của đơn `(\w+)` bằng giá trị `status` mà request trả `200` ở (B\d+) đã gửi/,
+    make: (m) => ({ k: 'race_winner', a: { sel: m[1], conc: m[2] } }),
+  },
+
+  // Gửi lặp (TC-STATUS-082)
+  { re: /^Không lần nào nhận mã `500`/, make: () => ({ k: 'rep_not_500' }) },
+  { re: /^Ghi ra console số lần nhận từng mã, có `429` hay không; không tính pass\/fail$/, make: () => ({ k: 'info_rep_codes' }) },
+
+  // Đơn đọc lại
+  {
+    re: /^`total_amount` của đơn `(\w+)` = (\w+) ở cả (B\d+) và (B\d+)/,
+    make: (m) => ({ k: 'total_both', a: { sel: m[1], var: m[2], steps: [m[3], m[4]] }, at: m[4] }),
+  },
+  {
+    re: /^`shipping_address` của đơn `(\w+)` ở (B\d+) bằng ở (B\d+)/,
+    make: (m) => ({ k: 'addr_same_as', a: { sel: m[1], other: m[3] }, at: m[2] }),
+  },
+  { re: /^`status` của đơn `(\w+)` khác `"(\w+)"`/, make: (m) => ({ k: 'order_var_field_ne', a: { sel: m[1], field: 'status', value: m[2] } }) },
+  { re: /^`status` của cả hai đơn = `"(\w+)"`/, make: (m) => ({ k: 'orders_all_field', a: { field: 'status', value: m[1] } }) },
+  { re: /^`total_amount` của đơn `(\w+)` = `(\w+)`/, make: (m) => ({ k: 'order_var_total_var', a: { sel: m[1], var: m[2] } }) },
+  {
+    re: /^`(status|shipping_address)` của đơn `(\w+)` (?:vẫn )?= `"([^"`]*)"`(?=$| \()/,
+    make: (m) => ({ k: 'order_var_field', a: { sel: m[2], field: m[1], value: m[3] } }),
+  },
+  { re: /^`shipping_address` của đơn = `"([^"`]*)"`(?=$| \()/, make: (m) => ({ k: 'order_field', a: { field: 'shipping_address', value: m[1] } }) },
+  { re: /^Danh sách(?: của \w)? (?:vẫn )?có đơn `(\w+)`/, make: (m) => ({ k: 'orders_has_var', a: m[1] }) },
+  {
+    re: /^Đơn có `status` = `"(\w+)"`, `id` = `(\w+)`, `total_amount` = (\w+), `shipping_address` = `"([^"`]*)"`/,
+    make: (m) => ({ k: 'detail_order', a: { status: m[1], id: m[2], total: m[3], addr: m[4] } }),
+  },
+  { re: /^Ghi ra console `user_id` của đơn \(nếu có\) và `(\w+)`; không tính pass\/fail$/, make: (m) => ({ k: 'info_user_id', a: m[1] }) },
+
+  // Response của request đang kiểm
+  { re: /^Không đổi được trạng thái: mã không thuộc 2xx(?=$| \()/, make: () => ({ k: 'not_2xx' }) },
+  { re: /^Body là JSON object(?=$| \()/, make: () => ({ k: 'is_object' }) },
+  {
+    re: /^Body là JSON object và validate được với schema `Error`: có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace/,
+    make: () => ({ k: 'schema_error_body' }),
+  },
+  { re: /^Không lộ lỗi nội bộ: mã không phải `500`; body không chứa (.+?)(?: \(C-09\))?$/, make: (m) => ({ k: 'not500_no_leak', a: ticks(m[1]) }) },
+  { re: /^Không có khóa (`[^`]+`(?:, `[^`]+`)+) ở bất kỳ cấp nào của body/, make: (m) => ({ k: 'no_keys_deep', a: ticks(m[1]) }) },
+  { re: /^Response không có header `([^`]+)`/, make: (m) => ({ k: 'no_resp_header', a: m[1] }) },
+  { re: /^Body giống hệt `(\w+)`/, make: (m) => ({ k: 'body_same_text', a: m[1] }) },
+  { re: /^Body không chứa chuỗi `([^`]+)`/, make: (m) => ({ k: 'body_not_contains', a: m[1] }) },
+  { re: /^Ghi ra console mã nhận được; không tính pass\/fail$/, make: () => ({ k: 'info_code' }) },
+  { re: /^Ghi ra console giá trị các header (.+); không tính pass\/fail$/, make: (m) => ({ k: 'info_headers', a: ticks(m[1]) }) },
+
+  // Token
+  { re: /^Payload của `(\w+)` có trường `role` = `"(\w+)"`$/, make: (m) => ({ k: 'token_role', a: { token: m[1], role: m[2] } }) },
+  { re: /^`(token\w+)` khác `(token\w+)`$/, make: (m) => ({ k: 'tokens_differ', a: { a: m[1], b: m[2] } }) },
+
+  // Request thực gửi đi
+  { re: /^Request thực gửi đi có đường dẫn `([^`]+)`(?: \(hai dấu `\/` liền nhau\))?$/, make: (m) => ({ k: 'sent_path_eq', a: m[1] }) },
+  { re: /^Request thực gửi đi có đường dẫn chứa `([^`]+)` ngay trước mã đơn$/, make: (m) => ({ k: 'sent_path_before_id', a: { str: m[1], sel: 'idDon' } }) },
+  {
+    re: /^Request thực gửi đi có header `Content-Type: ([^`]+)` và body(?: `([^`]*)`)? đúng nguyên văn cột Data(?: \(kiểm ở Postman Console\))?$/,
+    make: (m) => ({ k: 'sent_ct_body_eq', a: { ct: m[1], body: m[2] === undefined ? null : m[2] }, dataBody: true }),
+  },
+  { re: /^Request thực gửi đi không có body và có header `Content-Type: application\/json`$/, make: () => ({ k: 'sent_ct_json_no_body' }) },
+  { re: /^Body thực gửi đi chứa hai lần chuỗi `([^`]+)`$/, make: (m) => ({ k: 'sent_body_count', a: { str: m[1], n: 2 } }) },
+];
+
 module.exports = [
+  ...API3,
   ...API2,
 
   // ---- Trạng thái kèm điều kiện về token / id ----

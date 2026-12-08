@@ -11,6 +11,7 @@
 //   postman/defs/assertion_rules.js    luật đổi dòng Expected Result thành phép kiểm
 //   postman/defs/api1_login.js         phần CSV không tự mô tả được (API-1)
 //   postman/defs/api2_checkout.js      phần CSV không tự mô tả được (API-2); phần dựng test nằm ở scripts/build_api2.js
+//   postman/defs/api3_status.js        phần CSV không tự mô tả được (API-3); phần dựng test nằm ở scripts/build_api3.js
 //   spec/openapi.yaml                  schema, trích qua scripts/build_schemas.js
 const fs = require('fs');
 const path = require('path');
@@ -23,6 +24,8 @@ const RULES = require(rel('postman/defs/assertion_rules.js'));
 const API1 = require(rel('postman/defs/api1_login.js'));
 const API2 = require(rel('postman/defs/api2_checkout.js'));
 const { build: buildApi2 } = require('./build_api2');
+const API3 = require(rel('postman/defs/api3_status.js'));
+const { build: buildApi3 } = require('./build_api3');
 const LEVELS = 'SETUP|TL|CC|SL|INFO';
 
 function fail(msg) {
@@ -419,6 +422,18 @@ function main() {
     ],
     item: groups2.map((g) => ({ name: g.name, item: g.item })),
   });
+  // API-3: mỗi test một folder, mỗi bước một request. Folder chạy lặp (SV Race) đặt cuối.
+  const groups3 = buildApi3({ csvRows: parseCsv(fs.readFileSync(rel(API3.csv), 'utf8')), DEF: API3, applyRules, fail, script });
+  const ordered3 = [...groups3.filter((g) => g.key !== 'race'), ...groups3.filter((g) => g.key === 'race')];
+  collection.item.push({
+    name: API3.parent,
+    description: 'PUT /api/admin/orders/:id/status (FR-18, FR-10). Sinh bằng scripts/build_collection.js; không sửa tay.',
+    event: [
+      { listen: 'prerequest', script: script(lib) },
+      { listen: 'test', script: script(lib) },
+    ],
+    item: ordered3.map((g) => ({ name: g.name, item: g.item })),
+  });
   fs.writeFileSync(rel('postman/collection.json'), JSON.stringify(collection, null, 2) + '\n');
   console.log(`"${API1.domain.folder}": ${domain.count} test, ${domain.assertions} assertion (chưa kể [SETUP]); dữ liệu ở ${API1.domain.dataFile}`);
   let total = domain.count;
@@ -433,6 +448,12 @@ function main() {
     total2 += g.tests;
   }
   console.log(`Tổng API-2: ${total2} test`);
+  let total3 = 0;
+  for (const g of ordered3) {
+    console.log(`"${g.name}": ${g.tests} test, ${g.requests} request, ${g.assertions} assertion`);
+    total3 += g.tests;
+  }
+  console.log(`Tổng API-3: ${total3} test`);
 }
 
 main();

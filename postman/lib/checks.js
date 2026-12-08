@@ -1070,5 +1070,403 @@ lib = (function () {
     }
   }
 
-  return { expand: expand, runChecks: runChecks, domainPrepare: domainPrepare, domainTest: domainTest, stepPre: stepPre, stepTest: stepTest, ckPre: ckPre, ckTest: ckTest, CHECKS: CHECKS };
+
+  // ---- Phần dùng cho API-3 Status (PUT /api/admin/orders/:id/status) ----
+  // Dùng chung trạng thái của test (ckLoad) và cách thay chỗ giữ chỗ (expandCk) với API-2, thêm:
+  //   biến của test được thay TRƯỚC email/id của tài khoản (`<idB>` là mã đơn ở TC-STATUS-065, 072)
+  //   <2 × P.price>                       hệ số × giá của sản phẩm đã đọc
+  //   <base64 của "chuỗi">                base64 của chuỗi viết thẳng
+  //   đường dẫn giữ nguyên các chuỗi %XX đã mã hóa sẵn ở cột Procedure / Data
+
+  function expandSt(tpl, st, isAuth) {
+    var s = String(tpl);
+    Object.keys(st.vars).forEach(function (k) {
+      var v = st.vars[k];
+      if (typeof v === 'number')
+        s = s.replace(new RegExp('<' + k + '([-+*/])([0-9.]+)>', 'g'), function (_m, op, n) {
+          n = Number(n);
+          return String(op === '+' ? v + n : op === '-' ? v - n : op === '*' ? v * n : v / n);
+        });
+      if (typeof v === 'number' || typeof v === 'string') s = s.split('<' + k + '>').join(String(v));
+    });
+    s = s.replace(/<(\d+) × (\w+)\.price>/g, function (_m, n, p) {
+      var prod = st.prod[p];
+      return prod ? String(Number(n) * Number(prod.price)) : 'null';
+    });
+    s = s.replace(/<base64 của "([^"]*)">/g, function (_m, inner) {
+      return btoa(inner);
+    });
+    return expandCk(s, st, null, isAuth);
+  }
+
+  // Mã hóa đường dẫn như encodeURI nhưng giữ nguyên các chuỗi %XX có sẵn.
+  function encodePath(p) {
+    return String(p)
+      .split(/(%[0-9A-Fa-f]{2})/)
+      .map(function (part, i) {
+        return i % 2 ? part : encodeURI(part);
+      })
+      .join('');
+  }
+
+  function jwtPayloadOf(token) {
+    var parts = String(token || '').split('.');
+    if (parts.length !== 3) return undefined;
+    try {
+      return parse(b64urlDecode(parts[1]));
+    } catch (e) {
+      return undefined;
+    }
+  }
+
+  // Bước cục bộ: dựng token giả từ token đã lưu. Không gửi request.
+  function forgeLocal(f, st) {
+    var src = String(st.tokens[f.from] || '').split('.');
+    var payload = jwtPayloadOf(st.tokens[f.from]);
+    if (src.length !== 3 || !isObject(payload)) return;
+    var CryptoJS = require('crypto-js');
+    var withAdmin = function () {
+      var o = JSON.parse(JSON.stringify(payload));
+      o.role = 'admin';
+      return b64url(JSON.stringify(o));
+    };
+    if (f.kind === 'roleAdmin') st.tokens[f.save] = src[0] + '.' + withAdmin() + '.' + src[2];
+    else if (f.kind === 'noneRoleAdmin') st.tokens[f.save] = b64url('{"alg":"none","typ":"JWT"}') + '.' + withAdmin() + '.';
+    else if (f.kind === 'noneVerbatim') st.tokens[f.save] = b64url('{"alg":"none","typ":"JWT"}') + '.' + src[1] + '.';
+    else if (f.kind === 'hs256')
+      f.keys.forEach(function (key, i) {
+        var head = b64url('{"alg":"HS256","typ":"JWT"}') + '.' + withAdmin();
+        var sig = CryptoJS.enc.Base64.stringify(CryptoJS.HmacSHA256(head, key)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        st.tokens[f.save + (i + 1)] = head + '.' + sig;
+      });
+    else if (f.kind === 'badSig') st.tokens[f.save] = src[0] + '.' + src[1] + '.' + (src[2].charAt(0) === 'A' ? 'B' : 'A') + src[2].slice(1);
+    console.log('[cục bộ] ' + st.tc + ' ' + f.step + ': dựng ' + (f.kind === 'hs256' ? f.save + '1 → ' + f.save + f.keys.length : f.save) + ' từ ' + f.from);
+  }
+
+  // Đơn có `id` bằng biến `sel` trong một danh sách đơn.
+  function orderIn(list, c, sel) {
+    var id = c.st.vars[sel];
+    pm.expect(id, 'chưa lưu được `' + sel + '`').to.not.equal(undefined);
+    pm.expect(Array.isArray(list), 'danh sách đơn phải là mảng').to.equal(true);
+    var hit = list.filter(function (o) {
+      return isObject(o) && String(o.id) === String(id);
+    });
+    pm.expect(hit.length, 'số đơn có `id` = ' + id + ' (`' + sel + '`)').to.equal(1);
+    return hit[0];
+  }
+
+  function findIn(list, c, sel) {
+    var id = c.st.vars[sel];
+    if (!Array.isArray(list) || id === undefined) return undefined;
+    return list.filter(function (o) {
+      return isObject(o) && String(o.id) === String(id);
+    })[0];
+  }
+
+  function hasCode2xx(code) {
+    return code >= 200 && code <= 299;
+  }
+
+  var ST = {
+    order_var_field: function (a, c) {
+      pm.expect(orderIn(bodyArray(), c, a.sel)[a.field], '`' + a.field + '` của đơn `' + a.sel + '`').to.equal(a.value);
+    },
+    order_var_field_ne: function (a, c) {
+      pm.expect(orderIn(bodyArray(), c, a.sel)[a.field], '`' + a.field + '` của đơn `' + a.sel + '`').to.not.equal(a.value);
+    },
+    orders_all_field: function (a) {
+      var arr = bodyArray();
+      pm.expect(arr.length, 'số đơn').to.be.above(0);
+      arr.forEach(function (o, i) {
+        pm.expect(isObject(o) ? o[a.field] : undefined, '`' + a.field + '` của đơn ' + i).to.equal(a.value);
+      });
+    },
+    order_var_total_var: function (a, c) {
+      pm.expect(Number(orderIn(bodyArray(), c, a.sel).total_amount), '`total_amount` của đơn `' + a.sel + '`').to.equal(value(a.var, c));
+    },
+    orders_has_var: function (a, c) {
+      orderIn(bodyArray(), c, a);
+    },
+    is_object: function () {
+      pm.expect(isObject(bodyJson()), 'body phải là JSON object, nhận: ' + pm.response.text().slice(0, 160)).to.equal(true);
+    },
+    schema_error_body: function () {
+      CHECKS.schema('Error');
+      errorBody();
+    },
+    no_keys_deep: function (a) {
+      var found = a.filter(function (k) {
+        return deepHasKey(bodyJson(), k);
+      });
+      pm.expect(found, 'body có khóa: ' + found.join(', ')).to.have.lengthOf(0);
+    },
+    body_same_text: function (a, c) {
+      pm.expect(c.st.saved[a], 'chưa lưu `' + a + '`').to.be.a('string');
+      pm.expect(pm.response.text(), 'body so với `' + a + '`').to.equal(c.st.saved[a]);
+    },
+    token_role: function (a, c) {
+      var p = jwtPayloadOf(c.st.tokens[a.token]);
+      pm.expect(isObject(p), 'payload của `' + a.token + '` không giải mã được').to.equal(true);
+      pm.expect(p.role, '`role` trong payload của `' + a.token + '`').to.equal(a.role);
+    },
+    tokens_differ: function (a, c) {
+      pm.expect(c.st.tokens[a.a], 'chưa có `' + a.a + '`').to.be.a('string');
+      pm.expect(c.st.tokens[a.a], '`' + a.a + '` so với `' + a.b + '`').to.not.equal(c.st.tokens[a.b]);
+    },
+    // Đúng một trong hai: (a) request đang kiểm trả 4xx, body khớp schema Error, đơn giữ trạng thái cũ;
+    // (b) request đó trả 200 và đơn mang trạng thái mới.
+    st_consistent: function (a, c) {
+      var put = saved(c, a.put);
+      var list = a.read ? parse(saved(c, a.read).text) : bodyJson();
+      var o = findIn(list, c, a.sel);
+      var st = o ? o.status : undefined;
+      var errOk = schemaErrors('Error', parse(put.text)) === null;
+      var okA = put.code >= 400 && put.code <= 499 && errOk && st === a.a;
+      var okB = put.code === 200 && st === a.b;
+      pm.expect(okA || okB, 'không thuộc (a) cũng không thuộc (b): mã ' + put.code + ' ở ' + a.put + ', body lỗi khớp schema Error: ' + errOk + ', `status` của đơn `' + a.sel + '`: ' + JSON.stringify(st)).to.equal(true);
+    },
+    // TC-STATUS-105: (a) 404 kèm body lỗi và đơn không còn trong danh sách; (b) 200 và đơn mang trạng thái mới.
+    st_consistent_del: function (a, c) {
+      var put = saved(c, a.put);
+      var list = bodyArray();
+      var o = findIn(list, c, a.sel);
+      var b = parse(put.text);
+      var errOk =
+        isObject(b) &&
+        ['message', 'error'].some(function (k) {
+          return typeof b[k] === 'string' && b[k].trim().length > 0;
+        });
+      var okA = put.code === 404 && errOk && !o;
+      var okB = put.code === 200 && !!o && o.status === a.b;
+      pm.expect(okA || okB, 'không thuộc (a) cũng không thuộc (b): mã ' + put.code + ' ở ' + a.put + ', body lỗi hợp lệ: ' + errOk + ', đơn `' + a.sel + '` trong danh sách: ' + (o ? '`status` = ' + JSON.stringify(o.status) : 'không có')).to.equal(true);
+    },
+    total_both: function (a, c) {
+      var want = value(a.var, c);
+      a.steps.forEach(function (step) {
+        var o = orderIn(parse(saved(c, step).text), c, a.sel);
+        pm.expect(Number(o.total_amount), '`total_amount` của đơn `' + a.sel + '` ở ' + step).to.equal(want);
+      });
+    },
+    addr_same_as: function (a, c) {
+      var other = orderIn(parse(saved(c, a.other).text), c, a.sel);
+      pm.expect(orderIn(bodyArray(), c, a.sel).shipping_address, '`shipping_address` so với ' + a.other).to.equal(other.shipping_address);
+    },
+    detail_order: function (a, c) {
+      var b = bodyJson();
+      pm.expect(isObject(b), 'body phải là JSON object').to.equal(true);
+      pm.expect(b.status, '`status`').to.equal(a.status);
+      pm.expect(String(b.id), '`id`').to.equal(String(c.st.vars[a.id]));
+      pm.expect(Number(b.total_amount), '`total_amount`').to.equal(value(a.total, c));
+      pm.expect(b.shipping_address, '`shipping_address`').to.equal(a.addr);
+    },
+    info_user_id: function (a, c) {
+      var b = bodyJson();
+      console.log('[INFO] ' + c.st.tc + ': `user_id` của đơn = ' + (isObject(b) && b.user_id !== undefined ? JSON.stringify(b.user_id) : '(không có)') + ', `' + a + '` = ' + JSON.stringify(c.st.vars[a]));
+    },
+    info_code: function (a, c) {
+      console.log('[INFO] ' + c.st.tc + ': mã nhận được ' + pm.response.code);
+    },
+    info_headers: function (a) {
+      console.log(
+        '[INFO] header của response: ' +
+          a
+            .map(function (h) {
+              return h + ' = ' + (pm.response.headers.has(h) ? JSON.stringify(pm.response.headers.get(h)) : '(không có)');
+            })
+            .join('; ')
+      );
+    },
+    rep_not_500: function (a, c) {
+      pm.expect(c.st.reps || [], 'mã nhận được ở các lần gửi').to.not.include(500);
+    },
+    info_rep_codes: function (a, c) {
+      var count = {};
+      (c.st.reps || []).forEach(function (x) {
+        count[x] = (count[x] || 0) + 1;
+      });
+      console.log('[INFO] ' + c.st.tc + ': ' + (c.st.reps || []).length + ' lần gửi, số lần theo mã: ' + JSON.stringify(count) + ', có 429: ' + (count[429] ? 'có' : 'không'));
+    },
+    conc2_one_200: function (a, c) {
+      var codes = c.st.conc.map(function (r) {
+        return r.code;
+      });
+      var ok = codes.filter(function (x) {
+        return x === 200;
+      }).length;
+      var rej = codes.filter(function (x) {
+        return !hasCode2xx(x);
+      }).length;
+      pm.expect(ok === 1 && rej === codes.length - 1, 'mã nhận được: ' + c.st.conc.map(function (r) {
+        return r.label + ' ' + r.code;
+      }).join(', ')).to.equal(true);
+    },
+    // Chỉ kiểm khi có request bị từ chối; không có thì assertion được đánh dấu Skipped.
+    conc2_rejected_400: function (a, c) {
+      var rej = c.st.conc.filter(function (r) {
+        return !hasCode2xx(r.code);
+      });
+      if (!rej.length) return SKIP;
+      rej.forEach(function (r) {
+        pm.expect(r.code, 'mã của request ' + r.label + ' bị từ chối').to.equal(400);
+      });
+      return undefined;
+    },
+    // Chỉ kiểm được khi đúng một request trả 200; trường hợp khác đánh dấu Skipped.
+    race_winner: function (a, c) {
+      var won = c.st.conc.filter(function (r) {
+        return r.code === 200;
+      });
+      if (won.length !== 1) return SKIP;
+      var sent = parse(won[0].sent);
+      pm.expect(orderIn(bodyArray(), c, a.sel).status, '`status` của đơn (request ' + won[0].label + ' trả 200 đã gửi ' + JSON.stringify(sent && sent.status) + ')').to.equal(sent && sent.status);
+      return undefined;
+    },
+    sent_path_eq: function (a) {
+      pm.expect(pm.request.url.getPath(), 'đường dẫn thực gửi đi').to.equal(a);
+    },
+    sent_path_before_id: function (a, c) {
+      var p = pm.request.url.getPath();
+      pm.expect(p.indexOf(a.str + c.st.vars[a.sel]) !== -1, 'đường dẫn thực gửi đi: ' + p).to.equal(true);
+    },
+    sent_ct_body_eq: function (a, c) {
+      var h = sentHeaders();
+      pm.expect(String(h['content-type'] || ''), 'Content-Type của request gửi đi').to.equal(a.ct);
+      var raw = pm.request.body && pm.request.body.raw !== undefined ? String(pm.request.body.raw) : '';
+      pm.expect(raw, 'body thực gửi đi').to.equal(expandSt(a.body, c.st));
+    },
+    sent_body_count: function (a) {
+      var raw = pm.request.body && pm.request.body.raw !== undefined ? String(pm.request.body.raw) : '';
+      pm.expect(raw.split(a.str).length - 1, 'số lần chuỗi ' + a.str + ' trong body thực gửi đi: ' + raw).to.equal(a.n);
+    },
+  };
+  Object.keys(ST).forEach(function (k) {
+    if (CHECKS[k]) throw new Error('trùng tên phép kiểm ' + k);
+    CHECKS[k] = ST[k];
+  });
+
+  // Pre-request của một bước của API-3. Trả về số mili giây request phải chờ trước khi gửi.
+  function stPre(p, spec) {
+    pm = p;
+    var st = ckLoad(spec);
+    // Bước cục bộ đứng trước request này (dựng token giả): chạy và kiểm ngay tại đây.
+    (spec.local || []).forEach(function (l) {
+      if (!st.blocked && l.forge) forgeLocal(l.forge, st);
+      st.blocked = runChecks(pm, l.checks, st.blocked, { st: st, spec: spec });
+    });
+    var body = spec.body === undefined || spec.body === null ? '' : expandSt(spec.body, st);
+    st.sent[spec.step] = body;
+    saveState(st);
+    pm.variables.set('stepPath', encodePath(expandSt(spec.path, st)));
+    pm.variables.set('stepBody', body);
+    pm.variables.set('stepAuth', spec.auth === undefined || spec.auth === null ? '' : expandSt(spec.auth, st, true));
+    if (spec.wait && !st.blocked) {
+      console.log('[chờ] ' + spec.tc + ' ' + spec.step + ': chờ ' + spec.wait + ' ms trước khi gửi');
+      return spec.wait;
+    }
+    return 0;
+  }
+
+  // Test của một bước của API-3: lưu response và các giá trị bước này phải lưu, rồi chạy assertion.
+  function stTest(p, spec) {
+    pm = p;
+    var st = ckLoad({ tc: spec.tc });
+    var text = pm.response.text();
+    var body = parse(text);
+    var code = pm.response.code;
+
+    // Gửi lặp (TC-STATUS-082): chạy lại chính request này cho tới đủ số lần, assertion kiểm ở lần cuối.
+    if (spec.repeat) {
+      if (!st.blocked) {
+        st.reps = st.reps || [];
+        st.reps.push(code);
+        if (st.reps.length < spec.repeat.n) {
+          saveState(st);
+          pm.execution.setNextRequest(spec.repeat.id);
+          return;
+        }
+        console.log('[lặp] ' + spec.tc + ' ' + spec.step + ': ' + st.reps.length + ' lần, mã: ' + st.reps.join(', '));
+      }
+    }
+
+    st.resp[spec.step] = { code: code, text: text };
+    if (spec.regVar && isObject(body) && body.id !== undefined) st.vars[spec.regVar] = body.id;
+    if (spec.register && isObject(body) && body.id !== undefined) st.accounts[spec.register].id = body.id;
+    if (spec.saveToken && isObject(body) && typeof body.token === 'string') st.tokens[spec.saveToken] = body.token;
+    if (spec.forge && !st.blocked) forgeLocal(spec.forge, st);
+    if (spec.products && Array.isArray(body)) {
+      (spec.products.take || []).forEach(function (name, i) {
+        if (isObject(body[i])) st.prod[name] = { id: body[i].id, name: body[i].name, price: body[i].price };
+      });
+      var mul = spec.products.mul || {};
+      Object.keys(mul).forEach(function (v) {
+        if (st.prod.P) st.vars[v] = mul[v] * Number(st.prod.P.price);
+      });
+    }
+    if (spec.saveBody) st.saved[spec.saveBody] = text;
+    var orders = Array.isArray(body) ? body : [];
+    if (spec.orderVar && orders.length === 1 && isObject(orders[0])) st.vars[spec.orderVar] = orders[0].id;
+    if (spec.orderTotalVar && orders.length === 1 && isObject(orders[0])) st.vars[spec.orderTotalVar] = Number(orders[0].total_amount);
+    if (spec.orderVars && orders.length === 2) {
+      var ids = orders
+        .map(function (o) {
+          return isObject(o) ? o.id : undefined;
+        })
+        .sort(function (x, y) {
+          return x - y;
+        });
+      st.vars[spec.orderVars[0]] = ids[0];
+      st.vars[spec.orderVars[1]] = ids[1];
+    }
+    if (spec.newOrderVar && typeof st.saved[spec.newOrderVar.base] === 'string') {
+      var before = parse(st.saved[spec.newOrderVar.base]);
+      var old = Array.isArray(before)
+        ? before.map(function (o) {
+            return isObject(o) ? o.id : undefined;
+          })
+        : [];
+      var fresh = orders.filter(function (o) {
+        return isObject(o) && old.indexOf(o.id) === -1;
+      });
+      if (fresh.length === 1) st.vars[spec.newOrderVar.name] = fresh[0].id;
+    }
+    st.blocked = runChecks(pm, spec.checks, st.blocked, { st: st, spec: spec });
+    saveState(st);
+
+    var conc = spec.concurrent;
+    if (!conc) return;
+    if (st.blocked) {
+      runChecks(pm, conc.checks, true, { st: st, spec: spec });
+      return;
+    }
+    // Các request đồng thời: mỗi request một lời gọi pm.sendRequest, phát cùng lúc và chờ chung bằng Promise.all.
+    // pm.sendRequest không đi qua pre-request cấp collection nên phải tự gắn X-Student-Id.
+    var studentId = pm.collectionVariables.get('studentId');
+    var header = { 'Content-Type': 'application/json', 'X-Student-Id': studentId, Authorization: expandSt(conc.auth, st, true) };
+    var url = baseUrl() + encodePath(expandSt(conc.path, st));
+    st.conc = [];
+    Promise.all(
+      conc.requests.map(function (r) {
+        var raw = expandSt(r.body, st);
+        return new Promise(function (resolve) {
+          pm.sendRequest({ url: url, method: conc.method, header: header, body: { mode: 'raw', raw: raw } }, function (err, res) {
+            resolve({ label: r.label, sent: raw, code: err ? 0 : res.code, text: err ? String(err) : res.text() });
+          });
+        });
+      })
+    ).then(function (all) {
+      st.conc = all;
+      console.log(
+        '[đồng thời] ' + spec.tc + ' ' + conc.step + ': ' + all.length + ' request ' + conc.method + ' ' + url + ', X-Student-Id: ' + studentId + ', kết quả: ' +
+          all
+            .map(function (r) {
+              return r.label + ' ' + r.sent + ' → ' + r.code;
+            })
+            .join('; ')
+      );
+      st.blocked = runChecks(pm, conc.checks, st.blocked, { st: st, spec: spec });
+      saveState(st);
+    });
+  }
+
+  return { expand: expand, runChecks: runChecks, domainPrepare: domainPrepare, domainTest: domainTest, stepPre: stepPre, stepTest: stepTest, ckPre: ckPre, ckTest: ckTest, stPre: stPre, stTest: stTest, CHECKS: CHECKS };
 })();
