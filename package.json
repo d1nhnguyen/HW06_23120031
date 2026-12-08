@@ -18,7 +18,17 @@
     "test:api1:g4": "scripts/run_api1.sh g4",
     "test:api1:sv": "scripts/run_api1.sh sv",
     "test:api1:race": "scripts/run_api1.sh race",
-    "report:api1": "scripts/run_api1.sh report"
+    "report:api1": "scripts/run_api1.sh report",
+    "test:api2": "scripts/run_api2.sh all",
+    "test:api2:g1": "scripts/run_api2.sh g1",
+    "test:api2:g2": "scripts/run_api2.sh g2",
+    "test:api2:g3": "scripts/run_api2.sh g3",
+    "test:api2:g4": "scripts/run_api2.sh g4",
+    "test:api2:sv": "scripts/run_api2.sh sv",
+    "test:api2:race": "scripts/run_api2.sh race",
+    "test:api2:g2-product": "scripts/run_api2.sh g2-product",
+    "test:api2:race3": "scripts/run_api2.sh race3",
+    "report:api2": "scripts/run_api2.sh report"
   },
   "devDependencies": {
     "@stoplight/spectral-cli": "^6.17.1",

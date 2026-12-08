@@ -14,7 +14,132 @@ function ticks(s) {
 }
 const codes = (s) => s.split(',').map((x) => Number(x.trim()));
 
+// ---- API-2 Checkout ----
+// Đặt trước các luật chung để câu của checkout không rơi vào luật của login (ví dụ "Bị từ chối…").
+const num = (s) => Number(s);
+const ref = (s) => (/^-?\d+(\.\d+)?$/.test(s) ? Number(s) : s); // số viết thẳng hoặc tên biến (T, TA, TB, T2)
+
+// Assertion nhất quán của checkout. Mọi biến thể đều phải khớp trọn mẫu này, nếu không build dừng.
+const CONSISTENT = new RegExp(
+  '^Kết quả thuộc đúng một trong hai trường hợp: ' +
+    '\\(a\\) (B\\d+) trả mã 4xx( với body validate được với schema `Error`)?(?:,| và) danh sách (?:ở (B\\d+)|của (\\w)) không có đơn nào' +
+    '(?: và giỏ ở (B\\d+) giống `(\\w+)`)?; ' +
+    '\\(b\\) (B\\d+) trả mã 2xx(?:,| và) danh sách (?:ở (B\\d+)|của (\\w)) có đúng 1 đơn với `total_amount` = (\\w+)' +
+    '( và `status` = `"pending"`)?' +
+    '(, `shipping_address` bằng chuỗi đã gửi khi cắt khoảng trắng hai đầu ở cả hai phía,|, `shipping_address` bằng đúng chuỗi đã gửi \\(không bị cắt ngắn\\),| và `shipping_address` bằng đúng nguyên văn chuỗi đã gửi ở (B\\d+))?' +
+    '(?:(?: và|,) giỏ ở (B\\d+)(?: và ở (B\\d+) đều)? trống)?' +
+    '\\. Mọi kết quả khác là fail \\([^()]*\\)$'
+);
+function consistent(m, text) {
+  const [, ckA, aErr, ordA, acctA, cartA, saved, ckB, ordB, acctB, total, status, addr, addrStep, empty1, empty2] = m;
+  if (ckA !== ckB || ordA !== ordB || acctA !== acctB) throw new Error('assertion nhất quán: hai trường hợp nhắc tới bước khác nhau: ' + text);
+  if (addrStep && addrStep !== ckA) throw new Error('assertion nhất quán: "chuỗi đã gửi" không ở bước checkout: ' + text);
+  const a = { ck: ckA, orders: ordA || null, total: ref(total) };
+  if (aErr) a.aErr = true;
+  if (cartA) Object.assign(a, { cart: cartA, saved });
+  if (status) a.status = 'pending';
+  if (addr) a.addr = /cắt khoảng trắng/.test(addr) ? 'trim' : 'exact';
+  a.empty = [empty1, empty2].filter(Boolean);
+  return { k: 'ck_consistent', a, once: true };
+}
+
+const API2 = [
+  { re: CONSISTENT, make: consistent },
+
+  // Mã trạng thái
+  { re: /^Mã thuộc 2xx(?=$| \()/, make: () => ({ k: 'status_2xx' }) },
+  { re: /^Thành công như giỏ chuẩn \(`2xx`\)$/, make: () => ({ k: 'status_2xx' }) },
+  { re: /^Thành công \(`2xx`\), có `(\w+)`$/, make: (m) => ({ k: 'status_2xx_var', a: m[1] }) },
+  { re: /^Thành công \(`2xx`\)$/, make: () => ({ k: 'status_2xx' }) },
+  { re: /^(?:Cả 5 lần không|Không) thanh toán được: mã không thuộc 2xx/, make: () => ({ k: 'not_2xx' }) },
+  { re: /^Bị từ chối: mã không thuộc 2xx, không tạo đơn hàng/, make: () => ({ k: 'not_2xx' }) },
+  { re: /^Bị từ chối, không trả thông tin đơn hàng/, make: () => ({ k: 'rejected_no_order_info', a: ['shipping_address', 'total_amount'] }) },
+  {
+    re: /^Đúng 1 request thành công \(`200`\/`201`\) và 2 request còn lại bị từ chối \(`400` giỏ trống\)/,
+    make: () => ({ k: 'conc_one_ok', a: { ok: [200, 201], rejected: [400] } }),
+  },
+
+  // Dạng của body
+  {
+    re: /^Body là mảng JSON có ít nhất 2 phần tử, hai phần tử đầu có (.+)$/,
+    make: (m) => ({ k: 'arr_first_have', a: { n: 2, keys: ticks(m[1]) } }),
+  },
+  {
+    re: /^Body là mảng JSON có đúng 1 phần tử, `name` là tên của Q và `price` = (\d+)$/,
+    make: (m) => ({ k: 'arr_one_q', a: num(m[1]) }),
+  },
+  { re: /^Body là mảng JSON, phần tử đầu có (.+)$/, make: (m) => ({ k: 'arr_first_have', a: { n: 1, keys: ticks(m[1]) } }) },
+  { re: /^Body là mảng JSON và mỗi đơn có đủ (.+?) \(GUIDE L208\)$/, make: (m) => ({ k: 'arr_each_has', a: ticks(m[1]) }) },
+  { re: /^Body là mảng JSON rỗng$/, make: () => ({ k: 'arr_empty' }) },
+  { re: /^Body là mảng JSON$/, make: () => ({ k: 'is_array' }) },
+  { re: /^Body có `orderId` hoặc `id` là số nguyên dương/, make: () => ({ k: 'order_id_in_body' }) },
+  { re: /^Body có `(\w+)` là số nguyên dương khác `(\w+)`/, make: (m) => ({ k: 'order_id_differs', a: { now: m[1], other: m[2] } }) },
+  { re: /^`price` của Q = (\d+)$/, make: (m) => ({ k: 'body_field_eq', a: { field: 'price', value: num(m[1]) } }) },
+  { re: /^`P\.price` lớn hơn (\d+)$/, make: (m) => ({ k: 'p_price_gt', a: num(m[1]) }) },
+  { re: /^Payload của `(\w+)` có `id` hoặc `userId`$/, make: () => ({ k: 'token_payload_has_any', a: ['id', 'userId'] }) },
+  { re: /^Payload của `(\w+)` có `role`$/, make: () => ({ k: 'token_payload_has_any', a: ['role'] }) },
+
+  // Giỏ hàng
+  { re: /^Giỏ là mảng JSON có đúng (\d+) dòng$/, make: (m) => ({ k: 'arr_len', a: num(m[1]) }) },
+  { re: /^Giỏ là mảng JSON rỗng$/, make: () => ({ k: 'arr_empty' }) },
+  {
+    re: /^Giỏ là mảng JSON không rỗng, mỗi dòng có `id` trùng một sản phẩm ở B\d+ và `quantity` là số nguyên dương$/,
+    make: () => ({ k: 'cart_lines_valid' }),
+  },
+  { re: /^Giỏ (?:vẫn )?trống: mảng rỗng/, make: () => ({ k: 'arr_empty' }) },
+  { re: /^`GET \/api\/cart` trả mảng rỗng/, make: () => ({ k: 'arr_empty' }) },
+  { re: /^Giỏ(?: của \w)? giống `(\w+)`/, make: (m) => ({ k: 'body_same_as_saved', a: m[1] }) },
+
+  // Danh sách đơn
+  { re: /^Danh sách(?: của \w)? không có đơn nào mang `total_amount` = (\w+)/, make: (m) => ({ k: 'orders_none_with', a: { field: 'total_amount', value: ref(m[1]) } }) },
+  { re: /^Danh sách(?: của \w)? không có đơn nào mang `id` = (\d+)/, make: (m) => ({ k: 'orders_none_with', a: { field: 'id', value: num(m[1]) } }) },
+  { re: /^Danh sách(?: của \w)? không có đơn nào(?=$| \()/, make: () => ({ k: 'orders_count', a: 0 }) },
+  { re: /^Danh sách có đúng 1 đơn mới so với `(\w+)`/, make: (m) => ({ k: 'orders_new_count', a: { base: m[1], n: 1 } }) },
+  {
+    re: /^Danh sách vẫn có đúng 1 đơn, cùng `id` với đơn trong `(\w+)`/,
+    make: (m) => ({ k: 'orders_same_as', a: { base: m[1], fields: ['id'] } }),
+  },
+  {
+    re: /^Danh sách của \w vẫn có đúng 1 đơn, (.+) giống trong `(\w+)`/,
+    make: (m) => ({ k: 'orders_same_as', a: { base: m[2], fields: ticks(m[1]) } }),
+  },
+  { re: /^`total_amount` và `status` của đơn đó giống trong `(\w+)`/, make: (m) => ({ k: 'orders_same_as', a: { base: m[1], fields: ['total_amount', 'status'] } }) },
+  { re: /^Danh sách(?: của \w| `my-orders`)? có đúng (\d+) đơn(?: hàng duy nhất)?(?=$| \()/, make: (m) => ({ k: 'orders_count', a: num(m[1]) }) },
+  {
+    re: /^Đơn mới \(đơn có `id` không nằm trong `(\w+)`\) có `total_amount` = (\w+)/,
+    make: (m) => ({ k: 'order_total', a: { sel: m[1], value: ref(m[2]) } }),
+  },
+  { re: /^Đơn cũ có (.+) giống trong `(\w+)`/, make: (m) => ({ k: 'old_orders_same', a: { base: m[2], fields: ticks(m[1]) } }) },
+  // "đơn mới" ở các test có lưu `donTruoc`: đơn có `id` không nằm trong `donTruoc`
+  { re: /^`total_amount` của đơn mới = (\w+)/, make: (m) => ({ k: 'order_total', a: { sel: 'donTruoc', value: ref(m[1]) } }) },
+  { re: /^`status` của đơn mới = `"(\w+)"`/, make: (m) => ({ k: 'order_field', a: { sel: 'donTruoc', field: 'status', value: m[1] } }) },
+  {
+    re: /^`shipping_address` của đơn mới bằng đúng chuỗi đã gửi ở (B\d+)/,
+    make: (m) => ({ k: 'order_addr_sent', a: { sel: 'donTruoc', step: m[1] } }),
+  },
+  { re: /^`total_amount` của đơn thuộc `\{([\d, ]+)\}`/, make: (m) => ({ k: 'order_total_in', a: codes(m[1]) }) },
+  { re: /^`total_amount` của đơn = (\w+)/, make: (m) => ({ k: 'order_total', a: { value: ref(m[1]) } }) },
+  { re: /^`status` của đơn = `"(\w+)"`/, make: (m) => ({ k: 'order_field', a: { field: 'status', value: m[1] } }) },
+  { re: /^`shipping_address` của đơn bằng đúng chuỗi đã gửi ở (B\d+)/, make: (m) => ({ k: 'order_addr_sent', a: { step: m[1] } }) },
+  { re: /^`id` của đơn bằng `orderId` \(hoặc `id`\) trong body của (B\d+)/, make: (m) => ({ k: 'order_id_eq_resp', a: m[1] }) },
+  {
+    re: /^Đơn đó có `total_amount` = (\w+), `status` = `"(\w+)"`/,
+    make: (m) => ({ k: 'order_total_status', a: { value: ref(m[1]), status: m[2] } }),
+  },
+  {
+    re: /^`my-orders` có đúng 2 đơn: đơn `(\w+)` giữ nguyên `status` = `"(\w+)"`, đơn `(\w+)` có `status` = `"(\w+)"`, `total_amount` = (\w+), `shipping_address` = `"([^`"]+)"`/,
+    make: (m) => ({ k: 'two_orders', a: { old: { id: m[1], status: m[2] }, new: { id: m[3], status: m[4], total: ref(m[5]), addr: m[6] } } }),
+  },
+  { re: /^Không có đơn hàng nào thuộc `id(\w)` được tạo ra trong hệ thống/, make: (m) => ({ k: 'no_order_of_user', a: m[1] }) },
+
+  // Request thực gửi đi
+  { re: /^Request thực gửi đi có header `Authorization` với giá trị rỗng$/, make: () => ({ k: 'sent_auth_empty' }) },
+  { re: /^Request thực gửi đi không có header `Authorization`$/, make: () => ({ k: 'sent_no_auth' }) },
+];
+
 module.exports = [
+  ...API2,
+
   // ---- Trạng thái kèm điều kiện về token / id ----
   { re: /^Không đăng nhập được: mã không thuộc 2xx và body không có `token`/, make: () => ({ k: 'rejected' }) },
   { re: /^Mã `200` và có `token`/, make: () => ({ k: 'status_200_token' }) },
@@ -58,7 +183,7 @@ module.exports = [
     make: (m) => ({ k: 'status_eq_error_body', a: Number(m[1]) }),
   },
   // "Mã `401` (L-03)", "Mã `401`: đây là một mật khẩu sai", "Mã `401` ở cả bốn lần"
-  { re: /^Mã `(\d{3})`/, make: (m) => ({ k: 'status_eq', a: Number(m[1]) }) },
+  { re: /^[Mm]ã `(\d{3})`/, make: (m) => ({ k: 'status_eq', a: Number(m[1]) }) },
 
   // ---- Body lỗi, schema, header ----
   {

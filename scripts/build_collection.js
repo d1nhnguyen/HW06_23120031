@@ -9,7 +9,8 @@
 //   postman/defs/base_collection.json  khung collection: biến, pre-request X-Student-Id, folder smoke
 //   postman/lib/checks.js              thư viện assertion, chép vào script cấp folder
 //   postman/defs/assertion_rules.js    luật đổi dòng Expected Result thành phép kiểm
-//   postman/defs/api1_login.js         phần CSV không tự mô tả được
+//   postman/defs/api1_login.js         phần CSV không tự mô tả được (API-1)
+//   postman/defs/api2_checkout.js      phần CSV không tự mô tả được (API-2); phần dựng test nằm ở scripts/build_api2.js
 //   spec/openapi.yaml                  schema, trích qua scripts/build_schemas.js
 const fs = require('fs');
 const path = require('path');
@@ -20,6 +21,8 @@ const ROOT = path.join(__dirname, '..');
 const rel = (p) => path.join(ROOT, p);
 const RULES = require(rel('postman/defs/assertion_rules.js'));
 const API1 = require(rel('postman/defs/api1_login.js'));
+const API2 = require(rel('postman/defs/api2_checkout.js'));
+const { build: buildApi2 } = require('./build_api2');
 const LEVELS = 'SETUP|TL|CC|SL|INFO';
 
 function fail(msg) {
@@ -404,6 +407,18 @@ function main() {
     ],
     item: [domain.folder, ...groups.map((g) => ({ name: g.name, item: g.item }))],
   });
+
+  // API-2: mỗi test một folder, mỗi bước một request
+  const groups2 = buildApi2({ csvRows: parseCsv(fs.readFileSync(rel(API2.csv), 'utf8')), DEF: API2, applyRules, fail, script });
+  collection.item.push({
+    name: API2.parent,
+    description: 'POST /api/checkout (FR-08). Sinh bằng scripts/build_collection.js; không sửa tay.',
+    event: [
+      { listen: 'prerequest', script: script(lib) },
+      { listen: 'test', script: script(lib) },
+    ],
+    item: groups2.map((g) => ({ name: g.name, item: g.item })),
+  });
   fs.writeFileSync(rel('postman/collection.json'), JSON.stringify(collection, null, 2) + '\n');
   console.log(`"${API1.domain.folder}": ${domain.count} test, ${domain.assertions} assertion (chưa kể [SETUP]); dữ liệu ở ${API1.domain.dataFile}`);
   let total = domain.count;
@@ -411,7 +426,13 @@ function main() {
     console.log(`"${g.name}": ${g.tests} test, ${g.assertions} assertion`);
     total += g.tests;
   }
-  console.log(`Tổng: ${total} test`);
+  console.log(`Tổng API-1: ${total} test`);
+  let total2 = 0;
+  for (const g of groups2) {
+    console.log(`"${g.name}": ${g.tests} test, ${g.requests} request, ${g.assertions} assertion`);
+    total2 += g.tests;
+  }
+  console.log(`Tổng API-2: ${total2} test`);
 }
 
 main();

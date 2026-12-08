@@ -138,7 +138,16 @@ const repeated = allTc.filter((tc) => status.get(tc).runs.length > 1);
 if (repeated.length) {
   out.push('## Test chạy lặp', '');
   for (const tc of repeated) {
-    out.push(`### ${tc}`, '', '| Lần | Trạng thái | Mã nhận được theo bước | Assertion fail |', '| --- | --- | --- | --- |');
+    // Số lần không Passed và vị trí (file kết quả, lần lặp tính từ 1)
+    const where = [];
+    for (const [iter, list] of tests.get(tc)) {
+      const st = classify(list);
+      if (st === 'Passed') continue;
+      const [file, n] = iter.split('#');
+      where.push(`${file.replace(/^.*\//, '')} lần ${Number(n) + 1} (${st})`);
+    }
+    out.push(`### ${tc}`, '', `${where.length}/${tests.get(tc).size} lần chạy không ở trạng thái Passed${where.length ? ': ' + where.join('; ') : ''}.`, '');
+    out.push('| Lần | Trạng thái | Mã nhận được theo bước | Assertion fail |', '| --- | --- | --- | --- |');
     let i = 0;
     for (const list of tests.get(tc).values()) {
       i++;
