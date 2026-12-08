@@ -309,7 +309,8 @@ paths:
           description: |
             Chuyển trạng thái thành công. Body là JSON object: thông báo thành công hoặc
             thông tin đơn với trạng thái mới. Trạng thái mới được xác minh bằng API đọc lại
-            (`GET /api/admin/orders` hoặc `GET /api/orders/{id}`).
+            (`GET /api/admin/orders`, `GET /api/orders/{id}`, hoặc `GET /api/orders/my-orders`
+            bằng token của tài khoản đặt đơn).
           x-inferred: true
           x-inferred-reason: "SPEC không có response mẫu. ORACLE S-07, S-16."
           content:
