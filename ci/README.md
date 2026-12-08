@@ -151,7 +151,7 @@ Chỉ bước "Cổng CI so với known_bugs.json" đỏ; các bước chạy te
 
 ### Ảnh trang tổng quan
 
-Ảnh chụp khi chưa đăng nhập GitHub: trang hiện trạng thái, thời gian, chú thích lỗi và artifact; job summary và log chỉ hiện khi đã đăng nhập.
+Ảnh chụp khi đã đăng nhập GitHub, nên có job summary của cổng ở dưới sơ đồ job (mục 5 chỉ rõ chỗ cần xem).
 
 Lần chạy #1 (xanh):
 
@@ -161,7 +161,40 @@ Lần chạy #2 (đỏ):
 
 ![Lần chạy đỏ](../evidence/ci/23120031_ci_fail_20261208.png)
 
-## 5. Chạy thử chuỗi lệnh của CI ở máy
+Lần chạy #2, trang thu nhỏ để thấy đủ 16 dòng của bảng và các mục dưới bảng:
+
+![Lần chạy đỏ: đủ 16 dòng và mục Lý do không đạt](../evidence/ci/23120031_ci_fail_ly_do_20261208.png)
+
+## 5. Đối chiếu với yêu cầu của đề
+
+Đề yêu cầu hai lần chạy: một lần mọi test pass, một lần có một test fail. Pipeline này hiểu hai yêu cầu đó theo cổng, không theo từng assertion:
+
+| Yêu cầu của đề | Lần chạy | Trong pipeline này |
+|---|---|---|
+| Mọi test pass | #1 (`cff21cb`), lặp lại ở #3 (`7a6e56d`) | Cổng **ĐẠT**: không có test Failed hoặc Blocked nào ngoài `known_bugs.json` (Failed mới: 0). Lần xanh vẫn chứa **163 test Failed** đã có issue; chúng là các bug thật của SUT đã báo trên `d1nhnguyen/eshop-sut` |
+| Một test fail | #2 (`3af7887`) | Cổng **KHÔNG ĐẠT** với đúng một test ngoài danh sách: TC-STATUS-086 (Failed mới: 1), do BUG-84 ([#130](https://github.com/d1nhnguyen/eshop-sut/issues/130)). Test này fail ở mọi lần chạy; lần #2 chỉ khác ở chỗ dòng của nó bị bỏ khỏi `known_bugs.json` |
+
+**Vì sao không làm cho mọi test pass thật.** SUT có 168 test fail vì bug đã có issue; muốn mọi assertion pass thì chỉ có ba cách, và bài không dùng cách nào:
+
+- **Skip test hoặc assertion của bug đã biết.** Pipeline xanh nhưng không còn kiểm các bug đó: báo cáo HTML không còn cho thấy bug, và khi bug được sửa (hoặc lộ ra theo cách khác) không ai biết.
+- **Nới assertion hoặc sửa kết quả mong đợi theo hành vi của SUT.** Biến bug thành "đúng", trái với oracle lấy từ đặc tả (`spec/00_oracle.md`) và ràng buộc của bài.
+- **Retry đến khi pass.** Che các lỗi không ổn định; ràng buộc của bài cũng cấm.
+
+Vì vậy collection ở CI giữ nguyên, mọi assertion vẫn chạy; danh sách `known_bugs.json` (sinh tự động, mỗi test gắn số issue) là thứ duy nhất phân biệt "lỗi đã biết" với "lỗi mới". Một lần chạy "mọi test pass" theo nghĩa của pipeline là: không có lỗi nào chưa được báo.
+
+**Chỗ cần xem trong ảnh.** Trên trang tổng quan của lần chạy, job summary nằm dưới sơ đồ job, bắt đầu bằng tiêu đề "Cổng CI: so với known_bugs.json":
+
+| Ảnh | Dòng kết quả | Bảng theo file | Mục dưới bảng |
+|---|---|---|---|
+| `23120031_ci_pass_20261208.png` (#1) | "**Kết quả: ĐẠT.** Mọi test Failed hoặc Blocked đều là lỗi đã có issue."; danh sách 168 test | Chỉ thấy tới dòng `api2_sv.json` (10 dòng đầu); cột "Failed mới" bằng `0` ở mọi dòng thấy được | Nằm ngoài ảnh |
+| `23120031_ci_fail_20261208.png` (#2) | "**Kết quả: KHÔNG ĐẠT** (1 lý do)."; danh sách 167 test | Chỉ thấy tới dòng `api2_sv.json`; cột "Failed mới" bằng `0` ở mọi dòng thấy được | Nằm ngoài ảnh |
+| `23120031_ci_fail_ly_do_20261208.png` (#2, thu nhỏ) | Như ảnh trên | Đủ 16 dòng; dòng `api3_g4.json` có "Failed mới" bằng `1` (20 test: 8 Passed, 11 Failed đã biết, 1 Failed mới), 15 dòng còn lại bằng `0` | "Lý do không đạt": "TC-STATUS-086 Failed, không có trong `postman/data/known_bugs.json`"; mục "TC-STATUS-086 (Failed, `api3_g4.json`)" liệt kê ba assertion fail của BUG-84: B7 [TL] không đổi được trạng thái (nhận 200), B7 [CC] mã 403 (nhận 200), B8 [TL] status vẫn `pending` (nhận `confirmed`); "Cảnh báo: test trong danh sách nhưng nay Passed": không có; "Khác với lần chạy chính thức": không có test nào |
+
+Với lần #1, bảng đủ 16 dòng (Failed mới `0` ở mọi dòng, Failed đã biết cộng lại 163) có trong job summary trên trang và trong file `cong_ci.md` của artifact, nhưng không nằm trong ảnh.
+
+Ngoài job summary, biểu tượng trạng thái (xanh/đỏ) cạnh tên lần chạy và job `api-tests` cho cùng kết luận; ở #2, mục Annotations trên trang (ngoài ảnh) có "Process completed with exit code 1" của bước cổng.
+
+## 6. Chạy thử chuỗi lệnh của CI ở máy
 
 ```bash
 npm ci

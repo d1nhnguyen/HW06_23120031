@@ -3,7 +3,7 @@
   "values": [
     {
       "key": "baseUrl",
-      "value": "https://<mock-id>.mock.pstmn.io",
+      "value": "https://0debe396-3f94-41aa-8d00-0b3038d0363a.mock.pstmn.io",
       "type": "default",
       "enabled": true
     },
