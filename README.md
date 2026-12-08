@@ -63,9 +63,11 @@ Không có video demo; Agent Skill chưa được chạy thử trên một endpo
 | Excel test case và test summary | [report/23120031_HW06_testcases.xlsx](report/23120031_HW06_testcases.xlsx) |
 | Sơ đồ và pseudocode của bộ sinh test | [skill-design/](skill-design/README.md); Agent Skill ở [.claude/skills/eshop-api-testgen/](.claude/skills/eshop-api-testgen/SKILL.md) |
 | OpenAPI (AI sinh, đã audit) | [spec/openapi.yaml](spec/openapi.yaml), [spec/openapi_audit.md](spec/openapi_audit.md) |
-| Bug report kèm ảnh issue | [bugs/README.md](bugs/README.md), [bugs/00_danh_sach.md](bugs/00_danh_sach.md) |
+| Bug report kèm ảnh bằng chứng và ảnh issue | [bugs/README.md](bugs/README.md), [bugs/00_danh_sach.md](bugs/00_danh_sach.md); sheet Bug report trong file Excel |
 | AI Critique, AI Audit Report, nhật ký prompt | [ai/AI_Critique.md](ai/AI_Critique.md), [ai/AI_Audit_Report.md](ai/AI_Audit_Report.md), [ai/prompt_log.md](ai/prompt_log.md) |
 | Git commit log | [git_log.txt](git_log.txt) |
+
+Mỗi file Markdown trong bảng trên (trừ các file dữ liệu) có bản PDF cùng tên, cùng thư mục: README, `report/BAO_CAO`, `report/postman_features`, `ci/README`, `bugs/README`, `skill-design/pseudocode`, `ai/AI_Audit_Report`, `ai/AI_Critique`, `ai/prompt_log`.
 
 ## Cấu trúc thư mục
 
@@ -75,7 +77,7 @@ Không có video demo; Agent Skill chưa được chạy thử trên một endpo
 | `testcases/` | CSV 19 cột cho từng API; `apiN_*_gop.md` ghi cách gộp bốn lượt; `raw/` giữ output thô của từng lượt; `audit/` giữ kết quả rà soát |
 | `postman/` | `collection.json` (dựng bằng script từ CSV), `defs/` (định nghĩa test và luật đổi câu thành assertion), `lib/`, `schemas/`, hai environment, `globals.json`, `data/` (data file của G1 API-1, `known_bugs.json`) |
 | `reports/` | Kết quả lần chạy chính thức: báo cáo HTML và JSON của Newman, `apiN_tong_hop.md` (do script sinh), `apiN_phan_tich.md`, khảo sát các test chạy lặp. `reports/ci/` là kết quả chạy CI ở máy, không vào git |
-| `evidence/` | Ảnh: `console/` (Postman Console có `X-Student-Id`), `newman/` (terminal), `postman/`, `ci/`, `issues/` |
+| `evidence/` | Ảnh: `console/` (Postman Console có `X-Student-Id`), `newman/` (terminal), `postman/`, `ci/`, `issues/` (trang issue), `bugs/` (bằng chứng của 12 bug, chụp từ báo cáo Newman HTML) |
 | `bugs/` | Bug report, danh sách bug theo API, `issues/BUG-NN.md` (nội dung từng issue) |
 | `ci/` | Báo cáo CI/CD |
 | `skill-design/` | Sơ đồ (draw.io, PNG) và pseudocode của bộ sinh test |
@@ -111,7 +113,10 @@ Sinh lại hồ sơ:
 python3 scripts/so_lieu.py            # điền số liệu vào README.md, report/BAO_CAO.md, bugs/README.md (--kiem: chỉ kiểm)
 python3 scripts/xuat_excel.py         # report/23120031_HW06_testcases.xlsx (cần openpyxl)
 python3 scripts/xuat_prompt_log.py    # ai/prompt_log.md từ log Claude Code trên máy sinh viên
+<python có selenium> scripts/chup_bang_chung.py 20261208   # evidence/bugs/: ảnh bằng chứng từ báo cáo Newman HTML
+python3 scripts/dong_goi.py pdf       # PDF của các file Markdown chính (cần pandoc, Google Chrome)
 git log --graph --all --stat > git_log.txt
+python3 scripts/dong_goi.py zip       # nop/ và 23120031_HW06_AI_API_088.zip, chạy sau commit cuối
 ```
 
 ## CI/CD

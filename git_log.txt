@@ -1,13 +1,135 @@
-* commit 16607e3f7dc70981f79299fcb7125460873d4036
-| Author: T3 Code <t3code@users.noreply.github.com>
-| Date:   Tue Dec 8 20:49:22 2026 +0700
+* commit d17cc9243a016d9f79af65625d6a4afc7fd01046
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Tue Dec 8 21:28:29 2026 +0700
 | 
-|     t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/113
-|     
-|     T3-Head-Moved-At: 1796737374 1
+|     [docs] PDF cho báo cáo CI/CD, tính năng Postman, bug report, pseudocode, nhật ký prompt; xuất lại PDF đã sửa
 | 
-|  ai/AI_Critique.md | 9 +++++++++
-|  1 file changed, 9 insertions(+)
+|  README.pdf                  |   Bin 174245 -> 174481 bytes
+|  ai/AI_Audit_Report.pdf      |   Bin 196868 -> 502709 bytes
+|  ai/AI_Critique.pdf          |   Bin 24512 -> 24512 bytes
+|  ai/prompt_log.pdf           |   Bin 0 -> 2331774 bytes
+|  bugs/README.pdf             | 24923 ++++++++++++++++++++++++++++++++++++++++
+|  ci/README.pdf               |   Bin 0 -> 282349 bytes
+|  report/BAO_CAO.pdf          |   Bin 692949 -> 686602 bytes
+|  report/postman_features.pdf |   Bin 0 -> 702655 bytes
+|  scripts/dong_goi.py         |    25 +-
+|  scripts/pdf.css             |     3 +-
+|  skill-design/pseudocode.pdf |   Bin 0 -> 103021 bytes
+|  11 files changed, 24946 insertions(+), 5 deletions(-)
+| 
+* commit 507aa2fd3b73926d48d59f682b7b67cdc73a3b34
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Tue Dec 8 21:27:29 2026 +0700
+| 
+|     [docs] Excel: thêm sheet Bug report cho 12 bug theo template Test report
+| 
+|  report/23120031_HW06_testcases.xlsx | Bin 112982 -> 119115 bytes
+|  scripts/xuat_excel.py               |  59 +++++++++++++++++++++++++++++++++-
+|  2 files changed, 58 insertions(+), 1 deletion(-)
+| 
+* commit 29a4737d9c2b663a3b3f22f6b092716abcf5e6e3
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Tue Dec 8 21:26:46 2026 +0700
+| 
+|     [docs] AI Audit Report theo template AI-02
+| 
+|  ai/AI_Audit_Report.md | 99 +++++++++++++++++++++++++++++++++++++++++++++++++
+|  scripts/so_lieu.py    | 49 +++++++++++++++++++++++-
+|  2 files changed, 147 insertions(+), 1 deletion(-)
+| 
+* commit ce21e3633a0f4faecc2889df2da61b00022c0182
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Tue Dec 8 21:19:35 2026 +0700
+| 
+|     [bugs] Chụp lại 12 ảnh issue sau khi đính ảnh bằng chứng
+| 
+|  .../issues/23120031_BUG-74_issue_20261208.png     | Bin 398936 -> 616880 bytes
+|  .../issues/23120031_BUG-75_issue_20261208.png     | Bin 575837 -> 953634 bytes
+|  .../issues/23120031_BUG-76_issue_20261208.png     | Bin 524572 -> 898169 bytes
+|  .../issues/23120031_BUG-77_issue_20261208.png     | Bin 464889 -> 730265 bytes
+|  .../issues/23120031_BUG-78_issue_20261208.png     | Bin 428205 -> 683968 bytes
+|  .../issues/23120031_BUG-79_issue_20261208.png     | Bin 618951 -> 853243 bytes
+|  .../issues/23120031_BUG-80_issue_20261208.png     | Bin 444890 -> 673280 bytes
+|  .../issues/23120031_BUG-81_issue_20261208.png     | Bin 524862 -> 893109 bytes
+|  .../issues/23120031_BUG-82_issue_20261208.png     | Bin 488446 -> 757620 bytes
+|  .../issues/23120031_BUG-83_issue_20261208.png     | Bin 459934 -> 677011 bytes
+|  .../issues/23120031_BUG-84_issue_20261208.png     | Bin 693780 -> 948468 bytes
+|  .../issues/23120031_BUG-85_issue_20261208.png     | Bin 799338 -> 1082765 bytes
+|  12 files changed, 0 insertions(+), 0 deletions(-)
+| 
+* commit b2ba84fb590013392132a560f03bf4bcbf944d7f
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Tue Dec 8 21:17:10 2026 +0700
+| 
+|     [bugs] Đính ảnh bằng chứng vào 12 issue
+| 
+|  bugs/README.md                                    |  79 ++++++++++++-
+|  bugs/issues/BUG-74.md                             |   3 +
+|  bugs/issues/BUG-75.md                             |   3 +
+|  bugs/issues/BUG-76.md                             |   3 +
+|  bugs/issues/BUG-77.md                             |   3 +
+|  bugs/issues/BUG-78.md                             |   3 +
+|  bugs/issues/BUG-79.md                             |   3 +
+|  bugs/issues/BUG-80.md                             |   3 +
+|  bugs/issues/BUG-81.md                             |   3 +
+|  bugs/issues/BUG-82.md                             |   3 +
+|  bugs/issues/BUG-83.md                             |   3 +
+|  bugs/issues/BUG-84.md                             |   3 +
+|  bugs/issues/BUG-85.md                             |   3 +
+|  .../bugs/23120031_BUG-74_bang_chung_20261208.png  | Bin 0 -> 266926 bytes
+|  .../bugs/23120031_BUG-75_bang_chung_20261208.png  | Bin 0 -> 476782 bytes
+|  .../bugs/23120031_BUG-76_bang_chung_20261208.png  | Bin 0 -> 453238 bytes
+|  .../bugs/23120031_BUG-77_bang_chung_20261208.png  | Bin 0 -> 342728 bytes
+|  .../bugs/23120031_BUG-78_bang_chung_20261208.png  | Bin 0 -> 326690 bytes
+|  .../bugs/23120031_BUG-79_bang_chung_20261208.png  | Bin 0 -> 285321 bytes
+|  .../bugs/23120031_BUG-80_bang_chung_20261208.png  | Bin 0 -> 275795 bytes
+|  .../bugs/23120031_BUG-81_bang_chung_20261208.png  | Bin 0 -> 456622 bytes
+|  .../bugs/23120031_BUG-82_bang_chung_20261208.png  | Bin 0 -> 329577 bytes
+|  .../bugs/23120031_BUG-83_bang_chung_20261208.png  | Bin 0 -> 269558 bytes
+|  .../bugs/23120031_BUG-84_bang_chung_20261208.png  | Bin 0 -> 312495 bytes
+|  .../bugs/23120031_BUG-85_bang_chung_20261208.png  | Bin 0 -> 348212 bytes
+|  scripts/chup_bang_chung.py                        | 117 ++++++++++++++++++++
+|  scripts/so_lieu.py                                |  17 ++-
+|  27 files changed, 245 insertions(+), 4 deletions(-)
+|   
+| * commit dcb379c99941b42b3e034afb24b4a1b57ff4071a
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 20:58:31 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/114
+|       
+|       T3-Head-Moved-At: 1796738008 1
+| 
+* commit 961816ba47496717612037aec338d708b563e21f
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Tue Dec 8 20:53:28 2026 +0700
+| 
+|     [docs] AI Critique, điểm tự chấm, PDF và nhật ký prompt bản cuối
+| 
+|  README.md              |  12 ++-
+|  README.pdf             | Bin 0 -> 174245 bytes
+|  ai/AI_Audit_Report.md  |  15 +--
+|  ai/AI_Audit_Report.pdf | Bin 0 -> 196868 bytes
+|  ai/AI_Critique.md      |   9 ++
+|  ai/AI_Critique.pdf     | Bin 0 -> 24512 bytes
+|  ai/prompt_log.md       | 217 ++++++++++++++++++++++++++++++++++++-
+|  git_log.txt            |  31 ++++++
+|  report/BAO_CAO.md      |  20 ++--
+|  report/BAO_CAO.pdf     | Bin 0 -> 692949 bytes
+|  scripts/dong_goi.py    | 270 +++++++++++++++++++++++++++++++++++++++++++++++
+|  scripts/pdf.css        |  16 +++
+|  12 files changed, 563 insertions(+), 27 deletions(-)
+|   
+| * commit 16607e3f7dc70981f79299fcb7125460873d4036
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 20:49:22 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/113
+|       
+|       T3-Head-Moved-At: 1796737374 1
+|   
+|    ai/AI_Critique.md | 9 +++++++++
+|    1 file changed, 9 insertions(+)
 |   
 | * commit 63be428fe1d78aed2d9f04ed5f9e46f4c8331416
 |/  Author: T3 Code <t3code@users.noreply.github.com>
