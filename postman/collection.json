@@ -14559,7 +14559,7 @@
                       "script": {
                         "type": "text/javascript",
                         "exec": [
-                          "lib.ckTest(pm, {\"tc\":\"TC-CHECKOUT-095\",\"step\":\"B5\",\"checks\":[{\"name\":\"TC-CHECKOUT-095 B5 [SETUP] Thành công như giỏ chuẩn (`2xx`)\",\"k\":\"status_2xx\",\"setup\":true},{\"name\":\"TC-CHECKOUT-095 B5 [SETUP] Giỏ là mảng JSON có đúng 1 dòng\",\"k\":\"arr_len\",\"a\":1,\"setup\":true},{\"name\":\"TC-CHECKOUT-095 B5 [CC] mã không phải `500` (C-09)\",\"k\":\"status_not_500\"}],\"concurrent\":{\"step\":\"B6\",\"n\":3,\"method\":\"POST\",\"path\":\"/api/checkout\",\"auth\":\"Bearer <tokenR>\",\"body\":\"{\\\"shipping_address\\\": \\\"123 Le Loi, TP.HCM\\\"}\",\"checks\":[{\"name\":\"TC-CHECKOUT-095 B6 [SL] Đúng 1 request thành công (`200`/`201`) và 2 request còn lại bị từ chối (`400` giỏ trống) (K-03, K-10; SRS L108)\",\"k\":\"conc_one_ok\",\"a\":{\"ok\":[200,201],\"rejected\":[400]}},{\"name\":\"TC-CHECKOUT-095 B6 [CC] mã không phải `500` (C-09)\",\"k\":\"conc_not_500\"}]}});"
+                          "lib.ckTest(pm, {\"tc\":\"TC-CHECKOUT-095\",\"step\":\"B5\",\"checks\":[{\"name\":\"TC-CHECKOUT-095 B5 [SETUP] Thành công như giỏ chuẩn (`2xx`)\",\"k\":\"status_2xx\",\"setup\":true},{\"name\":\"TC-CHECKOUT-095 B5 [SETUP] Giỏ có đúng 1 dòng\",\"k\":\"arr_len\",\"a\":1,\"setup\":true},{\"name\":\"TC-CHECKOUT-095 B5 [CC] mã không phải `500` (C-09)\",\"k\":\"status_not_500\"}],\"concurrent\":{\"step\":\"B6\",\"n\":3,\"method\":\"POST\",\"path\":\"/api/checkout\",\"auth\":\"Bearer <tokenR>\",\"body\":\"{\\\"shipping_address\\\": \\\"123 Le Loi, TP.HCM\\\"}\",\"checks\":[{\"name\":\"TC-CHECKOUT-095 B6 [SL] Đúng 1 request thành công (`200`/`201`) và 2 request còn lại bị từ chối (`400` giỏ trống) (K-03, K-10; SRS L108)\",\"k\":\"conc_one_ok\",\"a\":{\"ok\":[200,201],\"rejected\":[400]}},{\"name\":\"TC-CHECKOUT-095 B6 [CC] mã không phải `500` (C-09)\",\"k\":\"conc_not_500\"}]}});"
                         ]
                       }
                     }
@@ -44697,7 +44697,7 @@
                       "script": {
                         "type": "text/javascript",
                         "exec": [
-                          "lib.ckTest(pm, {\"tc\":\"TC-CHECKOUT-096\",\"step\":\"B2\",\"checks\":[{\"name\":\"TC-CHECKOUT-096 B2 [SETUP] Thành công (`2xx`) (request 3/3)\",\"k\":\"status_2xx\",\"setup\":true},{\"name\":\"TC-CHECKOUT-096 B2 [SETUP] Giỏ là mảng JSON có đúng 1 dòng (request 3/3)\",\"k\":\"arr_len\",\"a\":1,\"setup\":true},{\"name\":\"TC-CHECKOUT-096 B2 [CC] mã không phải `500` (C-09) (request 3/3)\",\"k\":\"status_not_500\"}]});"
+                          "lib.ckTest(pm, {\"tc\":\"TC-CHECKOUT-096\",\"step\":\"B2\",\"checks\":[{\"name\":\"TC-CHECKOUT-096 B2 [SETUP] Thành công (`2xx`) (request 3/3)\",\"k\":\"status_2xx\",\"setup\":true},{\"name\":\"TC-CHECKOUT-096 B2 [SETUP] Giỏ có đúng 1 dòng (request 3/3)\",\"k\":\"arr_len\",\"a\":1,\"setup\":true},{\"name\":\"TC-CHECKOUT-096 B2 [CC] mã không phải `500` (C-09) (request 3/3)\",\"k\":\"status_not_500\"}]});"
                         ]
                       }
                     }
@@ -45006,7 +45006,7 @@
                   }
                 },
                 {
-                  "name": "B1 (request 5/5). `POST /api/checkout` với header `Authorization: Bearer <tokenR>`, body `{\"shipping_address\": \"123 Le Loi, TP.HCM\"}`.",
+                  "name": "B1 (request 5/5). `POST /api/checkout` với header `Authorization: Bearer <tokenR>`, body ở cột Data.",
                   "event": [
                     {
                       "listen": "prerequest",

@@ -2,7 +2,6 @@
 // Mọi thứ khác (tên test, các bước, header, body, assertion) lấy thẳng từ testcases/api2_checkout.csv.
 
 const PASSWORD = 'Rieng123!';
-const ADDR = '{"shipping_address": "123 Le Loi, TP.HCM"}';
 const ADMIN_LOGIN = 'Đăng nhập admin: `POST /api/login` với `{"email": "admin@eshop.com", "password": "Admin123!"}`; lưu `token` là `tokenAdmin`.';
 
 // Các dòng chuẩn dùng lại khi tách một bước viết gộp của test do sinh viên thêm thành từng request.
@@ -11,7 +10,6 @@ const login = (acct, token) => `Đăng nhập ${acct}: \`POST /api/login\` với
 const PRODUCTS = '`GET /api/products`; lấy phần tử đầu làm P; đặt T = 2 × `P.price`.';
 const addCart = (token, qty) => `\`POST /api/cart\` với header \`Authorization: Bearer <${token}>\`, body \`{"id": <P.id>, "name": "<P.name>", "price": <P.price>, "quantity": ${qty}}\`.`;
 const getCart = (token) => `\`GET /api/cart\` với header \`Authorization: Bearer <${token}>\`.`;
-const CART_1 = '[SETUP] Giỏ là mảng JSON có đúng 1 dòng';
 
 module.exports = {
   csv: 'testcases/api2_checkout.csv',
@@ -43,12 +41,16 @@ module.exports = {
   //   concurrent  n request gửi cùng lúc bằng pm.sendRequest, phát ngay sau response của bước trước
   steps: {
     'TC-CHECKOUT-095': {
-      B5: [{ line: getCart('tokenR'), extra: [CART_1] }],
+      B5: [{ line: getCart('tokenR') }],
       B6: { concurrent: 3, method: 'POST', path: '/api/checkout' },
     },
     'TC-CHECKOUT-096': {
       B1: [{ line: reg('R', 'SV CK SV02') }, { line: login('R', 'tokenR') }],
-      B2: [{ line: PRODUCTS }, { line: addCart('tokenR', 2) }, { line: getCart('tokenR'), extra: [CART_1] }],
+      B2: [
+        { line: PRODUCTS, only: /^(Thành công|mã không phải)/ },
+        { line: addCart('tokenR', 2), only: /^(Thành công|mã không phải)/ },
+        { line: getCart('tokenR') },
+      ],
       B3: [{ line: ADMIN_LOGIN }, { line: '`DELETE /api/admin/users/<idR>` với header `Authorization: Bearer <tokenAdmin>`.' }],
       B5: [{ line: '`GET /api/admin/orders` với header `Authorization: Bearer <tokenAdmin>`.' }],
     },
@@ -58,8 +60,7 @@ module.exports = {
         { line: login('R', 'tokenR') },
         { line: PRODUCTS, set: { T2: 2 } },
         { line: addCart('tokenR', 1) },
-        // Cột Data không ghi body của lần checkout tạo đơn 1: dùng địa chỉ mặc định của các lượt.
-        { line: '`POST /api/checkout` với header `Authorization: Bearer <tokenR>`, body `' + ADDR + '`.', saveOrderId: 'orderId1' },
+        { line: '`POST /api/checkout` với header `Authorization: Bearer <tokenR>`, body ở cột Data.', saveOrderId: 'orderId1' },
       ],
       B2: [{ line: ADMIN_LOGIN }, { line: '`PUT /api/admin/orders/<orderId1>/status` với header `Authorization: Bearer <tokenAdmin>`, body ở cột Data.' }],
       B3: [{ line: addCart('tokenR', 2) }],

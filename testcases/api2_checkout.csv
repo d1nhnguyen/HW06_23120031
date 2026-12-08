@@ -1634,6 +1634,7 @@ B6. Gửi đồng thời 3 request `POST /api/checkout` (dùng 3 lời gọi `pm
 B7. `GET /api/orders/my-orders` với header `Authorization: Bearer <tokenR>`.
 B8. `GET /api/cart` với header `Authorization: Bearer <tokenR>`.","Header `Authorization` của B6 (×3 đồng thời): `Bearer <tokenR>`
 B6 (×3 đồng thời): `{""shipping_address"": ""123 Le Loi, TP.HCM""}`","B1–B5 [SETUP] Thành công như giỏ chuẩn (`2xx`)
+B5 [SETUP] Giỏ có đúng 1 dòng
 B6 [SL] Đúng 1 request thành công (`200`/`201`) và 2 request còn lại bị từ chối (`400` giỏ trống) (K-03, K-10; SRS L108)
 B7 [SETUP] Mã thuộc 2xx; [CC] Danh sách `my-orders` có đúng 1 đơn hàng duy nhất (không tạo 2 hoặc 3 đơn trùng) (K-10); [TL] Đơn đó có `total_amount` = T, `status` = `""pending""` (K-01, K-07)
 B8 [SETUP] Mã thuộc 2xx; [TL] Giỏ trống: mảng rỗng (K-09; SRS L108)
@@ -1644,6 +1645,7 @@ B3. [SETUP] Đăng nhập Admin lấy `tokenAdmin`; gọi `DELETE /api/admin/use
 B4. Gửi `POST /api/checkout`, header `Content-Type: application/json`, header `Authorization: Bearer <tokenR>`, body ở cột Data.
 B5. Gọi `GET /api/admin/orders` với `tokenAdmin` để kiểm tra không có đơn mới nào mang `user_id` = `idR`.","Header `Authorization` của B4: `Bearer <tokenR>` (token của tài khoản R đã bị xóa)
 B4: `{""shipping_address"": ""123 Le Loi, TP.HCM""}`","B1–B3 [SETUP] Thành công (`2xx`)
+B2 [SETUP] Giỏ có đúng 1 dòng
 B4 [CC] Bị từ chối: mã không thuộc 2xx, không tạo đơn hàng (K-17; OWASP API2:2023)
 B4 [SL] Mã thuộc `{401, 403}` (K-17, C-03)
 B4 [CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09)
@@ -1653,7 +1655,8 @@ Mọi bước: [CC] mã không phải `500` (C-09)","Security","Bảo mật: SEC
 B2. [SETUP] Đăng nhập Admin lấy `tokenAdmin`; gọi `PUT /api/admin/orders/<orderId1>/status` với `{""status"": ""canceled""}`.
 B3. [SETUP] Thêm P (`quantity: 2`, tổng T2 = 2 × `P.price`) vào giỏ của R bằng `POST /api/cart`.
 B4. Gửi `POST /api/checkout` với `tokenR` và body ở cột Data để tạo đơn 2 (lưu `orderId2`).
-B5. Gọi `GET /api/orders/my-orders` và `GET /api/cart` với `tokenR`.","B2: `{""status"": ""canceled""}`
+B5. Gọi `GET /api/orders/my-orders` và `GET /api/cart` với `tokenR`.","B1 (checkout tạo đơn 1): `{""shipping_address"": ""123 Le Loi, TP.HCM""}`
+B2: `{""status"": ""canceled""}`
 B4: Header `Authorization: Bearer <tokenR>`, body `{""shipping_address"": ""456 Nguyen Hue, TP.HCM""}`","B1–B3 [SETUP] Thành công (`2xx`)
 B4 [CC] Mã thuộc `{200, 201}` (K-02); [SL] Body có `orderId2` là số nguyên dương khác `orderId1` (K-02)
 B5 [SETUP] Mã thuộc 2xx; [TL] `my-orders` có đúng 2 đơn: đơn `orderId1` giữ nguyên `status` = `""canceled""`, đơn `orderId2` có `status` = `""pending""`, `total_amount` = T2, `shipping_address` = `""456 Nguyen Hue, TP.HCM""` (K-01, K-07, K-08)

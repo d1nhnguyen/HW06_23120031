@@ -81,6 +81,7 @@ const API2 = [
 
   // Giỏ hàng
   { re: /^Giỏ là mảng JSON có đúng (\d+) dòng$/, make: (m) => ({ k: 'arr_len', a: num(m[1]) }) },
+  { re: /^Giỏ có đúng (\d+) dòng$/, make: (m) => ({ k: 'arr_len', a: num(m[1]) }) },
   { re: /^Giỏ là mảng JSON rỗng$/, make: () => ({ k: 'arr_empty' }) },
   {
     re: /^Giỏ là mảng JSON không rỗng, mỗi dòng có `id` trùng một sản phẩm ở B\d+ và `quantity` là số nguyên dương$/,
