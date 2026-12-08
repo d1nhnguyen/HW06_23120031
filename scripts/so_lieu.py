@@ -50,7 +50,7 @@ TEN_LUOT = {"G1": "G1 phân hoạch, giá trị biên", "G2": "G2 chuyển trạ
 TRANG_THAI = ["Passed", "Passed, có đề xuất", "Failed", "Blocked"]
 NHAN = ["VALID", "INCOMPLETE", "INVALID"]
 MUC = ["SETUP", "TL", "CC", "SL", "INFO"]
-FILES = ["README.md", "report/BAO_CAO.md", "bugs/README.md"]
+FILES = ["README.md", "report/BAO_CAO.md", "bugs/README.md", "ai/AI_Audit_Report.md"]
 
 
 def _read(rel):
@@ -452,7 +452,52 @@ def khoi(d, link_bug="bugs/issues"):
     n["oracle_sl"] = sum("SL" in r["muc"] for r in o)
     n["oracle_chi_sl"] = sum(r["muc"] == ["SL"] for r in o)
     n["de_xuat_tl_cc_fail"] = tong(lambda a: a["muc_fail"]["TL"] + a["muc_fail"]["CC"])
+
+    # AI Audit Report (template AI-02): nhãn của từng lượt G1..G4 suy từ nhãn các test của lượt đó.
+    # Lượt có test INVALID hoặc INCOMPLETE thì cả lượt là INCOMPLETE (dùng được sau khi sửa);
+    # INVALID chỉ khi mọi test của lượt bị loại.
+    for a in A:
+        for g in LUOT[:4]:
+            c = a["nhan_luot"][g]
+            so = sum(c[x] for x in NHAN)
+            nhan = "VALID" if c["VALID"] == so else ("INVALID" if c["INVALID"] == so else "INCOMPLETE")
+            n[f"nhan_{a['key']}_{g}"] = nhan
+            n[f"dem_{a['key']}_{g}"] = f"{c['VALID']} VALID · {c['INCOMPLETE']} INCOMPLETE · {c['INVALID']} INVALID"
+            n[f"tho_{a['key']}_{g}"] = a["ban_tho"][g]
+            n[f"sau_gop_{a['key']}_{g}"] = so
+    tong_ai = tong(lambda a: a["ai"])
+    for nh in NHAN:
+        n[f"audit_{nh.lower()}"] = tong(lambda a, nh=nh: a["nhan"][nh])
+    n["audit_sua"] = n["audit_incomplete"] + n["audit_invalid"]
+    pt = lambda x, t: f"{100 * x / t:.1f}".replace(".", ",") + " %"  # noqa: E731
+    k["do_chinh_xac"] = bang(["Chỉ số", "Số test", "Tỉ lệ"], [
+        ["Tổng số test do AI sinh đã audit (sau khi loại trùng)", tong_ai, "100 %"],
+        ["VALID (đúng, giữ nguyên)", n["audit_valid"], pt(n["audit_valid"], tong_ai)],
+        ["INVALID (sai, phải viết lại phần kết quả mong đợi)", n["audit_invalid"], pt(n["audit_invalid"], tong_ai)],
+        ["INCOMPLETE (dùng được sau khi sửa)", n["audit_incomplete"], pt(n["audit_incomplete"], tong_ai)],
+    ])
     return k, n
+
+
+def dem_artifact(text):
+    """Đếm nhãn in đậm ở cột (3) của bảng audit theo artifact (các dòng "| A01 | …") trong AI_Audit_Report.md."""
+    c, so = Counter(), 0
+    for line in text.splitlines():
+        if not re.match(r"^\| A\d\d \|", line):
+            continue
+        so += 1
+        o = INLINE.sub(lambda m: m.group(3), line.split(" | ")[4])
+        nh = re.findall(r"\*\*(VALID|INVALID|INCOMPLETE)\*\*", o)   # nhãn in đậm; dòng đếm bên dưới không tính
+        if len(set(nh)) != 1:
+            raise SystemExit(f"AI_Audit_Report.md: dòng artifact không có đúng một nhãn: {line[:60]}")
+        c[nh[0]] += 1
+    pt = lambda x: f"{100 * x / so:.1f}".replace(".", ",") + " %"  # noqa: E731
+    return bang(["Chỉ số", "Số artifact", "Tỉ lệ"], [
+        ["Tổng số artifact do AI sinh đã audit", so, "100 %"],
+        ["VALID (đúng, giữ nguyên)", c["VALID"], pt(c["VALID"])],
+        ["INVALID (sai, bị loại)", c["INVALID"], pt(c["INVALID"])],
+        ["INCOMPLETE (dùng được sau khi sửa)", c["INCOMPLETE"], pt(c["INCOMPLETE"])],
+    ])
 
 
 BLOCK = re.compile(r"(<!-- so_lieu:(\w+) -->)(.*?)(<!-- /so_lieu:\2 -->)", re.S)
@@ -493,6 +538,8 @@ def main():
         link = "issues" if rel.startswith("bugs/") else ("../bugs/issues" if "/" in rel else "bugs/issues")
         k, n = khoi(d, link)
         old = p.read_text(encoding="utf-8")
+        if "so_lieu:tong_ket_artifact" in old:
+            k["tong_ket_artifact"] = dem_artifact(INLINE.sub(lambda m: m.group(1) + str(n.get(m.group(2), m.group(3))) + m.group(4), old))
         new = dien(old, k, n, rel)
         so_khoi = len(BLOCK.findall(old)) + len(INLINE.findall(old))
         if new != old:
