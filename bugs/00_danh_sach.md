@@ -15,9 +15,9 @@ Từ khóa đã tìm và không có issue nào trùng với bug mới: `stack`, 
 | Mã | Tiêu đề issue | Test phát hiện | Mức căn cứ | Mức nghiêm trọng | Test của sinh viên? | Nháp |
 | --- | --- | --- | --- | --- | --- | --- |
 | BUG-74 | `[API] [BUG-74] [FR-02] POST /api/login trả 401 "Invalid email or password" thay vì 400 khi thiếu trường, giá trị null, rỗng hoặc sai kiểu` | 011, 012, 013, 015–018, 030, 031, 033–036, 047, 048, 094, 099, 100, 102, 104, 113 (21 test) | Chuẩn chung | Minor / Thấp | Không | [BUG-74](issues/BUG-74.md) |
-| BUG-75 | `[API] [BUG-75] [FR-02] Body JSON hỏng gửi tới POST /api/login nhận trang HTML chứa stack trace và đường dẫn file trên server` | 097, 098, 101, 103 | Chuẩn chung | Medium / Trung bình | Không | [BUG-75](issues/BUG-75.md) |
-| BUG-76 | `[API] [BUG-76] [FR-02] POST /api/login trả 500 kèm stack trace khi Content-Type không phải application/json hoặc không có Content-Type` | 105, 106, 107 | Chuẩn chung | Major / Cao | Không | [BUG-76](issues/BUG-76.md) |
-| BUG-77 | `[API] [BUG-77] [FR-02] Gọi /api/login bằng GET hoặc PUT nhận trang HTML "Cannot GET /api/login" thay vì body lỗi JSON` | 109, 110 | Chuẩn chung | Minor / Thấp | Không | [BUG-77](issues/BUG-77.md) |
+| BUG-75 | `[API] [BUG-75] [FR-02, FR-08, FR-18] Body JSON hỏng gửi tới backend (POST /api/login, POST /api/checkout, PUT /api/admin/orders/:id/status) nhận trang HTML chứa stack trace và đường dẫn file trên server` | 097, 098, 101, 103 | Chuẩn chung | Medium / Trung bình | Không | [BUG-75](issues/BUG-75.md) |
+| BUG-76 | `[API] [BUG-76] [FR-02, FR-08, FR-18] Backend trả 500 kèm stack trace khi Content-Type không phải application/json hoặc không có Content-Type (POST /api/login, POST /api/checkout, PUT /api/admin/orders/:id/status)` | 105, 106, 107 | Chuẩn chung | Major / Cao | Không | [BUG-76](issues/BUG-76.md) |
+| BUG-77 | `[API] [BUG-77] [FR-02, FR-08, FR-18] Gọi API bằng sai method hoặc sai đường dẫn nhận trang HTML "Cannot <METHOD> <đường dẫn>" thay vì body lỗi JSON (/api/login, /api/checkout, /api/admin/orders/:id/status)` | 109, 110 | Chuẩn chung | Minor / Thấp | Không | [BUG-77](issues/BUG-77.md) |
 | BUG-78 | `[API] [BUG-78] [FR-02] Ba request đăng nhập sai gửi đồng thời không khóa được tài khoản: lần đăng nhập đúng ngay sau đó vẫn được cấp token` | 116 | Tài liệu (FR-02, README L41–42) | Major / Cao | **Có** (TC-LOGIN-116, `SV-03`) | [BUG-78](issues/BUG-78.md) |
 
 Ghi chú:
@@ -25,7 +25,7 @@ Ghi chú:
 - Trong các test 114–118 của sinh viên, chỉ 116 có assertion `[TL]`/`[CC]` fail nên chỉ BUG-78 là bug do test của sinh viên tìm ra. 114, 117, 118 chỉ fail ở mức `[SL]` (mục 3); 115 pass.
 - BUG-78 không ổn định: 38/60 lần lặp trong khảo sát, 1/5 trong lần chạy chính thức.
 - BUG-74 đến BUG-77 không có dòng tài liệu nào của SUT quy định trực tiếp; kết quả mong đợi dựa trên slide API Testing và OWASP API8:2023, đã ghi rõ trong từng nháp.
-- Bốn bug đều gắn `[FR-02]` vì được tìm ở API đăng nhập. BUG-75 và BUG-77 nhiều khả năng là hành vi chung của backend với mọi endpoint; việc đó chưa được kiểm ở API-1.
+- Bốn bug được tìm ở API đăng nhập nên lúc đầu đều gắn `[FR-02]`. Lần chạy API-2 và API-3 cho thấy BUG-75, BUG-76, BUG-77 là hành vi chung của backend; tiêu đề ba nháp đã đổi thành `[FR-02, FR-08, FR-18]` (xem mục 2 của API-2 và API-3).
 
 ## 2. Bug đã có issue
 
@@ -73,9 +73,9 @@ Từ khóa đã tìm và không có issue nào trùng với bug mới: `403`, `4
 
 | Mã | Tiêu đề issue | Test phát hiện | Mức căn cứ | Mức nghiêm trọng | Test của sinh viên? | Nháp |
 | --- | --- | --- | --- | --- | --- | --- |
-| BUG-79 | `[API] [BUG-79] [FR-08] POST /api/checkout trả 403 "Forbidden" thay vì 401 khi token sai định dạng, sai chữ ký hoặc bị giả mạo` | 038, 040, 042, 043, 045, 046, 061–065 (11 test) | Chuẩn chung | Minor / Thấp | Không | [BUG-79](issues/BUG-79.md) |
+| BUG-79 | `[API] [BUG-79] [SEC-02] Token sai định dạng, sai chữ ký hoặc bị giả mạo nhận 403 "Forbidden" thay vì 401 ở POST /api/checkout và PUT /api/admin/orders/:id/status` | 038, 040, 042, 043, 045, 046, 061–065 (11 test) | Chuẩn chung | Minor / Thấp | Không | [BUG-79](issues/BUG-79.md) |
 | BUG-80 | `[API] [BUG-80] [FR-08] POST /api/checkout nhận shipping_address kiểu số, boolean, mảng, object hoặc null và tạo đơn với địa chỉ "12345", "1", "[object Object]" hoặc null` | 028, 029, 030, 031, 053, 085 | Chuẩn chung | Medium / Trung bình | Không | [BUG-80](issues/BUG-80.md) |
-| BUG-81 | `[API] [BUG-81] [FR-08] Body lớn hơn giới hạn gửi tới POST /api/checkout nhận 413 kèm trang HTML chứa stack trace và đường dẫn file trên server` | 094 | Chuẩn chung | Medium / Trung bình | Không | [BUG-81](issues/BUG-81.md) |
+| BUG-81 | `[API] [BUG-81] [FR-08, FR-18] Body lớn hơn giới hạn gửi tới POST /api/checkout hoặc PUT /api/admin/orders/:id/status nhận 413 kèm trang HTML chứa stack trace và đường dẫn file trên server` | 094 | Chuẩn chung | Medium / Trung bình | Không | [BUG-81](issues/BUG-81.md) |
 | BUG-82 | `[API] [BUG-82] [FR-08] Token của tài khoản đã bị Admin xóa vẫn dùng được: POST /api/checkout tạo đơn cho tài khoản không còn tồn tại` | 096 | Chuẩn chung (K-17) | Major / Cao | **Có** (TC-CHECKOUT-096, `SV-02`) | [BUG-82](issues/BUG-82.md) |
 | BUG-83 | `[API] [BUG-83] [FR-11] GET /api/orders/:id trả đơn hàng của người khác khi không gửi token hoặc dùng token của tài khoản khác` | 098 | Tài liệu (`SPEC` L112, `SRS` L166, L279) | Critical / Cao | **Có** (TC-CHECKOUT-098, `SV-04`) | [BUG-83](issues/BUG-83.md) |
 
@@ -119,3 +119,68 @@ Không soạn issue mới cho các hiện tượng trên.
 | 10 | Response có header `X-Powered-By` | 082, 099 (SV) | C-13 | Tắt header này |
 | 11 | Ba request đồng thời đều nhận `200` thay vì 1 thành công, 2 bị từ chối | 095 (SV) | K-03, K-10 | Như mục 4; nguyên nhân là #4 |
 | 12 | Token của tài khoản đã xóa nhận `200`, không thuộc `{401, 403}` | 096 (SV) | K-17, C-03 | Xem BUG-82 |
+
+---
+
+# Danh sách bug của API-3 `PUT /api/admin/orders/:id/status`
+
+| Mục | Nội dung |
+| --- | --- |
+| Nguồn | Lần chạy chính thức ngày 08/12/2026 (`reports/api3_tong_hop.md`; collection ở commit `3a0e343`, kết quả ở commit `7f447f4`): 107 test, 29 Failed. Bảng nhóm hiện tượng H1–H8 và bảng 20 lần lặp của TC-STATUS-103: `reports/api3_phan_tich.md` (viết tay từ lần chạy này) |
+| SUT | `d1nhnguyen/eshop-sut`, commit `85af3ba` |
+| Đối chiếu trùng | `gh issue list -R d1nhnguyen/eshop-sut --state all --limit 300` ngày 08/12/2026: 119 issue (số BUG cao nhất trên GitHub là BUG-73). Đã đọc thân và bình luận của #30, #31, #118, và tìm từ khóa trong tiêu đề, thân, bình luận của cả 119 issue. Đã đối chiếu thêm với các nháp BUG-74 → BUG-83 của API-1 và API-2 (chưa tạo issue) |
+| Quy tắc | Chỉ assertion `[TL]` hoặc `[CC]` fail mới thành bug; assertion `[SL]` fail là đề xuất cải thiện (mục 3). Hiện tượng đã có issue hoặc đã có nháp thì chỉ ghi tham chiếu, và bổ sung test vào nháp (mục 2) |
+| Trạng thái | Nháp. Chưa tạo issue và chưa bình luận trên GitHub |
+
+Từ khóa không có kết quả nào: `phân quyền`, `race`, `lost update`, `forbidden`, `text/html`, `stack`, `destructure`, `syntaxerror`. Các từ sau có kết quả nhưng không trùng bug mới:
+
+- `role`: #116, #117, #118 nhắc tới trường `role` trong dữ liệu người dùng; #108 nói về thuộc tính `role="alert"` của giao diện.
+- `quyền admin`: #117, SQL injection lộ mật khẩu admin.
+- `admin/orders`, `orders/:id/status`: chỉ #30.
+- `403`, `401`, `405`, `413`: thuộc chức năng khác (đăng nhập, sản phẩm, mã giảm giá, giao diện, hiệu năng).
+
+Kết quả gần nhất:
+
+- #118: API sản phẩm không cần token. Cùng loại lỗi kiểm soát truy cập với BUG-84 nhưng khác endpoint và khác cơ chế.
+- #119: hiệu năng, khớp từ `đồng thời` nhưng không liên quan tới trạng thái đơn.
+- #30, #31: chuyển trạng thái đơn (mục 2).
+
+## 1. Bug mới
+
+| Mã | Tiêu đề issue | Test phát hiện | Mức căn cứ | Mức nghiêm trọng | Test của sinh viên? | Nháp |
+| --- | --- | --- | --- | --- | --- | --- |
+| BUG-84 | `[API] [BUG-84] [SEC-03] Token của tài khoản role user gọi được PUT /api/admin/orders/:id/status và đổi được trạng thái đơn hàng của bất kỳ ai` | 065, 086; hệ quả: 072, 073 | Tài liệu (`SRS` L176–179, L280; `SPEC` L173) | Critical / Cao | Không | [BUG-84](issues/BUG-84.md) |
+| BUG-85 | `[API] [BUG-85] [FR-10] Hai yêu cầu đổi trạng thái gửi đồng thời cho cùng một đơn confirmed (sang shipping và sang canceled) đều nhận 200; gửi lần lượt thì yêu cầu thứ hai bị từ chối` | 103 (13/20 lần lặp) | Tài liệu (`SRS` L145–162, L236) | Major / Cao | **Có** (TC-STATUS-103, `SV-01`) | [BUG-85](issues/BUG-85.md) |
+
+Ghi chú:
+
+- **072 và 073 không tách bug.** Hai test dùng token `role: user` như 065, 086. Với đơn không tồn tại, 072 nhận `404`; với `status` sai, 073 nhận `400`. Admin nhận đúng các mã này, nên chúng là hệ quả của việc API không kiểm tra `role`. Nháp BUG-84 ghi cả hai test ở mục "Test phát hiện".
+- **BUG-84: chữ ký token vẫn được kiểm.** Mọi token giả mạo có `role: admin` đều bị từ chối (031, 066–069). Chỉ `role` trong token hợp lệ là không được kiểm. Khi tái hiện bằng curl còn thấy `GET /api/admin/orders` trả `200` kèm danh sách đơn của mọi tài khoản cho token `role: user`. HW06 không có test cho endpoint này, nên nháp chỉ ghi đây là quan sát.
+- **BUG-85 chỉ xuất hiện khi gửi đồng thời.** Gửi lần lượt trong cùng lần chạy (G2), SUT từ chối request thứ hai theo cả hai thứ tự: 046 `shipping → canceled` nhận `400`, 053 `canceled → shipping` nhận `400`. Hai lần tái hiện bằng curl (mỗi lần 10 vòng) cho 20/20 vòng cả hai cùng `200`. Trạng thái cuối khác nhau giữa các vòng (`shipping` 15 lần, `canceled` 5 lần). Khi đơn kết thúc ở `shipping` sau khi request `canceled` đã nhận `200`, kết quả sai với mọi cách đọc `SRS` L161 (Remarks của 103 yêu cầu nêu cách đọc này).
+- Trong các test 103–107 của sinh viên, chỉ 103 Failed. 104, 105, 106, 107 Passed.
+
+## 2. Bug đã có issue hoặc đã có nháp
+
+| Issue / nháp | Tiêu đề (rút gọn) | Test của HW06 gặp lại | Điểm mới từ tầng API có thể bình luận thêm |
+| --- | --- | --- | --- |
+| #30 `[BUG-30]` | Đơn đã hủy chuyển được sang "Đã giao" | H3: 054, 062 (`[TL]` "không đổi được trạng thái" nhận `200`; `[TL]` đọc lại thấy `delivered`) | Tái hiện qua API bằng token admin, không cần Web Admin. Ở 062, từ `canceled` lần lượt thử bốn trạng thái còn lại: `pending`, `confirmed`, `shipping` đều bị từ chối đúng, chỉ `delivered` được nhận. Như vậy lỗi chỉ nằm ở một cạnh `canceled → delivered` |
+| #31 `[BUG-31]` | User hủy được đơn đang giao | Không test nào của API-3 gặp lại | API-3 là API của admin; #31 thuộc API hủy của user. Ghi để đối chiếu trùng |
+| BUG-79 (nháp API-2) | Token sai định dạng, sai chữ ký hoặc giả mạo nhận `403` thay vì `401` | H1: 026, 028, 030, 031, 033, 034, 066, 067, 068, 069 | Cùng `403 {"error":"Forbidden"}` ở API Admin; không token nào đổi được trạng thái đơn. Đã bổ sung test vào nháp và đổi tiêu đề thành `[SEC-02]`, nêu cả hai API |
+| BUG-75 (nháp API-1) | Body JSON hỏng nhận trang HTML có stack trace | H4: 088, 091, 092, 093; API-2: 087 | Xảy ra ở cả ba API: JSON thiếu `}`, chuỗi JSON, số, `null` đều nhận `400` HTML `SyntaxError` có stack trace tới `node_modules/body-parser`. Đã bổ sung test vào nháp và đổi tiêu đề thành `[FR-02, FR-08, FR-18]` |
+| BUG-76 (nháp API-1) | `Content-Type` không phải JSON làm server trả `500` có stack trace | H5: 094, 095, 096; API-2: 089, 090 | `500` HTML `TypeError: Cannot destructure property 'status' of 'req.body'` tại `server.js:526`. Đơn vẫn `pending`. Đã bổ sung test vào nháp và đổi tiêu đề thành `[FR-02, FR-08, FR-18]` |
+| BUG-77 (nháp API-1) | Sai method hoặc đường dẫn nhận trang HTML "Cannot …" | H6: 007, 097, 098, 099; API-2: 091, 092 | `PATCH`, `POST`, `GET` tới `/api/admin/orders/:id/status`, và `PUT` với `:id` rỗng, nhận `404` HTML "Cannot …". Đã bổ sung test vào nháp và đổi tiêu đề thành `[FR-02, FR-08, FR-18]` |
+| BUG-81 (nháp API-2) | Body vượt giới hạn nhận `413` kèm trang HTML có stack trace | H7: 102 | Cùng `413` HTML `PayloadTooLargeError` ở API Admin; đơn vẫn `pending`. Đã bổ sung test vào nháp và đổi tiêu đề thành `[FR-08, FR-18]` |
+
+Không soạn issue mới cho các hiện tượng trên.
+
+## 3. Đề xuất cải thiện (assertion `[SL]` fail, không tính là bug)
+
+| # | Hiện tượng | Test | Quyết định oracle | Đề xuất |
+| --- | --- | --- | --- | --- |
+| 1 | Đơn không tồn tại kèm `status` sai (`"approved"`) nhận `404` thay vì `400` | 074 | S-12 | Kiểm body trước khi tra cứu đơn |
+| 2 | Giá trị `status` được chép nguyên vào thông báo lỗi: `"Invalid state transition from pending to <script>alert(1)</script>"` | 078 | S-10 | Không lặp lại input của client trong thông báo lỗi, hoặc chỉ nêu danh sách giá trị hợp lệ. Response là JSON nên không chạy được script ở API; rủi ro chỉ có khi giao diện hiển thị thông báo bằng HTML |
+| 3 | Response có header `X-Powered-By: Express` | 081 | C-13 | Tắt header này |
+| 4 | Sai `Content-Type` không trả `{400, 415}` | 094, 095, 096 | C-05 | Trả `415` hoặc `400` (phần `500` là BUG-76) |
+| 5 | Sai HTTP method trả `404` thay vì `405` | 097, 098, 099 | C-06 | Trả `405` kèm header `Allow` (phần body HTML là BUG-77) |
+| 6 | Chuyển `canceled → delivered` nhận `200` thay vì `400` | 054, 062 | S-06 | Xem #30 |
+| 7 | Token `role: user` gửi tới đơn của người khác nhận `{"message":"Order status updated"}`, khác body khi gửi tới đơn không tồn tại | 072 | S-12, C-10 | Xem BUG-84: khi đã kiểm `role`, cả hai trường hợp phải nhận cùng một response `403` |

@@ -1,10 +1,10 @@
-# [API] [BUG-81] [FR-08] Body lớn hơn giới hạn gửi tới POST /api/checkout nhận 413 kèm trang HTML chứa stack trace và đường dẫn file trên server
+# [API] [BUG-81] [FR-08, FR-18] Body lớn hơn giới hạn gửi tới POST /api/checkout hoặc PUT /api/admin/orders/:id/status nhận 413 kèm trang HTML chứa stack trace và đường dẫn file trên server
 
 **Nhãn:** `bug`, `HW06` · **Trạng thái:** nháp, chưa tạo issue
 
-**Người báo:** 23120031 · **Ngày:** 2026-12-08 · **Thành phần:** Backend – xử lý lỗi khi đọc body của `POST /api/checkout` · **Mức độ / Ưu tiên:** Medium / Trung bình · **Tái hiện được:** Luôn luôn
+**Người báo:** 23120031 · **Ngày:** 2026-12-08 · **Thành phần:** Backend – xử lý lỗi khi đọc body, chung cho mọi API (quan sát ở `POST /api/checkout`, `PUT /api/admin/orders/:id/status`) · **Mức độ / Ưu tiên:** Medium / Trung bình · **Tái hiện được:** Luôn luôn
 
-**Loại:** Lộ thông tin trong thông báo lỗi · **Yêu cầu liên quan:** FR-08; OWASP API8:2023
+**Loại:** Lộ thông tin trong thông báo lỗi · **Yêu cầu liên quan:** FR-08, FR-18; OWASP API8:2023
 
 ## Môi trường
 
@@ -55,6 +55,10 @@ Căn cứ: tài liệu của SUT không nói gì về kích thước body hay đ
 
 Mã `413` là hợp lý và không có đơn nào được tạo. Lỗi nằm ở body: trang HTML lộ tên thư viện, số dòng và đường dẫn cài đặt backend trên máy.
 
+### Cùng hiện tượng ở `PUT /api/admin/orders/:id/status`
+
+TC-STATUS-102 (lần chạy chính thức ngày 08/12/2026) gửi bằng token admin body `{"status": "confirmed", "pad": "AAA…"}` khoảng 200 kB tới một đơn `pending`. Response là `413`, `Content-Type: text/html; charset=utf-8`, trang HTML `PayloadTooLargeError: request entity too large`, kèm stack trace tới `node_modules/raw-body/index.js:163:17`, giống response của checkout ở trên. Đơn vẫn `pending`.
+
 ## Mức độ nghiêm trọng
 
 **Medium / Trung bình.** Không cần quyền gì đặc biệt (chỉ cần một token thường) để làm lộ cấu trúc thư mục và thư viện của server, thông tin có ích cho kẻ tấn công.
@@ -65,9 +69,10 @@ Hiện tượng cùng dạng với BUG-75 (body JSON hỏng gửi tới `POST /a
 
 ## Test phát hiện
 
-TC-CHECKOUT-094 (G4). Assertion fail: `[CC]` mã không phải `500` và không lộ stack trace (fail ở vế stack trace); `[CC]` của assertion "kết quả thuộc đúng một trong hai trường hợp" (bị từ chối nhưng body lỗi không khớp schema `Error`).
+API-2: TC-CHECKOUT-094 (G4). API-3: TC-STATUS-102 (G4), cùng hai assertion. Assertion fail: `[CC]` mã không phải `500` và không lộ stack trace (fail ở vế stack trace); `[CC]` của assertion "kết quả thuộc đúng một trong hai trường hợp" (bị từ chối nhưng body lỗi không khớp schema `Error`).
 
 ## Bằng chứng
 
 - Kết quả chạy chính thức ngày 08/12/2026: [`reports/api2_tong_hop.md`](https://github.com/d1nhnguyen/HW06_23120031/blob/main/reports/api2_tong_hop.md), mục TC-CHECKOUT-094; báo cáo Newman `reports/api2_g4.html`.
+- Kết quả chạy chính thức API-3 ngày 08/12/2026: [`reports/api3_tong_hop.md`](https://github.com/d1nhnguyen/HW06_23120031/blob/main/reports/api3_tong_hop.md), mục TC-STATUS-102, nhóm H7 trong [`reports/api3_phan_tich.md`](https://github.com/d1nhnguyen/HW06_23120031/blob/main/reports/api3_phan_tich.md); báo cáo Newman `reports/api3_g4.html`.
 - Output ở mục "Kết quả thực tế" là của lần tái hiện bằng curl ngày 08/12/2026; đường dẫn thư mục cài SUT trên máy được viết gọn thành `<SUT>`.

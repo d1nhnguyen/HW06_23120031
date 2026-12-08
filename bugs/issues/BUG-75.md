@@ -1,10 +1,10 @@
-# [API] [BUG-75] [FR-02] Body JSON hỏng gửi tới POST /api/login nhận trang HTML chứa stack trace và đường dẫn file trên server
+# [API] [BUG-75] [FR-02, FR-08, FR-18] Body JSON hỏng gửi tới backend (POST /api/login, POST /api/checkout, PUT /api/admin/orders/:id/status) nhận trang HTML chứa stack trace và đường dẫn file trên server
 
 **Nhãn:** `bug`, `HW06` · **Trạng thái:** nháp, chưa tạo issue
 
-**Người báo:** 23120031 · **Ngày:** 2026-12-07 · **Thành phần:** Backend – xử lý lỗi phân tích body (quan sát ở `POST /api/login`) · **Mức độ / Ưu tiên:** Medium / Trung bình · **Tái hiện được:** Luôn luôn
+**Người báo:** 23120031 · **Ngày:** 2026-12-07 · **Thành phần:** Backend – xử lý lỗi phân tích body JSON, chung cho mọi API (quan sát ở `POST /api/login`, `POST /api/checkout`, `PUT /api/admin/orders/:id/status`) · **Mức độ / Ưu tiên:** Medium / Trung bình · **Tái hiện được:** Luôn luôn
 
-**Loại:** Lỗi bảo mật (lộ thông tin trong thông báo lỗi) · **Yêu cầu liên quan:** FR-02; OWASP API8:2023
+**Loại:** Lỗi bảo mật (lộ thông tin trong thông báo lỗi) · **Yêu cầu liên quan:** FR-02, FR-08, FR-18; OWASP API8:2023
 
 ## Môi trường
 
@@ -48,15 +48,30 @@ Mã `400` đúng, nhưng body là trang HTML in nguyên stack trace:
 
 Với body `null`: `SyntaxError: Unexpected token 'n', "null" is not valid JSON`, cùng dạng stack trace. Response lộ đường dẫn tuyệt đối của thư mục cài backend, tên và cấu trúc thư viện (`body-parser`, `raw-body`), và cho biết server chạy Node.js. Cùng kết quả với JSON có dấu phẩy thừa (`{"email": "...", "password": "...",}`) và body là một chuỗi JSON (`"abc@example.com"`).
 
+### Cùng hiện tượng ở các API khác
+
+Kết quả chạy chính thức ngày 08/12/2026 cho thấy đây là hành vi chung của backend, không riêng `/api/login`:
+
+| API | Test | Body gửi | Response |
+| --- | --- | --- | --- |
+| `POST /api/checkout` | TC-CHECKOUT-087 | JSON thiếu `}` cuối | `400`, `text/html`, `SyntaxError: Expected ',' or '}' after property value in JSON at position 67` kèm stack trace |
+| `PUT /api/admin/orders/:id/status` | TC-STATUS-088 | `{"status": "confirmed"` (thiếu `}`) | `400`, `text/html`, `SyntaxError: Expected ',' or '}' after property value in JSON at position 22`, stack trace tới `node_modules/body-parser/lib/types/json.js:72:19` |
+| `PUT /api/admin/orders/:id/status` | TC-STATUS-091 | `"confirmed"` (chuỗi JSON) | `400`, `text/html`, `SyntaxError: Unexpected token '"', ""confirmed"" is not valid JSON`, stack trace qua `createStrictSyntaxError` (`json.js:109:10`) |
+| `PUT /api/admin/orders/:id/status` | TC-STATUS-092 | `1` | `400`, `text/html`, `SyntaxError: Unexpected token '1', "1" is not valid JSON`, cùng dạng stack trace |
+| `PUT /api/admin/orders/:id/status` | TC-STATUS-093 | `null` | `400`, `text/html`, `SyntaxError: Unexpected token 'n', "null" is not valid JSON`, cùng dạng stack trace |
+
+Ở cả bốn test API-3, đơn hàng vẫn `pending` sau request; ở 087, không có đơn mới. Chỉ body lỗi sai.
+
 ## Mức độ nghiêm trọng
 
 **Medium / Trung bình.** Không vượt được xác thực, nhưng người chưa đăng nhập lấy được thông tin nội bộ của server chỉ bằng một request sai cú pháp; client chờ JSON thì nhận HTML.
 
 ## Test phát hiện
 
-TC-LOGIN-097, 098, 101, 103 (G4). Assertion fail: `[CC]` body khớp schema `Error`; `[CC]` `Content-Type` của response là `application/json`; `[CC]` body không chứa `node_modules`, `.js:` hay dòng bắt đầu bằng `at `.
+API-1: TC-LOGIN-097, 098, 101, 103 (G4). API-2: TC-CHECKOUT-087 (G4). API-3: TC-STATUS-088, 091, 092, 093 (G4). Assertion fail: `[CC]` body khớp schema `Error`; `[CC]` `Content-Type` của response là `application/json`; `[CC]` body không chứa `node_modules`, `.js:` hay dòng bắt đầu bằng `at `.
 
 ## Bằng chứng
 
 - Kết quả chạy chính thức ngày 07/12/2026: [`reports/api1_tong_hop.md`](https://github.com/d1nhnguyen/HW06_23120031/blob/main/reports/api1_tong_hop.md), mục của các test nêu trên; báo cáo Newman của folder tương ứng trong `reports/`.
+- Kết quả chạy chính thức API-2 và API-3 ngày 08/12/2026: [`reports/api2_tong_hop.md`](https://github.com/d1nhnguyen/HW06_23120031/blob/main/reports/api2_tong_hop.md), mục TC-CHECKOUT-087; [`reports/api3_tong_hop.md`](https://github.com/d1nhnguyen/HW06_23120031/blob/main/reports/api3_tong_hop.md), mục của các test nêu trên, nhóm H4 trong [`reports/api3_phan_tich.md`](https://github.com/d1nhnguyen/HW06_23120031/blob/main/reports/api3_phan_tich.md).
 - Output ở mục "Kết quả thực tế" là của lần tái hiện bằng curl ngày 07/12/2026; đường dẫn thư mục cài SUT trên máy được viết gọn thành `<SUT>`.

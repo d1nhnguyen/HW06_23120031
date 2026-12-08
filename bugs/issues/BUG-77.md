@@ -1,10 +1,10 @@
-# [API] [BUG-77] [FR-02] Gọi /api/login bằng GET hoặc PUT nhận trang HTML "Cannot GET /api/login" thay vì body lỗi JSON
+# [API] [BUG-77] [FR-02, FR-08, FR-18] Gọi API bằng sai method hoặc sai đường dẫn nhận trang HTML "Cannot <METHOD> <đường dẫn>" thay vì body lỗi JSON (/api/login, /api/checkout, /api/admin/orders/:id/status)
 
 **Nhãn:** `bug`, `HW06` · **Trạng thái:** nháp, chưa tạo issue
 
-**Người báo:** 23120031 · **Ngày:** 2026-12-07 · **Thành phần:** Backend – định tuyến của backend (quan sát ở `/api/login`) · **Mức độ / Ưu tiên:** Minor / Thấp · **Tái hiện được:** Luôn luôn
+**Người báo:** 23120031 · **Ngày:** 2026-12-07 · **Thành phần:** Backend – định tuyến, xử lý route không tồn tại (quan sát ở `/api/login`, `/api/checkout`, `/api/admin/orders/:id/status`) · **Mức độ / Ưu tiên:** Minor / Thấp · **Tái hiện được:** Luôn luôn
 
-**Loại:** Lỗi xử lý lỗi (định dạng response) · **Yêu cầu liên quan:** FR-02
+**Loại:** Lỗi xử lý lỗi (định dạng response) · **Yêu cầu liên quan:** FR-02, FR-08, FR-18
 
 ## Môi trường
 
@@ -48,15 +48,28 @@ Căn cứ: `api_specification.md` L24 ghi đăng nhập là `POST /api/login`; t
 
 Với `PUT`: `Cannot PUT /api/login`, cùng mã và cùng `Content-Type`. Không có token nào được cấp; không có stack trace.
 
+### Cùng hiện tượng ở các API khác
+
+Kết quả chạy chính thức ngày 08/12/2026, mọi response dưới đây đều là `404`, `Content-Type: text/html; charset=utf-8`, body `<pre>Cannot <METHOD> <đường dẫn></pre>`, không có stack trace:
+
+| API | Test | Request | Body nhận được |
+| --- | --- | --- | --- |
+| `/api/checkout` | TC-CHECKOUT-091, 092 | `PUT`, `GET` | `Cannot PUT /api/checkout`, `Cannot GET /api/checkout` |
+| `/api/admin/orders/:id/status` | TC-STATUS-097, 098, 099 | `PATCH`, `POST`, `GET` | `Cannot PATCH /api/admin/orders/99/status`, `Cannot POST /api/admin/orders/100/status`, `Cannot GET /api/admin/orders/101/status` |
+| `/api/admin/orders/:id/status` | TC-STATUS-007 | `PUT` với `:id` rỗng | `Cannot PUT /api/admin/orders//status` |
+
+Không có đơn nào được tạo hay đổi trạng thái.
+
 ## Mức độ nghiêm trọng
 
 **Minor / Thấp.** Chỉ là định dạng response lỗi không nhất quán: client phân giải JSON sẽ gặp lỗi khi nhận HTML.
 
 ## Test phát hiện
 
-TC-LOGIN-109, 110 (G4). Assertion fail: `[CC]` body khớp schema `Error`; `[CC]` `Content-Type` của response là `application/json`.
+API-1: TC-LOGIN-109, 110 (G4). API-2: TC-CHECKOUT-091, 092 (G4). API-3: TC-STATUS-097, 098, 099 (G4) và 007 (G1; chỉ fail `[CC]` body là JSON object có `message` hoặc `error`). Assertion fail: `[CC]` body khớp schema `Error`; `[CC]` `Content-Type` của response là `application/json`.
 
 ## Bằng chứng
 
 - Kết quả chạy chính thức ngày 07/12/2026: [`reports/api1_tong_hop.md`](https://github.com/d1nhnguyen/HW06_23120031/blob/main/reports/api1_tong_hop.md), mục của các test nêu trên; báo cáo Newman của folder tương ứng trong `reports/`.
+- Kết quả chạy chính thức API-2 và API-3 ngày 08/12/2026: [`reports/api2_tong_hop.md`](https://github.com/d1nhnguyen/HW06_23120031/blob/main/reports/api2_tong_hop.md), mục TC-CHECKOUT-091, 092; [`reports/api3_tong_hop.md`](https://github.com/d1nhnguyen/HW06_23120031/blob/main/reports/api3_tong_hop.md), mục của các test nêu trên, nhóm H6 trong [`reports/api3_phan_tich.md`](https://github.com/d1nhnguyen/HW06_23120031/blob/main/reports/api3_phan_tich.md).
 - Output ở mục "Kết quả thực tế" là của lần tái hiện bằng curl ngày 07/12/2026; đường dẫn thư mục cài SUT trên máy được viết gọn thành `<SUT>`.

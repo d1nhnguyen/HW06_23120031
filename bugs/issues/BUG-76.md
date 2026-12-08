@@ -1,10 +1,10 @@
-# [API] [BUG-76] [FR-02] POST /api/login trả 500 kèm stack trace khi Content-Type không phải application/json hoặc không có Content-Type
+# [API] [BUG-76] [FR-02, FR-08, FR-18] Backend trả 500 kèm stack trace khi Content-Type không phải application/json hoặc không có Content-Type (POST /api/login, POST /api/checkout, PUT /api/admin/orders/:id/status)
 
 **Nhãn:** `bug`, `HW06` · **Trạng thái:** nháp, chưa tạo issue
 
-**Người báo:** 23120031 · **Ngày:** 2026-12-07 · **Thành phần:** Backend – `POST /api/login` · **Mức độ / Ưu tiên:** Major / Cao · **Tái hiện được:** Luôn luôn
+**Người báo:** 23120031 · **Ngày:** 2026-12-07 · **Thành phần:** Backend – các handler đọc `req.body` (quan sát ở `POST /api/login`, `POST /api/checkout`, `PUT /api/admin/orders/:id/status`) · **Mức độ / Ưu tiên:** Major / Cao · **Tái hiện được:** Luôn luôn
 
-**Loại:** Lỗi lập trình (lỗi không được xử lý), lộ thông tin · **Yêu cầu liên quan:** FR-02; OWASP API8:2023
+**Loại:** Lỗi lập trình (lỗi không được xử lý), lộ thông tin · **Yêu cầu liên quan:** FR-02, FR-08, FR-18; OWASP API8:2023
 
 ## Môi trường
 
@@ -49,15 +49,27 @@ Cả hai request:
 
 Cùng kết quả với `Content-Type: application/x-www-form-urlencoded` và body `email=...&password=...`. Response lộ tên file và số dòng của mã nguồn backend (`server.js:33`) cùng đường dẫn cài đặt.
 
+### Cùng hiện tượng ở các API khác
+
+Kết quả chạy chính thức ngày 08/12/2026 cho thấy cùng lỗi ở mọi handler đã kiểm, chỉ khác tên trường và số dòng trong stack trace:
+
+| API | Test | `Content-Type` | Response |
+| --- | --- | --- | --- |
+| `POST /api/checkout` | TC-CHECKOUT-089, 090 | `text/plain`; `application/x-www-form-urlencoded` | `500`, `text/html`, `TypeError: Cannot destructure property 'total_amount' of 'req.body' as it is undefined.` tại `server.js:299` |
+| `PUT /api/admin/orders/:id/status` | TC-STATUS-094, 095, 096 | `text/plain`; `application/x-www-form-urlencoded` (body `status=confirmed`); không có `Content-Type` | `500`, `text/html`, `TypeError: Cannot destructure property 'status' of 'req.body' as it is undefined.` tại `server.js:526:11` |
+
+Sau các request này, giỏ của người dùng còn nguyên và không có đơn mới (089, 090); đơn hàng vẫn `pending` (094, 095, 096). Ở 096, log Newman xác nhận request thực gửi đi không có header `Content-Type`.
+
 ## Mức độ nghiêm trọng
 
 **Major / Cao.** Một request không cần đăng nhập làm handler đăng nhập ném lỗi chưa xử lý và trả `500`; kèm theo là stack trace chỉ tới dòng mã cụ thể. Qua các lần chạy test, backend không dừng sau lỗi này (các request sau vẫn được phục vụ).
 
 ## Test phát hiện
 
-TC-LOGIN-105, 106, 107 (G4). Assertion fail: `[CC]` mã không phải `500` và body không chứa `node_modules`, `.js:`, dòng `at `; `[CC]` response là JSON. TC-LOGIN-107 có assertion `[SETUP]` xác nhận request thực gửi đi không có header `Content-Type`.
+API-1: TC-LOGIN-105, 106, 107 (G4). API-2: TC-CHECKOUT-089, 090 (G4). API-3: TC-STATUS-094, 095, 096 (G4); ba test này fail thêm `[CC]` "kết quả thuộc đúng một trong hai trường hợp" vì body lỗi không phải JSON. Assertion fail: `[CC]` mã không phải `500` và body không chứa `node_modules`, `.js:`, dòng `at `; `[CC]` response là JSON. TC-LOGIN-107 có assertion `[SETUP]` xác nhận request thực gửi đi không có header `Content-Type`.
 
 ## Bằng chứng
 
 - Kết quả chạy chính thức ngày 07/12/2026: [`reports/api1_tong_hop.md`](https://github.com/d1nhnguyen/HW06_23120031/blob/main/reports/api1_tong_hop.md), mục của các test nêu trên; báo cáo Newman của folder tương ứng trong `reports/`.
+- Kết quả chạy chính thức API-2 và API-3 ngày 08/12/2026: [`reports/api2_tong_hop.md`](https://github.com/d1nhnguyen/HW06_23120031/blob/main/reports/api2_tong_hop.md), mục TC-CHECKOUT-089, 090; [`reports/api3_tong_hop.md`](https://github.com/d1nhnguyen/HW06_23120031/blob/main/reports/api3_tong_hop.md), mục của các test nêu trên, nhóm H5 trong [`reports/api3_phan_tich.md`](https://github.com/d1nhnguyen/HW06_23120031/blob/main/reports/api3_phan_tich.md).
 - Output ở mục "Kết quả thực tế" là của lần tái hiện bằng curl ngày 07/12/2026; đường dẫn thư mục cài SUT trên máy được viết gọn thành `<SUT>`.
