@@ -214,7 +214,7 @@ Sinh sau khi sinh viên duyệt bảng ở bước 1 với các quyết định:
 
 ### Ghi chú thiết kế
 
-- Test có trạng thái xuất phát `delivered` dài nhất: 13 bước cho các ô, 21 bước cho K5.
+- Test có trạng thái xuất phát `delivered` dài nhất: 15 bước cho các ô, 21 bước cho K5.
 - Nếu một phép chuyển hợp lệ của SUT sai, các test cần đi qua nó sẽ Blocked; lỗi được báo ở ô hợp lệ tương ứng (TC-STATUS-G1-01, G2-02, G2-04) và ở K1.
 - Không test nào phụ thuộc thời gian.
 
