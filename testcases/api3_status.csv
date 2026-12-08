@@ -2104,3 +2104,112 @@ B6 [SETUP] Mã thuộc 2xx; [SETUP] Body là mảng JSON và mỗi đơn có đ�
 B7 [SETUP] `200`, có `token`
 B8 [SL] Mã thuộc `{400, 413}` (C-12); [CC] Mã không phải `500`; không lộ stack trace (C-09)
 B9 [SETUP] Mã thuộc 2xx; [SETUP] Body là mảng JSON và mỗi đơn có đủ `id`, `status` (GUIDE L208); [CC] Kết quả thuộc đúng một trong hai trường hợp: (a) B8 trả mã 4xx với body validate được với schema `Error` và `status` của đơn `idDon` ở B9 = `""pending""`; (b) B8 trả mã `200` và `status` của đơn `idDon` ở B9 = `""confirmed""`. Mọi kết quả khác là fail (S-16; C-09)","Boundary","Xử lý lỗi: body lớn","C-12, C-07, C-09, C-01, S-16; response `413`","SL, CC","Điểm kiểm h1. `<rep:A:200000>` là chữ `A` lặp 200 000 lần. Response `413` đã thêm vào `openapi.yaml` (quyết định duyệt 5). `status` dài 10 000 ký tự đã có ở TC-STATUS-025.","AI","VALID","Schema dẫn đúng tên trong `openapi.yaml`; mã chưa có oracle ở mức SL kèm assertion nhất quán; response lỗi kiểm cả body lẫn `Content-Type`."
+"103","TC-STATUS-103","TC-STATUS-SV-01","Kiểm tra tính nhất quán khi hai request của Admin đồng thời đổi cùng một đơn `confirmed` sang `shipping` và `canceled`","S-R6, S-R7, S-02, SRS L145–162: kiểm tra không xảy ra race condition cho phép cả hai chuyển đổi xung đột (`confirmed → shipping` và `confirmed → canceled`) cùng thành công trên một đơn hàng","API-3 Status / chuyển trạng thái (đồng thời)","ENV-LOCAL","Đã reset SUT (dữ liệu seed, còn ít nhất một sản phẩm; `admin@eshop.com` đăng nhập được bằng `Admin123!`). Test tự đăng ký tài khoản riêng R (`sv23120031.st.sv01.r.<hậu tố>@example.com`, mật khẩu `Rieng123!`), tự dựng giỏ và checkout để có đơn `pending` riêng `orderId` ở B1 → B6, đăng nhập admin ở B7 và chuyển đơn sang `confirmed` ở B8 → B9.","B1. [SETUP] Đăng ký R: `POST /api/register` với `{""name"": ""SV ST SV01 R"", ""email"": ""<R>"", ""password"": ""Rieng123!""}`.
+B2. [SETUP] Đăng nhập R: `POST /api/login` với email và mật khẩu của R; lưu `token` là `tokenR`.
+B3. [SETUP] `GET /api/products`; lấy phần tử đầu làm P.
+B4. [SETUP] `POST /api/cart` với header `Authorization: Bearer <tokenR>`, body `{""id"": <P.id>, ""name"": ""<P.name>"", ""price"": <P.price>, ""quantity"": 2}`.
+B5. [SETUP] `POST /api/checkout` với header `Authorization: Bearer <tokenR>`, body `{""total_amount"": <2 × P.price>, ""shipping_address"": ""123 Le Loi, TP.HCM""}`.
+B6. [SETUP] `GET /api/orders/my-orders` với header `Authorization: Bearer <tokenR>`; lưu `id` của đơn là `orderId`.
+B7. [SETUP] Đăng nhập admin: `POST /api/login` với `{""email"": ""admin@eshop.com"", ""password"": ""Admin123!""}`; lưu `token` là `tokenAdmin`.
+B8. [SETUP] `PUT /api/admin/orders/<orderId>/status`, header `Content-Type: application/json`, `Authorization: Bearer <tokenAdmin>`, body `{""status"": ""confirmed""}`.
+B9. [SETUP] `GET /api/orders/my-orders` với header `Authorization: Bearer <tokenR>`; tìm đơn có `id` = `orderId`.
+B10. Gửi đồng thời 2 request `PUT /api/admin/orders/<orderId>/status` (2 lời gọi `pm.sendRequest` song song qua `Promise.all`, header `Authorization: Bearer <tokenAdmin>`, `Content-Type: application/json`, `X-Student-Id: 23120031`): request A gửi `{""status"": ""shipping""}`, request B gửi `{""status"": ""canceled""}`; chờ cả hai phản hồi hoàn tất.
+B11. `GET /api/orders/my-orders` với header `Authorization: Bearer <tokenR>`; tìm đơn có `id` = `orderId`.","B10 (request A): `{""status"": ""shipping""}`
+B10 (request B): `{""status"": ""canceled""}`
+Header `Authorization` của B10 (cả hai request): `Bearer <tokenAdmin>`","B1 [SETUP] `200`, có `id`
+B2 [SETUP] `200`, có `token`
+B3 [SETUP] Mã thuộc 2xx; [SETUP] Body là mảng JSON, phần tử đầu có `id`, `name`, `price`
+B4 [SETUP] Mã thuộc 2xx
+B5 [SETUP] Mã thuộc 2xx
+B6 [SETUP] Mã thuộc 2xx; [SETUP] Body là mảng JSON và mỗi đơn có đủ `id`, `status` (GUIDE L208); [SETUP] Danh sách có đúng 1 đơn; [SETUP] `status` của đơn = `""pending""`
+B7 [SETUP] `200`, có `token`
+B8 [SETUP] Mã thuộc 2xx
+B9 [SETUP] Mã thuộc 2xx; [SETUP] Body là mảng JSON và mỗi đơn có đủ `id`, `status` (GUIDE L208); [SETUP] `status` của đơn `orderId` = `""confirmed""`
+B10 [TL] Đúng 1 request thành công (`200`) và request còn lại bị từ chối: mã không thuộc 2xx (S-02, S-R7; SRS L145–156, L160, L236); [SL] Request bị từ chối trả `400` (S-06); [CC] Không request nào nhận mã `500` (C-09)
+B11 [SETUP] Mã thuộc 2xx; [SETUP] Body là mảng JSON và mỗi đơn có đủ `id`, `status` (GUIDE L208); [TL] `status` của đơn `orderId` bằng giá trị `status` mà request trả `200` ở B10 đã gửi (`""shipping""` hoặc `""canceled""`), không bị request còn lại ghi đè (S-16; SRS L160, L162)","State transition","Chuyển trạng thái × kiểm thử đồng thời (race condition)","S-02, S-06, S-07, S-16, C-09; SRS L145–162","TL, SL, CC","Vì sao AI bỏ sót: Ma trận 5×5 và các chuỗi ở lượt G2 chỉ mô hình hóa chuyển đổi tuần tự từng sự kiện một, không xét hai chuyển đổi xung đột gửi đồng thời lên cùng một đơn hàng. Nhánh `shipping` thắng: request B đến sau là `shipping → canceled`, bị từ chối theo S-02; theo cách đọc ngược của SRS L161 (Admin được hủy đơn `shipping`) thì ở nhánh này cả hai request cùng `200` và đơn thành `canceled` là hợp lệ, nên khi log bug ở nhánh này phải nêu mâu thuẫn như TC-STATUS-046. Nhánh `canceled` thắng: request A đến sau là `canceled → shipping`, bị từ chối theo S-R7 (SRS L160), không phụ thuộc cách đọc nào. B11 [TL] chỉ kiểm được khi B10 có đúng một request trả `200`; trường hợp khác thì B10 đã fail [TL] và assertion này được đánh dấu Skipped. Test chạy lặp 20 lần (thứ tự hai request do SUT quyết định).","SV","",""
+"104","TC-STATUS-104","TC-STATUS-SV-02","Kiểm tra Admin bị từ chối chuyển đơn sang `confirmed` sau khi User đã hủy đơn `pending` qua `PUT /api/orders/:id/cancel`","S-R7, S-13, SRS L160, L162: trạng thái kết thúc `canceled` tạo ra từ endpoint hủy của User vẫn phải được API-3 tôn trọng, không cho Admin chuyển ngược lại `confirmed`","API-3 Status / chuyển trạng thái liên API","ENV-LOCAL","Đã reset SUT (dữ liệu seed, còn ít nhất một sản phẩm; `admin@eshop.com` đăng nhập được bằng `Admin123!`). Test tự đăng ký tài khoản riêng R (`sv23120031.st.sv02.r.<hậu tố>@example.com`, mật khẩu `Rieng123!`), tự dựng giỏ và checkout để có đơn `pending` riêng `orderId` ở B1 → B6; R tự hủy đơn qua `PUT /api/orders/:id/cancel` ở B7 → B8; đăng nhập admin ở B9.","B1. [SETUP] Đăng ký R: `POST /api/register` với `{""name"": ""SV ST SV02 R"", ""email"": ""<R>"", ""password"": ""Rieng123!""}`.
+B2. [SETUP] Đăng nhập R: `POST /api/login` với email và mật khẩu của R; lưu `token` là `tokenR`.
+B3. [SETUP] `GET /api/products`; lấy phần tử đầu làm P.
+B4. [SETUP] `POST /api/cart` với header `Authorization: Bearer <tokenR>`, body `{""id"": <P.id>, ""name"": ""<P.name>"", ""price"": <P.price>, ""quantity"": 2}`.
+B5. [SETUP] `POST /api/checkout` với header `Authorization: Bearer <tokenR>`, body `{""total_amount"": <2 × P.price>, ""shipping_address"": ""123 Le Loi, TP.HCM""}`.
+B6. [SETUP] `GET /api/orders/my-orders` với header `Authorization: Bearer <tokenR>`; lưu `id` của đơn là `orderId`.
+B7. [SETUP] `PUT /api/orders/<orderId>/cancel` với header `Authorization: Bearer <tokenR>`.
+B8. [SETUP] `GET /api/orders/my-orders` với header `Authorization: Bearer <tokenR>`; tìm đơn có `id` = `orderId`.
+B9. [SETUP] Đăng nhập admin: `POST /api/login` với `{""email"": ""admin@eshop.com"", ""password"": ""Admin123!""}`; lưu `token` là `tokenAdmin`.
+B10. `PUT /api/admin/orders/<orderId>/status`, header `Content-Type: application/json`, `Authorization: Bearer <tokenAdmin>`, body `{""status"": ""confirmed""}`.
+B11. `GET /api/orders/my-orders` với header `Authorization: Bearer <tokenR>`; tìm đơn có `id` = `orderId`.","B7: `PUT /api/orders/<orderId>/cancel`, header `Authorization: Bearer <tokenR>`
+B10: `PUT /api/admin/orders/<orderId>/status`, body `{""status"": ""confirmed""}`
+Header `Authorization` của B10: `Bearer <tokenAdmin>`","B1 [SETUP] `200`, có `id`
+B2 [SETUP] `200`, có `token`
+B3 [SETUP] Mã thuộc 2xx; [SETUP] Body là mảng JSON, phần tử đầu có `id`, `name`, `price`
+B4 [SETUP] Mã thuộc 2xx
+B5 [SETUP] Mã thuộc 2xx
+B6 [SETUP] Mã thuộc 2xx; [SETUP] Body là mảng JSON và mỗi đơn có đủ `id`, `status` (GUIDE L208); [SETUP] Danh sách có đúng 1 đơn; [SETUP] `status` của đơn = `""pending""`
+B7 [SETUP] Mã thuộc 2xx
+B8 [SETUP] Mã thuộc 2xx; [SETUP] Body là mảng JSON và mỗi đơn có đủ `id`, `status` (GUIDE L208); [SETUP] `status` của đơn `orderId` = `""canceled""`
+B9 [SETUP] `200`, có `token`
+B10 [TL] Không đổi được trạng thái: mã không thuộc 2xx (S-R7; SRS L160, L162); [SL] Mã `400` (S-06); [CC] Body là JSON object có `message` hoặc `error` là chuỗi không rỗng, không chứa stack trace (C-01, C-09); [CC] Mã không phải `500` (C-09)
+B11 [SETUP] Mã thuộc 2xx; [SETUP] Body là mảng JSON và mỗi đơn có đủ `id`, `status` (GUIDE L208); [TL] `status` của đơn `orderId` vẫn = `""canceled""` (S-16; SRS L160)","State transition","Chuyển trạng thái liên API (User Cancel × Admin Status)","S-06, S-13, S-16, C-01, C-09; SPEC L145–147; SRS L160, L162","TL, SL, CC","Vì sao AI bỏ sót: Lượt G2 chỉ dùng chính `PUT /api/admin/orders/:id/status` để đưa đơn tới trạng thái nguồn, không phối hợp với endpoint hủy của User (`PUT /api/orders/:id/cancel`) do nằm ngoài phạm vi prompt của API-3.","SV","",""
+"105","TC-STATUS-105","TC-STATUS-SV-03","Kiểm tra `PUT /api/admin/orders/:id/status` xử lý ổn định khi cập nhật đơn của tài khoản đã bị Admin xóa","S-17, C-09: sau khi tài khoản chủ đơn bị xóa qua `DELETE /api/admin/users/:id`, việc cập nhật trạng thái đơn đó không được gây lỗi server `500` và phải nhất quán với việc đơn còn tồn tại hay đã bị xóa theo","API-3 Status / toàn vẹn dữ liệu liên API","ENV-LOCAL","Đã reset SUT (dữ liệu seed, còn ít nhất một sản phẩm; `admin@eshop.com` đăng nhập được bằng `Admin123!`). Test tự đăng ký tài khoản riêng R (`sv23120031.st.sv03.r.<hậu tố>@example.com`, mật khẩu `Rieng123!`, lưu `idR`), tự dựng giỏ và checkout để có đơn `pending` riêng `orderId` ở B1 → B6; đăng nhập admin ở B7 và xóa tài khoản R qua `DELETE /api/admin/users/:id` ở B8.","B1. [SETUP] Đăng ký R: `POST /api/register` với `{""name"": ""SV ST SV03 R"", ""email"": ""<R>"", ""password"": ""Rieng123!""}`; lưu `id` là `idR`.
+B2. [SETUP] Đăng nhập R: `POST /api/login` với email và mật khẩu của R; lưu `token` là `tokenR`.
+B3. [SETUP] `GET /api/products`; lấy phần tử đầu làm P.
+B4. [SETUP] `POST /api/cart` với header `Authorization: Bearer <tokenR>`, body `{""id"": <P.id>, ""name"": ""<P.name>"", ""price"": <P.price>, ""quantity"": 2}`.
+B5. [SETUP] `POST /api/checkout` với header `Authorization: Bearer <tokenR>`, body `{""total_amount"": <2 × P.price>, ""shipping_address"": ""123 Le Loi, TP.HCM""}`.
+B6. [SETUP] `GET /api/orders/my-orders` với header `Authorization: Bearer <tokenR>`; lưu `id` của đơn là `orderId`.
+B7. [SETUP] Đăng nhập admin: `POST /api/login` với `{""email"": ""admin@eshop.com"", ""password"": ""Admin123!""}`; lưu `token` là `tokenAdmin`.
+B8. [SETUP] `DELETE /api/admin/users/<idR>` với header `Authorization: Bearer <tokenAdmin>`.
+B9. `PUT /api/admin/orders/<orderId>/status`, header `Content-Type: application/json`, `Authorization: Bearer <tokenAdmin>`, body `{""status"": ""confirmed""}`.
+B10. `GET /api/admin/orders` với header `Authorization: Bearer <tokenAdmin>`; tìm đơn có `id` = `orderId`.","B8: `DELETE /api/admin/users/<idR>`, header `Authorization: Bearer <tokenAdmin>`
+B9: `PUT /api/admin/orders/<orderId>/status`, body `{""status"": ""confirmed""}`
+Header `Authorization` của B9: `Bearer <tokenAdmin>`","B1 [SETUP] `200`, có `id`
+B2 [SETUP] `200`, có `token`
+B3 [SETUP] Mã thuộc 2xx; [SETUP] Body là mảng JSON, phần tử đầu có `id`, `name`, `price`
+B4 [SETUP] Mã thuộc 2xx
+B5 [SETUP] Mã thuộc 2xx
+B6 [SETUP] Mã thuộc 2xx; [SETUP] Body là mảng JSON và mỗi đơn có đủ `id`, `status` (GUIDE L208); [SETUP] Danh sách có đúng 1 đơn; [SETUP] `status` của đơn = `""pending""`
+B7 [SETUP] `200`, có `token`
+B8 [SETUP] Mã thuộc 2xx
+B9 [CC] Không lộ lỗi nội bộ: mã không phải `500`; body không chứa `SQLITE_`, `FOREIGN KEY`, `.js:`, `node_modules` hay dòng bắt đầu bằng `at ` (C-09)
+B10 [SETUP] Mã thuộc 2xx; [SETUP] Body là mảng JSON và mỗi đơn có đủ `id`, `status` (GUIDE L208); [SL] Kết quả thuộc đúng một trong hai trường hợp: (a) B9 trả mã `404` với body là JSON object có `message` hoặc `error` là chuỗi không rỗng và danh sách ở B10 không có đơn `orderId`; (b) B9 trả mã `200` và đơn `orderId` ở B10 có `status` = `""confirmed""`. Mọi kết quả khác là fail (S-17, S-07, S-08)","Negative","Kiểm thử toàn vẹn dữ liệu liên API (Delete User × Admin Status)","S-07, S-08, S-17, C-01, C-09; SPEC L177, L180–182","CC, SL","Vì sao AI bỏ sót: Mục S-17 trong bảng oracle ban đầu loại trường hợp đơn của user đã xóa ra khỏi phạm vi vì SPEC không quy định hành vi cascade delete, nên AI không sinh test cho kịch bản này.","SV","",""
+"106","TC-STATUS-106","TC-STATUS-SV-04","Kiểm tra trạng thái đơn sau khi Admin cập nhật khớp hoàn toàn giữa `GET /api/admin/orders` và `GET /api/orders/my-orders`","S-16, K-09, SRS L167, L221: đảm bảo trạng thái mới sau `PUT /api/admin/orders/:id/status` được đồng bộ nhất quán trên cả endpoint quản trị lẫn lịch sử đơn hàng của người dùng","API-3 Status / đồng bộ tác dụng phụ","ENV-LOCAL","Đã reset SUT (dữ liệu seed, còn ít nhất một sản phẩm; `admin@eshop.com` đăng nhập được bằng `Admin123!`). Test tự đăng ký tài khoản riêng R (`sv23120031.st.sv04.r.<hậu tố>@example.com`, mật khẩu `Rieng123!`), dựng giỏ chuẩn (tổng T) và checkout để có đơn `pending` riêng `orderId` ở B1 → B6; đăng nhập admin ở B7.","B1. [SETUP] Đăng ký R: `POST /api/register` với `{""name"": ""SV ST SV04 R"", ""email"": ""<R>"", ""password"": ""Rieng123!""}`.
+B2. [SETUP] Đăng nhập R: `POST /api/login` với email và mật khẩu của R; lưu `token` là `tokenR`.
+B3. [SETUP] `GET /api/products`; lấy phần tử đầu làm P; đặt T = 2 × `P.price`.
+B4. [SETUP] `POST /api/cart` với header `Authorization: Bearer <tokenR>`, body `{""id"": <P.id>, ""name"": ""<P.name>"", ""price"": <P.price>, ""quantity"": 2}`.
+B5. [SETUP] `POST /api/checkout` với header `Authorization: Bearer <tokenR>`, body `{""total_amount"": <2 × P.price>, ""shipping_address"": ""123 Le Loi, TP.HCM""}`.
+B6. [SETUP] `GET /api/orders/my-orders` với header `Authorization: Bearer <tokenR>`; lưu `id` của đơn là `orderId`.
+B7. [SETUP] Đăng nhập admin: `POST /api/login` với `{""email"": ""admin@eshop.com"", ""password"": ""Admin123!""}`; lưu `token` là `tokenAdmin`.
+B8. `PUT /api/admin/orders/<orderId>/status`, header `Content-Type: application/json`, `Authorization: Bearer <tokenAdmin>`, body `{""status"": ""confirmed""}`.
+B9. `GET /api/admin/orders` với header `Authorization: Bearer <tokenAdmin>`; tìm đơn có `id` = `orderId`.
+B10. `GET /api/orders/my-orders` với header `Authorization: Bearer <tokenR>`; tìm đơn có `id` = `orderId`.","B8: `PUT /api/admin/orders/<orderId>/status`, body `{""status"": ""confirmed""}`
+Header `Authorization` của B8: `Bearer <tokenAdmin>`","B1 [SETUP] `200`, có `id`
+B2 [SETUP] `200`, có `token`
+B3 [SETUP] Mã thuộc 2xx; [SETUP] Body là mảng JSON, phần tử đầu có `id`, `name`, `price`
+B4 [SETUP] Mã thuộc 2xx
+B5 [SETUP] Mã thuộc 2xx
+B6 [SETUP] Mã thuộc 2xx; [SETUP] Body là mảng JSON và mỗi đơn có đủ `id`, `status` (GUIDE L208); [SETUP] Danh sách có đúng 1 đơn; [SETUP] `status` của đơn = `""pending""`
+B7 [SETUP] `200`, có `token`
+B8 [CC] Mã `200` (S-07)
+B9 [SETUP] Mã thuộc 2xx; [SETUP] Body là mảng JSON và mỗi đơn có đủ `id`, `status`, `total_amount`, `shipping_address` (GUIDE L208); [SETUP] Danh sách có đơn `orderId`; [TL] `status` của đơn `orderId` = `""confirmed""` (S-16; SRS L221)
+B10 [SETUP] Mã thuộc 2xx; [SETUP] Body là mảng JSON và mỗi đơn có đủ `id`, `status`, `total_amount`, `shipping_address` (GUIDE L208); [SETUP] Danh sách có đơn `orderId`; [TL] `status` của đơn `orderId` = `""confirmed""` (S-16; SRS L167, L221); [TL] `total_amount` của đơn `orderId` = T ở cả B9 và B10 (K-08; SRS L167); [TL] `shipping_address` của đơn `orderId` ở B10 bằng ở B9 (K-08)","Positive","Đối chiếu chéo tác dụng phụ liên API","S-07, S-16, K-08, K-09, C-09; SPEC L139–140, L180–182; SRS L167, L221","TL, CC","Vì sao AI bỏ sót: Ở các lượt G1–G4, AI chọn cố định một endpoint đọc lại duy nhất (`GET /api/orders/my-orders`) cho toàn bộ test, không đối chiếu chéo tính đồng nhất dữ liệu giữa góc nhìn Admin (`GET /api/admin/orders`) và góc nhìn User.","SV","",""
+"107","TC-STATUS-107","TC-STATUS-SV-05","Kiểm tra User đọc `GET /api/orders/:id` thấy đúng trạng thái mới nhất và các trường dữ liệu đơn không bị thay đổi sau nhiều lần Admin chuyển trạng thái","S-16, SRS L167 (FR-11), L221: xác minh endpoint chi tiết đơn `GET /api/orders/:id` cập nhật đúng trạng thái sau chuỗi chuyển `pending → confirmed → shipping` và không làm sai lệch `total_amount`, `shipping_address`, `user_id`","API-3 Status / tác dụng phụ trên chi tiết đơn","ENV-LOCAL","Đã reset SUT (dữ liệu seed, còn ít nhất một sản phẩm; `admin@eshop.com` đăng nhập được bằng `Admin123!`). Test tự đăng ký tài khoản riêng R (`sv23120031.st.sv05.r.<hậu tố>@example.com`, mật khẩu `Rieng123!`, lưu `idR`), dựng giỏ chuẩn (tổng T) và checkout để có đơn `pending` riêng `orderId` với địa chỉ `""789 Hai Ba Trung, TP.HCM""` ở B1 → B6; đăng nhập admin ở B7.","B1. [SETUP] Đăng ký R: `POST /api/register` với `{""name"": ""SV ST SV05 R"", ""email"": ""<R>"", ""password"": ""Rieng123!""}`; lưu `id` là `idR`.
+B2. [SETUP] Đăng nhập R: `POST /api/login` với email và mật khẩu của R; lưu `token` là `tokenR`.
+B3. [SETUP] `GET /api/products`; lấy phần tử đầu làm P; đặt T = 2 × `P.price`.
+B4. [SETUP] `POST /api/cart` với header `Authorization: Bearer <tokenR>`, body `{""id"": <P.id>, ""name"": ""<P.name>"", ""price"": <P.price>, ""quantity"": 2}`.
+B5. [SETUP] `POST /api/checkout` với header `Authorization: Bearer <tokenR>`, body `{""total_amount"": <2 × P.price>, ""shipping_address"": ""789 Hai Ba Trung, TP.HCM""}`.
+B6. [SETUP] `GET /api/orders/my-orders` với header `Authorization: Bearer <tokenR>`; lưu `id` của đơn là `orderId`.
+B7. [SETUP] Đăng nhập admin: `POST /api/login` với `{""email"": ""admin@eshop.com"", ""password"": ""Admin123!""}`; lưu `token` là `tokenAdmin`.
+B8. `PUT /api/admin/orders/<orderId>/status`, header `Content-Type: application/json`, `Authorization: Bearer <tokenAdmin>`, body `{""status"": ""confirmed""}`.
+B9. `PUT /api/admin/orders/<orderId>/status`, header `Content-Type: application/json`, `Authorization: Bearer <tokenAdmin>`, body `{""status"": ""shipping""}`.
+B10. `GET /api/orders/<orderId>` với header `Authorization: Bearer <tokenR>`.","B8: `PUT /api/admin/orders/<orderId>/status`, body `{""status"": ""confirmed""}`
+B9: `PUT /api/admin/orders/<orderId>/status`, body `{""status"": ""shipping""}`
+Header `Authorization` của B8, B9: `Bearer <tokenAdmin>`
+B10: `GET /api/orders/<orderId>`, header `Authorization: Bearer <tokenR>`","B1 [SETUP] `200`, có `id`
+B2 [SETUP] `200`, có `token`
+B3 [SETUP] Mã thuộc 2xx; [SETUP] Body là mảng JSON, phần tử đầu có `id`, `name`, `price`
+B4 [SETUP] Mã thuộc 2xx
+B5 [SETUP] Mã thuộc 2xx
+B6 [SETUP] Mã thuộc 2xx; [SETUP] Body là mảng JSON và mỗi đơn có đủ `id`, `status` (GUIDE L208); [SETUP] Danh sách có đúng 1 đơn; [SETUP] `status` của đơn = `""pending""`
+B7 [SETUP] `200`, có `token`
+B8 [CC] Mã `200` (S-07)
+B9 [CC] Mã `200` (S-07)
+B10 [SETUP] Mã `200`; [SETUP] Body là JSON object; [TL] Đơn có `status` = `""shipping""`, `id` = `orderId`, `total_amount` = T, `shipping_address` = `""789 Hai Ba Trung, TP.HCM""` (S-16, K-08; SRS L167, L221); [INFO] Ghi ra console `user_id` của đơn (nếu có) và `idR`; không tính pass/fail","Positive","Kiểm chứng tác dụng phụ đầu-cuối (Admin Status × Get Order Detail)","S-07, S-16, K-08, C-09; SPEC L142–143, L181–182; SRS L167, L221","TL, CC","Vì sao AI bỏ sót: AI chỉ dùng `GET /api/orders/my-orders` làm kênh đọc lại mặc định trong G1–G4, không kiểm tra endpoint chi tiết `GET /api/orders/:id` xem trạng thái mới và các thuộc tính bất biến của đơn có được phản ánh đúng hay không.","SV","",""

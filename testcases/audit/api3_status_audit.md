@@ -99,3 +99,25 @@ TC-STATUS-026 có hai phát hiện (1 và 5), cùng nhãn INCOMPLETE. Cột "Nh�
 - `Positive / Schema` là giá trị Test Type ghép, chưa dùng ở API-1, API-2; thống kê theo Test Type phải tìm theo chuỗi con `Positive`.
 - 010 và 087, cùng các cặp chuỗi và ô của G2, được giữ dù trùng một phần.
 - Không test nào bị xóa; số test vẫn là 102.
+
+## Extend
+
+Năm test TC-STATUS-103 → 107 do sinh viên bổ sung sau audit (cột "Người thêm" = SV). AI không gắn nhãn audit cho các test này; cột "Nhãn audit" và "Lý do audit" để trống, như năm test SV của API-2.
+
+| Mã | Mã tạm | Ghi chú |
+|---|---|---|
+| TC-STATUS-103 | TC-STATUS-SV-01 | Kiểm tra tính nhất quán khi hai request của Admin đồng thời đổi cùng một đơn `confirmed` sang `shipping` và `canceled` |
+| TC-STATUS-104 | TC-STATUS-SV-02 | Kiểm tra Admin bị từ chối chuyển đơn sang `confirmed` sau khi User đã hủy đơn `pending` qua `PUT /api/orders/:id/cancel` |
+| TC-STATUS-105 | TC-STATUS-SV-03 | Kiểm tra `PUT /api/admin/orders/:id/status` xử lý ổn định khi cập nhật đơn của tài khoản đã bị Admin xóa |
+| TC-STATUS-106 | TC-STATUS-SV-04 | Kiểm tra trạng thái đơn sau khi Admin cập nhật khớp hoàn toàn giữa `GET /api/admin/orders` và `GET /api/orders/my-orders` |
+| TC-STATUS-107 | TC-STATUS-SV-05 | Kiểm tra User đọc `GET /api/orders/:id` thấy đúng trạng thái mới nhất và các trường dữ liệu đơn không bị thay đổi sau nhiều lần Admin chuyển trạng thái |
+
+AI chỉ hoàn thiện định dạng, không đổi ý tưởng: tách bước dựng dữ liệu theo mẫu `[SETUP]` của G1 → G4, mỗi bước một dòng Expected Result, mỗi assertion một nhãn. Các dòng dẫn `SPEC`/`SRS` trong Nguồn oracle đã kiểm lại với tài liệu, không dòng nào sai. TC-STATUS-105 kéo theo việc sửa S-17 trong `spec/00_oracle.md` và đồng bộ `spec/openapi.yaml`.
+
+Cột Remarks của sinh viên (nguyên văn):
+
+- **TC-STATUS-103**: Vì sao AI bỏ sót: Ma trận 5×5 và các chuỗi ở lượt G2 chỉ mô hình hóa chuyển đổi tuần tự từng sự kiện một, không xét hai chuyển đổi xung đột gửi đồng thời lên cùng một đơn hàng.
+- **TC-STATUS-104**: Vì sao AI bỏ sót: Lượt G2 chỉ dùng chính `PUT /api/admin/orders/:id/status` để đưa đơn tới trạng thái nguồn, không phối hợp với endpoint hủy của User (`PUT /api/orders/:id/cancel`) do nằm ngoài phạm vi prompt của API-3.
+- **TC-STATUS-105**: Vì sao AI bỏ sót: Mục S-17 trong bảng oracle ban đầu loại trường hợp đơn của user đã xóa ra khỏi phạm vi vì SPEC không quy định hành vi cascade delete, nên AI không sinh test cho kịch bản này.
+- **TC-STATUS-106**: Vì sao AI bỏ sót: Ở các lượt G1–G4, AI chọn cố định một endpoint đọc lại duy nhất (`GET /api/orders/my-orders`) cho toàn bộ test, không đối chiếu chéo tính đồng nhất dữ liệu giữa góc nhìn Admin (`GET /api/admin/orders`) và góc nhìn User.
+- **TC-STATUS-107**: Vì sao AI bỏ sót: AI chỉ dùng `GET /api/orders/my-orders` làm kênh đọc lại mặc định trong G1–G4, không kiểm tra endpoint chi tiết `GET /api/orders/:id` xem trạng thái mới và các thuộc tính bất biến của đơn có được phản ánh đúng hay không.

@@ -265,6 +265,10 @@ paths:
         đơn có tồn tại (404) → cạnh chuyển trạng thái hợp lệ (400).
 
         Không assert tác dụng phụ ngoài trạng thái đơn (S-15).
+
+        Đơn của user đã bị xóa (`DELETE /api/admin/users/:id`): tài liệu không quy định (S-17).
+        Chấp nhận 404 nếu đơn đã bị xóa theo, hoặc 200 nếu đơn còn và được chuyển trạng thái;
+        phản hồi phải khớp với `GET /api/admin/orders`. Không bao giờ 500 (C-09).
       security:
         - bearerAuth: []
       x-state-machine:
@@ -346,8 +350,9 @@ paths:
           description: |
             `id` đúng định dạng nhưng không có đơn hàng nào mang mã đó.
             Cũng được chấp nhận thay cho 400 khi `id` sai định dạng (S-09).
+            Cũng chấp nhận khi đơn thuộc user đã bị xóa và đơn đã bị xóa theo (S-17).
           x-inferred: true
-          x-inferred-reason: "ORACLE S-08, S-09."
+          x-inferred-reason: "ORACLE S-08, S-09, S-17."
           content:
             application/json:
               schema:

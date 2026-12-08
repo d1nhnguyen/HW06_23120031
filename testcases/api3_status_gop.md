@@ -149,3 +149,29 @@ Theo cột Test Type: 40 Negative, 9 Boundary, 30 State transition, 18 Security,
 - TC-STATUS-070 (G3-06, J5) có bước chờ 1 giây; TC-STATUS-082 (G3-18, B1) gửi 20 request liên tiếp, nên chạy cuối phần G3.
 - Các câu Expected Result chưa có luật trong `postman/defs/assertion_rules.js` được liệt kê ở cuối từng file bản thô.
 - Tham chiếu tới năm test đã loại vẫn ghi mã tạm (xem "Cách gộp").
+
+## Extend: 5 test do sinh viên bổ sung
+
+Sinh viên viết ý tưởng và cột Remarks; AI chỉ hoàn thiện định dạng theo mẫu G1 → G4 (tách bước `[SETUP]`, mỗi bước một dòng Expected Result, mỗi assertion một nhãn). Cột "Người thêm" = SV.
+
+| Mã tạm | Mã chính thức | Tên | Kỹ thuật | Test Type | Mức căn cứ |
+|---|---|---|---|---|---|
+| TC-STATUS-SV-01 | TC-STATUS-103 | Kiểm tra tính nhất quán khi hai request của Admin đồng thời đổi cùng một đơn `confirmed` sang `shipping` và `canceled` | Chuyển trạng thái × kiểm thử đồng thời (race condition) | State transition | TL, SL, CC |
+| TC-STATUS-SV-02 | TC-STATUS-104 | Kiểm tra Admin bị từ chối chuyển đơn sang `confirmed` sau khi User đã hủy đơn `pending` qua `PUT /api/orders/:id/cancel` | Chuyển trạng thái liên API (User Cancel × Admin Status) | State transition | TL, SL, CC |
+| TC-STATUS-SV-03 | TC-STATUS-105 | Kiểm tra `PUT /api/admin/orders/:id/status` xử lý ổn định khi cập nhật đơn của tài khoản đã bị Admin xóa | Kiểm thử toàn vẹn dữ liệu liên API (Delete User × Admin Status) | Negative | CC, SL |
+| TC-STATUS-SV-04 | TC-STATUS-106 | Kiểm tra trạng thái đơn sau khi Admin cập nhật khớp hoàn toàn giữa `GET /api/admin/orders` và `GET /api/orders/my-orders` | Đối chiếu chéo tác dụng phụ liên API | Positive | TL, CC |
+| TC-STATUS-SV-05 | TC-STATUS-107 | Kiểm tra User đọc `GET /api/orders/:id` thấy đúng trạng thái mới nhất và các trường dữ liệu đơn không bị thay đổi sau nhiều lần Admin chuyển trạng thái | Kiểm chứng tác dụng phụ đầu-cuối (Admin Status × Get Order Detail) | Positive | TL, CC |
+
+Cột Remarks của sinh viên (nguyên văn, trước khi AI bổ sung ghi chú ở 103):
+
+- **TC-STATUS-103**: Vì sao AI bỏ sót: Ma trận 5×5 và các chuỗi ở lượt G2 chỉ mô hình hóa chuyển đổi tuần tự từng sự kiện một, không xét hai chuyển đổi xung đột gửi đồng thời lên cùng một đơn hàng.
+- **TC-STATUS-104**: Vì sao AI bỏ sót: Lượt G2 chỉ dùng chính `PUT /api/admin/orders/:id/status` để đưa đơn tới trạng thái nguồn, không phối hợp với endpoint hủy của User (`PUT /api/orders/:id/cancel`) do nằm ngoài phạm vi prompt của API-3.
+- **TC-STATUS-105**: Vì sao AI bỏ sót: Mục S-17 trong bảng oracle ban đầu loại trường hợp đơn của user đã xóa ra khỏi phạm vi vì SPEC không quy định hành vi cascade delete, nên AI không sinh test cho kịch bản này.
+- **TC-STATUS-106**: Vì sao AI bỏ sót: Ở các lượt G1–G4, AI chọn cố định một endpoint đọc lại duy nhất (`GET /api/orders/my-orders`) cho toàn bộ test, không đối chiếu chéo tính đồng nhất dữ liệu giữa góc nhìn Admin (`GET /api/admin/orders`) và góc nhìn User.
+- **TC-STATUS-107**: Vì sao AI bỏ sót: AI chỉ dùng `GET /api/orders/my-orders` làm kênh đọc lại mặc định trong G1–G4, không kiểm tra endpoint chi tiết `GET /api/orders/:id` xem trạng thái mới và các thuộc tính bất biến của đơn có được phản ánh đúng hay không.
+
+Ghi chú AI thêm vào cuối Remarks của TC-STATUS-103: nhánh `shipping` thắng phụ thuộc S-02 và cách đọc ngược của SRS L161; B11 chỉ kiểm được khi B10 có đúng một request `200`, nếu không thì đánh dấu Skipped; test chạy lặp 20 lần.
+
+TC-STATUS-105 dựa trên quyết định S-17 đã bổ sung trong `spec/00_oracle.md`: tài liệu không cho kết quả mong đợi với đơn của tài khoản đã bị xóa, nên test chỉ assert không `500` (Chuẩn chung) và tính nhất quán (Suy luận).
+
+Tổng sau Extend: 107 test (102 AI + 5 SV).
