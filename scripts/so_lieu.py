@@ -389,6 +389,16 @@ def khoi(d, link_bug="bugs/issues"):
     k["bug_theo_api"] = bang(["API", "Bug mới", "Mã", "Issue có từ trước gặp lại (qua test Failed)",
                               "Bug mới của API khác gặp lại"], rows)
 
+    # Ảnh chụp từng issue (đường dẫn tính từ bugs/README.md)
+    phan = []
+    for b in d["bugs"]:
+        anh = sorted((ROOT / "evidence" / "issues").glob(f"23120031_{b['ma']}_issue_*.png"))
+        if len(anh) != 1:
+            raise SystemExit(f"{b['ma']}: cần đúng một ảnh trong evidence/issues/, có {len(anh)}")
+        phan.append(f"### {b['ma']} · [#{b['issue']}]({REPO_ISSUE}/{b['issue']})\n\n"
+                    f"{b['tieu_de'].replace('[', chr(92) + '[').replace('<', '&lt;')}\n\n![{b['ma']}, issue #{b['issue']}](../evidence/issues/{anh[0].name})")
+    k["anh_issue"] = "\n\n".join(phan)
+
     # Issue đã có được gặp lại
     rows = []
     for r in d["issue_da_co"]:
