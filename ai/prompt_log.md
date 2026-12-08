@@ -1,6 +1,6 @@
 # Nhật ký từng tương tác AI — HW06 (xuất tự động từ log Claude Code)
 
-> Sinh bởi `scripts/xuat_prompt_log.py` lúc 2026-12-08 21:28 (giờ Việt Nam, GMT+7). Công cụ AI của mọi lượt: **Claude Code**; model: **claude-fable-5-2**, **claude-opus-5-5** (ghi theo từng lượt). Ngoài Claude Code, bài có dùng AI tích hợp trong Postman một lần (xem [AI_Audit_Report](AI_Audit_Report.md)); lượt đó không có trong log này.
+> Sinh bởi `scripts/xuat_prompt_log.py` lúc 2026-12-08 21:46 (giờ Việt Nam, GMT+7). Công cụ AI của mọi lượt: **Claude Code**; model: **claude-fable-5-2**, **claude-opus-5-5** (ghi theo từng lượt). Ngoài Claude Code, bài có dùng AI tích hợp trong Postman một lần (xem [AI_Audit_Report](AI_Audit_Report.md)); lượt đó không có trong log này.
 >
 > Mỗi lượt gồm: phiên, công cụ, model, ngày giờ, prompt nguyên văn (chữ sinh viên gõ hoặc dán) và câu trả lời văn bản cuối cùng của AI trong lượt đó. Câu trả lời dài hơn 1500 ký tự bị cắt và ghi "(đã cắt, xem log gốc)". Không đưa vào: system-reminder, kết quả công cụ, ảnh, phần suy luận ẩn của model, bản tóm tắt hội thoại do công cụ tự chèn. Mọi dòng chứa địa chỉ email đã bị bỏ và thay bằng dòng "[đã bỏ một dòng chứa địa chỉ email]".
 >
@@ -13,12 +13,12 @@
 | Nhãn | Mã phiên | Vai trò | Số lượt | Lượt đầu | Lượt cuối |
 |---|---|---|---|---|---|
 | Hỏi đề | `eb23a119-6e72-4a24-9c54-1f008a9cfd3c` | trước khi bắt đầu: hỏi yêu cầu HW05 và HW06, tạo file phân công nhóm, hỏi nên chọn bộ API nào | 6 | 2026-11-26 14:38 | 2026-11-26 14:48 |
-| Kế hoạch | `a5c51ae4-e980-46cd-9e8c-2e68ae69fc5b` | phiên lập kế hoạch và soát kết quả: đọc đề, lập file kế hoạch (ngoài repo), soạn prompt cho phiên thực thi, soát kết quả từng bước (có đọc mã nguồn backend) | 115 | 2026-12-03 14:29 | 2026-12-08 21:02 |
+| Kế hoạch | `a5c51ae4-e980-46cd-9e8c-2e68ae69fc5b` | phiên lập kế hoạch và soát kết quả: đọc đề, lập file kế hoạch (ngoài repo), soạn prompt cho phiên thực thi, soát kết quả từng bước (có đọc mã nguồn backend) | 116 | 2026-12-03 14:29 | 2026-12-08 21:43 |
 | Thực thi API-1 | `bee105b9-a3c2-4c63-bde2-85b449466c1a` | phiên thực thi 1: dựng repo, bảng oracle, OpenAPI, API-1 từ Generate tới Bugs | 34 | 2026-12-06 23:22 | 2026-12-07 15:25 |
 | Thực thi API-2 | `6533eb2a-de6c-4876-af3e-ed379042c4c8` | phiên thực thi 2 (phiên mới): API-2 từ Generate tới Bugs | 18 | 2026-12-07 15:25 | 2026-12-08 14:57 |
-| Thực thi API-3 | `07fb2b38-34bc-4aed-8b2d-60c75f58cbc2` | phiên thực thi 3 (phiên mới): API-3, tạo issue, CI/CD, Agent Skill, Postman, hồ sơ nộp bài | 24 | 2026-12-08 14:59 | 2026-12-08 21:06 |
+| Thực thi API-3 | `07fb2b38-34bc-4aed-8b2d-60c75f58cbc2` | phiên thực thi 3 (phiên mới): API-3, tạo issue, CI/CD, Agent Skill, Postman, hồ sơ nộp bài | 25 | 2026-12-08 14:59 | 2026-12-08 21:45 |
 
-Tổng cộng **197 lượt**. Log gốc: `~/.claude/projects/-home-npdinh-study-Homeworks/<mã phiên>.jsonl` trên máy sinh viên.
+Tổng cộng **199 lượt**. Log gốc: `~/.claude/projects/-home-npdinh-study-Homeworks/<mã phiên>.jsonl` trên máy sinh viên.
 
 ## Mục lục
 
@@ -221,6 +221,8 @@ Tổng cộng **197 lượt**. Log gốc: `~/.claude/projects/-home-npdinh-study
 | [195](#lượt-195) | 2026-12-08 20:58 | Kế hoạch | Bài nộp đã đóng gói xong: `23120031_HW06_AI_API_088.zip` nặng 16,04 MB (dưới 20 MB) và CI  |
 | [196](#lượt-196) | 2026-12-08 21:02 | Kế hoạch | sẽ ko có vấn đáp, kiểm tra các yêu cầu và các thứ cần nộp xem đủ chưa, các template, file  |
 | [197](#lượt-197) | 2026-12-08 21:06 | Thực thi API-3 | Bổ sung bốn phần còn thiếu so với đề và template. Được đọc `../../AI Templates/[AI-02] - F |
+| [198](#lượt-198) | 2026-12-08 21:43 | Kế hoạch | Đã xong cả năm phần. File zip `23120031_HW06_AI_API_088.zip` nặng 15,77 MB, dưới giới hạn  |
+| [199](#lượt-199) | 2026-12-08 21:45 | Thực thi API-3 | Tôi đã điền thông tin sinh viên và chữ ký trong `ai/AI_Audit_Report.md` (chưa commit); các |
 
 ## Lượt 1
 
@@ -9567,5 +9569,138 @@ Báo lại kích thước zip và những chỗ cần tôi điền.
 **Câu trả lời cuối của AI:**
 
 ````markdown
-Ảnh bằng chứng và ảnh trang issue đều có trong PDF. Tôi commit mục 4.
+Đã xong cả năm phần. File zip `23120031_HW06_AI_API_088.zip` nặng 15,77 MB, dưới giới hạn 20 MB. Bản cuối là commit `d03855c` đã push; CI chạy xanh (run 48082026162).
+
+**Các commit:** `b2ba84f` và `ce21e36` (ảnh bằng chứng), `29a4737` (AI Audit Report), `507aa2f` (Excel), `d17cc92` (PDF), `d03855c` (bản cuối).
+
+**1. Ảnh bằng chứng trong issue.** 12 ảnh lưu ở `evidence/bugs/`, mỗi ảnh chụp một test tiêu biểu trong báo cáo Newman HTML của lần chạy chính thức: request, mã trạng thái, body và assertion fail. Script là `scripts/chup_bang_chung.py`.
+- Script chỉ lấy request có assertion [TL] hoặc [CC] bị fail. Với BUG-78, nó chọn lần lặp 4: đăng nhập trả `200` kèm token; lần lặp 1 trả `403` đúng mong đợi nên không dùng.
+- Issue #120–131 chỉ được nối thêm ảnh vào cuối mục "Bằng chứng". Tôi đã so lại: tiêu đề và nội dung cũ không đổi.
+- **Thành hai commit thay vì một như yêu cầu.** API của GitHub không cho tải ảnh trực tiếp lên issue, nên ảnh phải được push lên repo trước rồi nhúng bằng link raw cố định vào commit `b2ba84f`. Ảnh trang issue chỉ chụp lại được sau bước đó, nên nằm ở commit thứ hai `ce21e36`.
+
+**2. AI Audit Report theo template AI-02.** Các mục cũ giữ nguyên, phần mới gồm:
+- bảng thông tin sinh viên và mục 2.1 về Gemini Neon;
+- bảng audit 19 artifact, prompt trích nguyên văn từ nhật ký kèm liên kết tới lượt đầy đủ;
+- tổng kết độ chính xác, khai báo bắt buộc và bảng chữ ký.
+
+Kết quả audit:
+
+| Đếm theo | VALID | INCOMPLETE | INVALID |
+|---|---|---|---|
+| Artifact (19) | 4
+… (đã cắt, xem log gốc)
+````
+
+## Lượt 198
+
+- **Phiên:** `a5c51ae4-e980-46cd-9e8c-2e68ae69fc5b` (Kế hoạch)
+- **Công cụ AI:** Claude Code (qua ứng dụng T3 Code) 2.1.333, model claude-fable-5-2 (Claude Fable 5.2)
+- **Ngày giờ (giờ Việt Nam):** 2026-12-08 21:43:45
+
+**Prompt (nguyên văn):**
+
+````text
+Đã xong cả năm phần. File zip `23120031_HW06_AI_API_088.zip` nặng 15,77 MB, dưới giới hạn 20 MB. Bản cuối là commit `d03855c` đã push; CI chạy xanh (run 48082026162).
+
+**Các commit:** `b2ba84f` và `ce21e36` (ảnh bằng chứng), `29a4737` (AI Audit Report), `507aa2f` (Excel), `d17cc92` (PDF), `d03855c` (bản cuối).
+
+**1. Ảnh bằng chứng trong issue.** 12 ảnh lưu ở `evidence/bugs/`, mỗi ảnh chụp một test tiêu biểu trong báo cáo Newman HTML của lần chạy chính thức: request, mã trạng thái, body và assertion fail. Script là `scripts/chup_bang_chung.py`.
+- Script chỉ lấy request có assertion [TL] hoặc [CC] bị fail. Với BUG-78, nó chọn lần lặp 4: đăng nhập trả `200` kèm token; lần lặp 1 trả `403` đúng mong đợi nên không dùng.
+- Issue #120–131 chỉ được nối thêm ảnh vào cuối mục "Bằng chứng". Tôi đã so lại: tiêu đề và nội dung cũ không đổi.
+- **Thành hai commit thay vì một như yêu cầu.** API của GitHub không cho tải ảnh trực tiếp lên issue, nên ảnh phải được push lên repo trước rồi nhúng bằng link raw cố định vào commit `b2ba84f`. Ảnh trang issue chỉ chụp lại được sau bước đó, nên nằm ở commit thứ hai `ce21e36`.
+
+**2. AI Audit Report theo template AI-02.** Các mục cũ giữ nguyên, phần mới gồm:
+- bảng thông tin sinh viên và mục 2.1 về Gemini Neon;
+- bảng audit 19 artifact, prompt trích nguyên văn từ nhật ký kèm liên kết tới lượt đầy đủ;
+- tổng kết độ chính xác, khai báo bắt buộc và bảng chữ ký.
+
+Kết quả audit:
+
+| Đếm theo | VALID | INCOMPLETE | INVALID |
+|---|---|---|---|
+| Artifact (19) | 4 | 15 | 0 |
+| Test do AI sinh (309) | 259 (83,8 %) | 40 (12,9 %) | 10 (3,2 %) |
+
+**3. Excel.** Đã thêm sheet "Bug report" cho 12 bug, theo cột của template Test report. Trạng thái issue (cả 12 đều Open) đọc từ GitHub lúc xuất file.
+
+**4. PDF.** Có 9 file PDF. Tôi đã kiểm cả 9: ảnh hiện đủ, phông được nhúng, tiếng Việt không lỗi, bảng không tràn lề.
+- **Đã sửa:** bảng audit 7 cột từng tràn lề, và marker số liệu nằm trong ô bảng bị in ra nguyên văn trong PDF. Trên GitHub các marker này vẫn được ẩn bình thường.
+- `ai/prompt_log.pdf` dài 206 trang, `bugs/README.pdf` dài 82 trang.
+
+**5. Đóng gói.**
+- Bản đầu nặng 28,95 MB, nên 45 ảnh PNG được giảm còn 128 màu như HW05; việc này đã ghi trong `nop/GHI_CHU_DONG_GOI.txt`.
+- Zip có 179 file.
+- Thư mục cấp một: `ai/`, `bugs/`, `ci/`, `evidence/`, `postman/`, `report/`, `reports/`, `scripts/`, `skill-design/`, `spec/`, `testcases/`, `.claude/`, `.github/`.
+- Kết quả kiểm trên bản giải nén:
+  - 245 liên kết tương đối, không liên kết nào gãy;
+  - không có `node_modules`, `.git` hay file `reports/*.json`;
+  - PDF và Excel mở được.
+- Ngoài `git_log.txt` không có email cá nhân. Hai kết quả dò còn lại không phải email của bạn:
+[đã bỏ một dòng chứa địa chỉ email]
+[đã bỏ một dòng chứa địa chỉ email]
+- Phần bỏ khỏi zip giống lần trước: 23 file JSON, `00_smoke.html`, các file khảo sát và 6 file `.gitkeep`.
+
+**Những chỗ cần bạn điền hoặc quyết** (đều trong `ai/AI_Audit_Report.md`):
+1. **Họ tên, lớp:** ở bảng Thông tin sinh viên và bảng Chữ ký. Bảng Chữ ký còn ô Giảng viên, Ngày và chữ ký.
+2. **Mục 9 Kết luận (142 từ):** đây là bản nháp do AI soạn, đang ghi là chờ bạn duyệt.
+3. **Mục 10 Khai báo bắt buộc:** tôi điền theo bảng "ai làm gì". Bạn đọc lại trước khi nộp.
+4. **Nhãn tôi tự gán theo bằng chứng.** Nhãn của các lượt sinh test (A04–A15) tính bằng script từ CSV. Các dòng còn lại cần bạn xác nhận:
+
+   | Dòng | Nhãn | Căn cứ |
+   |---|---|---|
+   | A01 | INCOMPLETE | Có trích dẫn sai số dòng |
+   | A02 | INCOMPLETE | Bạn đã nói "AI soạn, tôi sửa" |
+   | A03 | INCOMPLETE | Theo file audit OpenAPI |
+   | A16 | INCOMPLETE | Collection phải sửa trước lần chạy chính thức |
+   | A17 | VALID | Bạn đồng ý 12 nháp, không sửa |
+   | A18 | INCOMPLETE | Bản commit khác bản nháp 39 dòng ở pseudocode (thêm vòng lặp duyệt). Log không cho biết ai đã sửa; tôi chỉ ghi là "đã sửa trước commit", không ghi tên người sửa |
+   | A19 | VALID | Bạn duyệt, không sửa |
+
+5. **Nhật ký Gemini:** bài chưa có. Nếu bạn gửi `ai/prompt_log_gemini.md`, tôi sẽ thêm liên kết tới file đó ở mục 2.1 và bảng audit.
+6. **`git_log.txt`:** file này được sinh trong chính commit `d03855c`, nên chỉ dừng ở commit trước đó; một file không thể chứa commit đã tạo ra nó.
+
+Nếu bạn sửa nội dung, chạy lại theo thứ tự: commit, `python3 scripts/dong_goi.py pdf`, sinh lại `git_log.txt`, commit, push, rồi `python3 scripts/dong_goi.py zip`. kiểm tra xem các file hiện tại ổn chưa còn placeholder ko?
+````
+
+**Câu trả lời cuối của AI:**
+
+````markdown
+Chưa ổn hẳn. Các file báo cáo khác không còn chỗ giữ chỗ nào, nhưng `ai/AI_Audit_Report.md` có ba vấn đề. Tôi đã sửa hai vấn đề ngay trong file bạn đang chỉnh; vấn đề thứ ba cần đóng gói lại.
+
+## Đã kiểm và sạch
+
+Tôi dò các cụm "sinh viên điền", "chờ duyệt", "bản nháp", "TODO", ô bảng trống và dòng gạch dưới trong README, báo cáo chính, báo cáo Postman, báo cáo CI, bug report, AI Critique, pseudocode và SKILL.md. Không còn chỗ nào bỏ trống. Chuỗi `<mock-id>` trong báo cáo Postman là phần kể lại sự cố monitor, không phải chỗ giữ chỗ.
+
+## Ba vấn đề ở AI Audit Report
+
+**1. Bảng Chữ ký bị điền lệch ô (đã sửa).** Bạn điền họ tên vào dòng "Lớp" và để trống dòng "Họ tên sinh viên". Tôi đã sửa thành Họ tên = Nguyễn Phú Dinh, Lớp = CQ2023/3, khớp với bảng Thông tin sinh viên ở đầu file.
+
+**2. Trình soạn thảo đã định dạng lại các bảng (đã sửa).** Công cụ format tự động (kiểu Prettier) đã căn lại khoảng trắng của mọi bảng, kể cả các khối số liệu do script sinh. Vì vậy `python3 scripts/so_lieu.py --kiem` báo "lệch" cho file này. Tôi đã chạy lại script để điền lại các khối; giờ cả bốn file đều "khớp". Nếu bạn mở và lưu file này lần nữa trong cùng trình soạn thảo, lỗi sẽ quay lại; nên tắt format-on-save cho file này.
+
+**3. File zip hiện tại vẫn là bản cũ (cần đóng gói lại).** Zip được dựng lúc 21:32, trước khi bạn điền họ tên, nên bên trong vẫn còn "*(sinh viên điền)*". Thay đổi của bạn cũng chưa được commit.
+
+## Ba chỗ không phải placeholder nhưng bạn nên chốt
+
+- **Model của Gemini Neon g
+… (đã cắt, xem log gốc)
+````
+
+## Lượt 199
+
+- **Phiên:** `07fb2b38-34bc-4aed-8b2d-60c75f58cbc2` (Thực thi API-3)
+- **Công cụ AI:** Claude Code (VS Code extension) 2.1.337, model claude-opus-5-5 (Claude Opus 5.5)
+- **Ngày giờ (giờ Việt Nam):** 2026-12-08 21:45:32
+
+**Prompt (nguyên văn):**
+
+````text
+Tôi đã điền thông tin sinh viên và chữ ký trong `ai/AI_Audit_Report.md` (chưa commit); các khối số liệu đã được điền lại và `so_lieu.py --kiem` khớp. Tôi xác nhận các nhãn A01, A02, A03, A16, A17, A19. Ở A18 ghi rõ: 39 dòng khác bản nháp do phiên lập kế hoạch sửa theo sơ đồ sinh viên vẽ. Không định dạng lại bảng trong file này.
+
+Chạy theo thứ tự: commit `[docs] AI Audit Report: thông tin sinh viên, chữ ký, xác nhận nhãn`; `python3 scripts/dong_goi.py pdf`; sinh lại nhật ký prompt và `git_log.txt`; commit, push, chờ CI xanh; `python3 scripts/dong_goi.py zip`. Sau đó dò trong bản giải nén: không còn chuỗi "sinh viên điền", "chờ" kèm "duyệt", "bản nháp"; bảng Chữ ký đủ bảy dòng. Báo kích thước zip.
+````
+
+**Câu trả lời cuối của AI:**
+
+````markdown
+(không có văn bản trả lời trong lượt này)
 ````

@@ -1,3 +1,43 @@
+* commit eadec3a40bddcef22ebb405959535f1f935475ea
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Tue Dec 8 21:45:55 2026 +0700
+| 
+|     [docs] AI Audit Report: thông tin sinh viên, chữ ký, xác nhận nhãn
+| 
+|  ai/AI_Audit_Report.md | 142 ++++++++++++++++++++++++------------------------
+|  1 file changed, 71 insertions(+), 71 deletions(-)
+|   
+| * commit cff7ce6ea5eb85a40526fc722a8ba45b8e79197d
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 21:44:44 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/116
+|       
+|       T3-Head-Moved-At: 1796740162 1
+|   
+|    ai/AI_Audit_Report.md | 142 +++++++++++++++++++++++-----------------------
+|    1 file changed, 71 insertions(+), 71 deletions(-)
+| 
+* commit d03855c0c95c6b88de55c4fc75d3e2580e800257
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Tue Dec 8 21:29:22 2026 +0700
+| 
+|     [docs] README, nhật ký prompt và PDF bản cuối; sinh lại git_log.txt
+| 
+|  README.md                   |   9 ++-
+|  README.pdf                  | Bin 174481 -> 180063 bytes
+|  ai/AI_Audit_Report.pdf      | Bin 502709 -> 502709 bytes
+|  ai/AI_Critique.pdf          | Bin 24512 -> 24512 bytes
+|  ai/prompt_log.md            | 176 ++++++++++++++++++++++++++++++++++++++++--
+|  ai/prompt_log.pdf           | Bin 2331774 -> 2371998 bytes
+|  bugs/README.pdf             |   4 +-
+|  ci/README.pdf               | Bin 282349 -> 282349 bytes
+|  git_log.txt                 | 138 +++++++++++++++++++++++++++++++--
+|  report/BAO_CAO.pdf          | Bin 686602 -> 686602 bytes
+|  report/postman_features.pdf | Bin 702655 -> 702655 bytes
+|  skill-design/pseudocode.pdf | Bin 103021 -> 103021 bytes
+|  12 files changed, 310 insertions(+), 17 deletions(-)
+| 
 * commit d17cc9243a016d9f79af65625d6a4afc7fd01046
 | Author: d1nhnguyen <dinhnguyen7205@gmail.com>
 | Date:   Tue Dec 8 21:28:29 2026 +0700
@@ -91,6 +131,14 @@
 |  scripts/chup_bang_chung.py                        | 117 ++++++++++++++++++++
 |  scripts/so_lieu.py                                |  17 ++-
 |  27 files changed, 245 insertions(+), 4 deletions(-)
+|   
+| * commit 504f0f3349db7cd79b898274d74d29c562d07d6c
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 21:44:44 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/115
+|       
+|       T3-Head-Moved-At: 1796738008 1
 |   
 | * commit dcb379c99941b42b3e034afb24b4a1b57ff4071a
 |/  Author: T3 Code <t3code@users.noreply.github.com>
