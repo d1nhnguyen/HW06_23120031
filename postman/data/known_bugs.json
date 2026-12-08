@@ -1,0 +1,567 @@
+{
+  "_ghi_chu": "Sinh bởi scripts/sinh_known_bugs.js từ reports/api{1,2,3}_tong_hop.md (lần chạy chính thức), bugs/00_danh_sach.md và reports/api{2,3}_phan_tich.md. Không sửa tay. Mỗi khóa là một test Failed hoặc Blocked ở lần chạy chính thức; giá trị là số issue trên d1nhnguyen/eshop-sut.",
+  "repo_issue": "d1nhnguyen/eshop-sut",
+  "tests": {
+    "TC-CHECKOUT-001": [
+      4,
+      5,
+      6
+    ],
+    "TC-CHECKOUT-002": [
+      4,
+      5,
+      6
+    ],
+    "TC-CHECKOUT-003": [
+      4,
+      5,
+      6
+    ],
+    "TC-CHECKOUT-004": [
+      4,
+      5,
+      6
+    ],
+    "TC-CHECKOUT-005": [
+      4,
+      5,
+      6
+    ],
+    "TC-CHECKOUT-006": [
+      4,
+      5,
+      6
+    ],
+    "TC-CHECKOUT-007": [
+      4,
+      5,
+      6
+    ],
+    "TC-CHECKOUT-008": [
+      4,
+      5,
+      6
+    ],
+    "TC-CHECKOUT-009": [
+      4,
+      5,
+      6
+    ],
+    "TC-CHECKOUT-010": [
+      4,
+      5,
+      6
+    ],
+    "TC-CHECKOUT-011": [
+      4,
+      5,
+      6
+    ],
+    "TC-CHECKOUT-012": [
+      4,
+      5,
+      6
+    ],
+    "TC-CHECKOUT-013": [
+      4,
+      5,
+      6
+    ],
+    "TC-CHECKOUT-014": [
+      4,
+      5,
+      6
+    ],
+    "TC-CHECKOUT-015": [
+      4,
+      5,
+      6
+    ],
+    "TC-CHECKOUT-016": [
+      4,
+      5,
+      6
+    ],
+    "TC-CHECKOUT-017": [
+      4,
+      5,
+      6
+    ],
+    "TC-CHECKOUT-018": [
+      4,
+      5,
+      6
+    ],
+    "TC-CHECKOUT-019": [
+      4,
+      5,
+      6
+    ],
+    "TC-CHECKOUT-020": [
+      4,
+      5,
+      6
+    ],
+    "TC-CHECKOUT-021": [
+      4,
+      5,
+      6
+    ],
+    "TC-CHECKOUT-022": [
+      4
+    ],
+    "TC-CHECKOUT-023": [
+      4
+    ],
+    "TC-CHECKOUT-024": [
+      4
+    ],
+    "TC-CHECKOUT-025": [
+      4
+    ],
+    "TC-CHECKOUT-026": [
+      4
+    ],
+    "TC-CHECKOUT-027": [
+      4
+    ],
+    "TC-CHECKOUT-028": [
+      126
+    ],
+    "TC-CHECKOUT-029": [
+      126
+    ],
+    "TC-CHECKOUT-030": [
+      126
+    ],
+    "TC-CHECKOUT-031": [
+      126
+    ],
+    "TC-CHECKOUT-032": [
+      4
+    ],
+    "TC-CHECKOUT-033": [
+      4
+    ],
+    "TC-CHECKOUT-034": [
+      4
+    ],
+    "TC-CHECKOUT-035": [
+      4
+    ],
+    "TC-CHECKOUT-036": [
+      4
+    ],
+    "TC-CHECKOUT-037": [
+      4
+    ],
+    "TC-CHECKOUT-038": [
+      125
+    ],
+    "TC-CHECKOUT-040": [
+      125
+    ],
+    "TC-CHECKOUT-042": [
+      125
+    ],
+    "TC-CHECKOUT-043": [
+      125
+    ],
+    "TC-CHECKOUT-044": [
+      4
+    ],
+    "TC-CHECKOUT-045": [
+      125
+    ],
+    "TC-CHECKOUT-046": [
+      125
+    ],
+    "TC-CHECKOUT-047": [
+      5,
+      6,
+      48
+    ],
+    "TC-CHECKOUT-048": [
+      4
+    ],
+    "TC-CHECKOUT-049": [
+      4
+    ],
+    "TC-CHECKOUT-050": [
+      4
+    ],
+    "TC-CHECKOUT-051": [
+      4
+    ],
+    "TC-CHECKOUT-052": [
+      4
+    ],
+    "TC-CHECKOUT-053": [
+      4,
+      126
+    ],
+    "TC-CHECKOUT-054": [
+      4
+    ],
+    "TC-CHECKOUT-055": [
+      4
+    ],
+    "TC-CHECKOUT-056": [
+      4
+    ],
+    "TC-CHECKOUT-057": [
+      5,
+      6,
+      48
+    ],
+    "TC-CHECKOUT-058": [
+      4
+    ],
+    "TC-CHECKOUT-059": [
+      4
+    ],
+    "TC-CHECKOUT-060": [
+      4
+    ],
+    "TC-CHECKOUT-061": [
+      125
+    ],
+    "TC-CHECKOUT-062": [
+      125
+    ],
+    "TC-CHECKOUT-063": [
+      125
+    ],
+    "TC-CHECKOUT-064": [
+      125
+    ],
+    "TC-CHECKOUT-065": [
+      125
+    ],
+    "TC-CHECKOUT-066": [
+      4
+    ],
+    "TC-CHECKOUT-067": [
+      4
+    ],
+    "TC-CHECKOUT-068": [
+      4
+    ],
+    "TC-CHECKOUT-069": [
+      4
+    ],
+    "TC-CHECKOUT-070": [
+      4
+    ],
+    "TC-CHECKOUT-071": [
+      4
+    ],
+    "TC-CHECKOUT-072": [
+      4
+    ],
+    "TC-CHECKOUT-073": [
+      4
+    ],
+    "TC-CHECKOUT-074": [
+      4
+    ],
+    "TC-CHECKOUT-075": [
+      4
+    ],
+    "TC-CHECKOUT-076": [
+      4
+    ],
+    "TC-CHECKOUT-077": [
+      4
+    ],
+    "TC-CHECKOUT-078": [
+      4
+    ],
+    "TC-CHECKOUT-079": [
+      4
+    ],
+    "TC-CHECKOUT-080": [
+      4
+    ],
+    "TC-CHECKOUT-081": [
+      4
+    ],
+    "TC-CHECKOUT-082": [
+      4
+    ],
+    "TC-CHECKOUT-083": [
+      4
+    ],
+    "TC-CHECKOUT-084": [
+      4
+    ],
+    "TC-CHECKOUT-085": [
+      126
+    ],
+    "TC-CHECKOUT-087": [
+      121
+    ],
+    "TC-CHECKOUT-088": [
+      4,
+      5,
+      6
+    ],
+    "TC-CHECKOUT-089": [
+      122
+    ],
+    "TC-CHECKOUT-090": [
+      122
+    ],
+    "TC-CHECKOUT-091": [
+      123
+    ],
+    "TC-CHECKOUT-092": [
+      123
+    ],
+    "TC-CHECKOUT-093": [
+      4
+    ],
+    "TC-CHECKOUT-094": [
+      127
+    ],
+    "TC-CHECKOUT-095": [
+      4,
+      5,
+      6
+    ],
+    "TC-CHECKOUT-096": [
+      128
+    ],
+    "TC-CHECKOUT-097": [
+      4,
+      5,
+      6
+    ],
+    "TC-CHECKOUT-098": [
+      129
+    ],
+    "TC-LOGIN-001": [
+      116
+    ],
+    "TC-LOGIN-011": [
+      120
+    ],
+    "TC-LOGIN-012": [
+      120
+    ],
+    "TC-LOGIN-013": [
+      120
+    ],
+    "TC-LOGIN-015": [
+      120
+    ],
+    "TC-LOGIN-016": [
+      120
+    ],
+    "TC-LOGIN-017": [
+      120
+    ],
+    "TC-LOGIN-018": [
+      120
+    ],
+    "TC-LOGIN-030": [
+      120
+    ],
+    "TC-LOGIN-031": [
+      120
+    ],
+    "TC-LOGIN-033": [
+      120
+    ],
+    "TC-LOGIN-034": [
+      120
+    ],
+    "TC-LOGIN-035": [
+      120
+    ],
+    "TC-LOGIN-036": [
+      120
+    ],
+    "TC-LOGIN-041": [
+      33
+    ],
+    "TC-LOGIN-043": [
+      33
+    ],
+    "TC-LOGIN-044": [
+      33
+    ],
+    "TC-LOGIN-045": [
+      33
+    ],
+    "TC-LOGIN-047": [
+      33,
+      120
+    ],
+    "TC-LOGIN-048": [
+      33,
+      120
+    ],
+    "TC-LOGIN-049": [
+      33
+    ],
+    "TC-LOGIN-051": [
+      33
+    ],
+    "TC-LOGIN-052": [
+      33
+    ],
+    "TC-LOGIN-059": [
+      34,
+      94
+    ],
+    "TC-LOGIN-061": [
+      34,
+      94
+    ],
+    "TC-LOGIN-062": [
+      116
+    ],
+    "TC-LOGIN-092": [
+      116
+    ],
+    "TC-LOGIN-093": [
+      116
+    ],
+    "TC-LOGIN-094": [
+      120
+    ],
+    "TC-LOGIN-097": [
+      121
+    ],
+    "TC-LOGIN-098": [
+      121
+    ],
+    "TC-LOGIN-099": [
+      120
+    ],
+    "TC-LOGIN-100": [
+      120
+    ],
+    "TC-LOGIN-101": [
+      121
+    ],
+    "TC-LOGIN-102": [
+      120
+    ],
+    "TC-LOGIN-103": [
+      121
+    ],
+    "TC-LOGIN-104": [
+      120
+    ],
+    "TC-LOGIN-105": [
+      122
+    ],
+    "TC-LOGIN-106": [
+      122
+    ],
+    "TC-LOGIN-107": [
+      122
+    ],
+    "TC-LOGIN-109": [
+      123
+    ],
+    "TC-LOGIN-110": [
+      123
+    ],
+    "TC-LOGIN-113": [
+      120
+    ],
+    "TC-LOGIN-116": [
+      124
+    ],
+    "TC-STATUS-007": [
+      123
+    ],
+    "TC-STATUS-026": [
+      125
+    ],
+    "TC-STATUS-028": [
+      125
+    ],
+    "TC-STATUS-030": [
+      125
+    ],
+    "TC-STATUS-031": [
+      125
+    ],
+    "TC-STATUS-033": [
+      125
+    ],
+    "TC-STATUS-034": [
+      125
+    ],
+    "TC-STATUS-054": [
+      30
+    ],
+    "TC-STATUS-062": [
+      30
+    ],
+    "TC-STATUS-065": [
+      130
+    ],
+    "TC-STATUS-066": [
+      125
+    ],
+    "TC-STATUS-067": [
+      125
+    ],
+    "TC-STATUS-068": [
+      125
+    ],
+    "TC-STATUS-069": [
+      125
+    ],
+    "TC-STATUS-072": [
+      130
+    ],
+    "TC-STATUS-073": [
+      130
+    ],
+    "TC-STATUS-086": [
+      130
+    ],
+    "TC-STATUS-088": [
+      121
+    ],
+    "TC-STATUS-091": [
+      121
+    ],
+    "TC-STATUS-092": [
+      121
+    ],
+    "TC-STATUS-093": [
+      121
+    ],
+    "TC-STATUS-094": [
+      122
+    ],
+    "TC-STATUS-095": [
+      122
+    ],
+    "TC-STATUS-096": [
+      122
+    ],
+    "TC-STATUS-097": [
+      123
+    ],
+    "TC-STATUS-098": [
+      123
+    ],
+    "TC-STATUS-099": [
+      123
+    ],
+    "TC-STATUS-102": [
+      127
+    ],
+    "TC-STATUS-103": [
+      131
+    ]
+  }
+}

@@ -6,6 +6,7 @@
 //   Passed                không assertion nào fail
 // Assertion [INFO] và assertion bị Skipped không ảnh hưởng trạng thái.
 // Test chạy lặp nhiều lần (newman -n) được báo từng lần; trạng thái chung là trạng thái nặng nhất.
+// Logic đọc và phân loại nằm ở scripts/ket_qua.js (dùng chung với scripts/cong_ci.js).
 //
 //   node scripts/tong_hop.js [--csv testcases/api1_login.csv] [--out reports/x.md] <file.json>...
 const fs = require('fs');
@@ -23,8 +24,7 @@ if (!opt.files.length) {
   process.exit(2);
 }
 
-const NAME = /^(TC-[A-Z]+-\d+) (B\d+) \[(SETUP|TL|CC|SL|INFO)\] (.*)$/s;
-const ORDER = ['Passed', 'Passed, có đề xuất', 'Failed', 'Blocked'];
+const { ORDER, classify, docKetQua } = require('./ket_qua');
 const num = (tc) => tc.replace(/^TC-[A-Z]+-/, '');
 
 function short(s, n) {
@@ -32,74 +32,8 @@ function short(s, n) {
   return s.length > n ? s.slice(0, n) + `… (${s.length} ký tự)` : s;
 }
 
-function responseBody(res) {
-  if (!res || !res.stream) return '';
-  return Buffer.from(res.stream.data || res.stream).toString('utf8');
-}
-
-// tests: mã TC → Map(lần chạy → danh sách assertion)
-const tests = new Map();
-const unnamed = [];
-const totals = { requests: 0, assertions: 0, failed: 0 };
-for (const file of opt.files) {
-  if (!fs.existsSync(file)) {
-    console.error('tong_hop: không có file ' + file + ', bỏ qua');
-    continue;
-  }
-  const run = JSON.parse(fs.readFileSync(file, 'utf8')).run;
-  const st = run.stats || {};
-  if (st.assertions) {
-    totals.requests += st.requests.total;
-    totals.assertions += st.assertions.total;
-    totals.failed += st.assertions.failed;
-  }
-  // Reporter JSON ghi lặp một execution khi script của request có pm.sendRequest;
-  // mỗi request thực gửi đi chỉ được tính một lần.
-  const seen = new Set();
-  for (const ex of run.executions) {
-    const cur = ex.cursor || {};
-    const key = `${cur.ref}|${cur.position}|${cur.iteration}|${cur.httpRequestId}`;
-    if (ex.cursor && seen.has(key)) continue;
-    seen.add(key);
-    const req = ex.request || {};
-    const res = ex.response;
-    const step = {
-      request: `${req.method || ''} /${req.url ? (req.url.path || []).join('/') : ''}`,
-      requestBody: req.body && req.body.raw,
-      code: res ? res.code : null,
-      contentType: res && res.header ? (res.header.find((h) => /^content-type$/i.test(h.key)) || {}).value : undefined,
-      body: responseBody(res),
-      error: ex.requestError ? String(ex.requestError.message || ex.requestError) : '',
-    };
-    for (const a of ex.assertions || []) {
-      const m = a.assertion.match(NAME);
-      if (!m) {
-        unnamed.push(a.assertion);
-        continue;
-      }
-      const [, tc, buoc, level, text] = m;
-      const iter = `${file}#${cur.iteration || 0}`;
-      if (!tests.has(tc)) tests.set(tc, new Map());
-      if (!tests.get(tc).has(iter)) tests.get(tc).set(iter, []);
-      tests.get(tc).get(iter).push({ buoc, level, text, skipped: !!a.skipped, failed: !!a.error, message: a.error ? a.error.message : '', step });
-    }
-  }
-}
-
-function classify(list) {
-  const failed = (lv) => list.some((a) => a.failed && lv.includes(a.level));
-  if (failed(['SETUP'])) return 'Blocked';
-  if (failed(['TL', 'CC'])) return 'Failed';
-  if (failed(['SL'])) return 'Passed, có đề xuất';
-  return 'Passed';
-}
-
-const status = new Map(); // mã TC → { overall, runs: [trạng thái từng lần] }
-for (const [tc, runs] of tests) {
-  const each = [...runs.values()].map(classify);
-  const overall = ORDER[Math.max(...each.map((s) => ORDER.indexOf(s)))];
-  status.set(tc, { overall, runs: each });
-}
+// tests: mã TC → Map(lần chạy → danh sách assertion); status: mã TC → { overall, runs }
+const { tests, status, totals, unnamed } = docKetQua(opt.files);
 const allTc = [...status.keys()].sort();
 const inState = (s, list) => list.filter((tc) => status.get(tc).overall === s);
 

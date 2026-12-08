@@ -1,0 +1,91 @@
+# Chạy Newman cho ba API trên EShop backend (SUT) rồi so kết quả với postman/data/known_bugs.json.
+#
+# Pipeline đỏ khi có test Failed hoặc Blocked không nằm trong known_bugs.json (lỗi mới), khi một file
+# kết quả bị thiếu, hoặc khi một test có ở lần chạy chính thức nhưng không chạy ở CI.
+# Test nằm trong danh sách mà nay Passed chỉ được cảnh báo trong job summary.
+# Collection không bị sửa và không assertion nào bị bỏ qua: cổng chỉ đối chiếu kết quả.
+#
+# Để ngoài cổng CI (lý do chi tiết ở scripts/ci_run.sh và README):
+#   - folder chạy lặp gửi request đồng thời: TC-LOGIN-116, TC-CHECKOUT-095, TC-STATUS-103.
+#     Kết quả phụ thuộc thứ tự SUT xử lý request (116 fail 1/5 lần, 103 fail 13/20 lần ở lần chạy chính thức),
+#     nên đưa vào cổng sẽ làm pipeline đỏ/xanh ngẫu nhiên.
+#   - `g2-slow` của API-1: chờ 28–32 giây quanh mốc mở khóa tài khoản 30 giây (khoảng 160 giây);
+#     độ trễ của máy chạy dùng chung có thể đẩy request qua mốc, kết quả không ổn định.
+name: API tests (Newman)
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  api-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      SUT_DIR: ${{ github.workspace }}/eshop-sut
+    defaults:
+      run:
+        working-directory: hw06
+    steps:
+      - name: Checkout repo bài làm
+        uses: actions/checkout@v4
+        with:
+          path: hw06
+
+      - name: Checkout SUT ttbhanh/eshop-sut @ 85af3ba
+        uses: actions/checkout@v4
+        with:
+          repository: ttbhanh/eshop-sut
+          ref: 85af3ba875c88283615e22cb108f13e2fccaf0e9
+          path: eshop-sut
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: hw06/package-lock.json
+
+      - name: Cài Newman và reporter
+        run: npm ci
+
+      - name: Cài backend của SUT
+        working-directory: eshop-sut/backend
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install --no-audit --no-fund; fi
+
+      - name: Chạy ba API (mỗi API sau một lần reset SUT)
+        run: scripts/ci_run.sh run
+
+      - name: Cổng CI so với known_bugs.json
+        run: node scripts/cong_ci.js --out reports/ci/cong_ci.md $(scripts/ci_run.sh files)
+
+      - name: Ghi bảng tổng hợp vào job summary
+        if: always()
+        run: |
+          {
+            [ -f reports/ci/cong_ci.md ] && cat reports/ci/cong_ci.md
+            for n in 1 2 3; do
+              f="reports/ci/api${n}_tong_hop.md"
+              [ -f "$f" ] || continue
+              echo; echo "---"; echo
+              # Phần đầu của bảng tổng hợp (trước các mục chi tiết)
+              sed '/^## /,$d' "$f" | sed "1s/.*/# API-$n: tổng hợp kết quả CI/"
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Tải báo cáo lên làm artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bao-cao-ci
+          path: |
+            hw06/reports/ci/*.html
+            hw06/reports/ci/*.md
+          if-no-files-found: warn
+
+      - name: Dừng SUT
+        if: always()
+        run: scripts/sut.sh stop
