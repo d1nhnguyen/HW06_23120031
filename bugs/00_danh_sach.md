@@ -54,3 +54,68 @@ Không soạn issue mới cho bốn hiện tượng trên.
 | 10 | Request thiếu, `null` hoặc rỗng mật khẩu trong lúc đếm sai bị tính như một lần sai; sau đó đăng nhập đúng nhận `403` | 047, 048, 049 | L-16 | Không tính request sai cấu trúc vào bộ đếm (phần mã `400` là BUG-74) |
 | 11 | Sau 32 giây đăng nhập vẫn bị từ chối; bộ đếm chưa về 0 | 055, 060 | L-08, L-09 | Xem #34 |
 | 12 | Response thành công không khớp schema `LoginSuccess` | 092, 093 | L-01, L-02 | Xem #116 |
+
+---
+
+# Danh sách bug của API-2 `POST /api/checkout`
+
+| Mục | Nội dung |
+| --- | --- |
+| Nguồn | Lần chạy chính thức ngày 08/12/2026 (`reports/api2_tong_hop.md`, commit `179b122`): 99 test, 95 Failed. Bảng nhóm hiện tượng H1–H9 ở mục "Phân tích: nhóm hiện tượng của các test Failed" của file đó. Khảo sát TC-CHECKOUT-095: `reports/api2_race_tong_hop.md` |
+| SUT | `d1nhnguyen/eshop-sut`, commit `85af3ba` |
+| Đối chiếu trùng | `gh issue list -R d1nhnguyen/eshop-sut --state all --limit 300` ngày 08/12/2026: 119 issue (số BUG cao nhất trên GitHub là BUG-73). Đã đọc thân và bình luận của #4, #5, #6, #48, và tìm từ khóa trong tiêu đề, thân, bình luận của cả 119 issue. Đã đối chiếu thêm với các nháp BUG-74 → BUG-78 của API-1 (mục trên, chưa tạo issue) |
+| Quy tắc | Chỉ assertion `[TL]` hoặc `[CC]` fail mới thành bug; assertion `[SL]` fail là đề xuất cải thiện (mục 3). Hiện tượng đã có issue hoặc đã có nháp thì chỉ ghi tham chiếu (mục 2) |
+| Trạng thái | Nháp. Chưa tạo issue và chưa bình luận trên GitHub |
+
+Từ khóa đã tìm và không có issue nào trùng với bug mới: `403`, `401`, `token`, `jwt`, `orders/`, `my-orders`, `IDOR`, `xóa tài khoản`, `bị xóa`, `shipping`, `địa chỉ`, `stack`, `413`, `payload`, `text/html`. Các kết quả có được đều thuộc chức năng khác: #117 SQL injection, #118 API sản phẩm không cần token, #30 và #31 chuyển trạng thái đơn, #116 response đăng nhập, #50 màn hình Thanh toán thiếu thông tin nhận hàng (GUI). Từ `trùng đơn` chỉ khớp bình luận của #4 (xem mục 2).
+
+## 1. Bug mới
+
+| Mã | Tiêu đề issue | Test phát hiện | Mức căn cứ | Mức nghiêm trọng | Test của sinh viên? | Nháp |
+| --- | --- | --- | --- | --- | --- | --- |
+| BUG-79 | `[API] [BUG-79] [FR-08] POST /api/checkout trả 403 "Forbidden" thay vì 401 khi token sai định dạng, sai chữ ký hoặc bị giả mạo` | 038, 040, 042, 043, 045, 046, 061–065 (11 test) | Chuẩn chung | Minor / Thấp | Không | [BUG-79](issues/BUG-79.md) |
+| BUG-80 | `[API] [BUG-80] [FR-08] POST /api/checkout nhận shipping_address kiểu số, boolean, mảng, object hoặc null và tạo đơn với địa chỉ "12345", "1", "[object Object]" hoặc null` | 028, 029, 030, 031, 053, 085 | Chuẩn chung | Medium / Trung bình | Không | [BUG-80](issues/BUG-80.md) |
+| BUG-81 | `[API] [BUG-81] [FR-08] Body lớn hơn giới hạn gửi tới POST /api/checkout nhận 413 kèm trang HTML chứa stack trace và đường dẫn file trên server` | 094 | Chuẩn chung | Medium / Trung bình | Không | [BUG-81](issues/BUG-81.md) |
+| BUG-82 | `[API] [BUG-82] [FR-08] Token của tài khoản đã bị Admin xóa vẫn dùng được: POST /api/checkout tạo đơn cho tài khoản không còn tồn tại` | 096 | Chuẩn chung (K-17) | Major / Cao | **Có** (TC-CHECKOUT-096, `SV-02`) | [BUG-82](issues/BUG-82.md) |
+| BUG-83 | `[API] [BUG-83] [FR-11] GET /api/orders/:id trả đơn hàng của người khác khi không gửi token hoặc dùng token của tài khoản khác` | 098 | Tài liệu (`SPEC` L112, `SRS` L166, L279) | Critical / Cao | **Có** (TC-CHECKOUT-098, `SV-04`) | [BUG-83](issues/BUG-83.md) |
+
+Ghi chú:
+
+- **BUG-83 thuộc API khác.** API bị lỗi là `GET /api/orders/:id` (FR-11), không phải `POST /api/checkout`. Test 098 dùng checkout để dựng đơn rồi kiểm quyền đọc đơn đó.
+- Trong các test 095–099 của sinh viên:
+  - 096 và 098 có assertion `[TL]`/`[CC]` fail ở hiện tượng chưa có issue, nên tìm ra BUG-82, BUG-83.
+  - 095 và 097 chỉ fail ở hiện tượng đã có issue (#4, #5; mục 2).
+  - 099 là Passed, có đề xuất (mục 3).
+- BUG-79 không làm lọt request: không token giả mạo nào tạo được đơn, các assertion `[TL]` "không tạo đơn, giỏ còn nguyên" đều pass. Chỉ mã trạng thái sai. Thiếu tiền tố `Bearer` (039) hoặc chỉ có `Bearer` (041) nhận đúng `401`; hai test này pass.
+- BUG-81 cùng dạng với BUG-75 (trang lỗi HTML có stack trace khi đọc body thất bại) nhưng khác nguyên nhân (body quá lớn, không phải JSON hỏng). Có thể gộp với BUG-75 khi tạo issue; nháp BUG-81 đã ghi điều này.
+- Các nháp này không ghi phần `total_amount: null` của đơn (thấy trong BUG-82, BUG-83) vì đó là hiện tượng của #5.
+
+## 2. Bug đã có issue hoặc đã có nháp
+
+| Issue / nháp | Tiêu đề (rút gọn) | Test của HW06 gặp lại | Điểm mới từ tầng API có thể bình luận thêm |
+| --- | --- | --- | --- |
+| #4 `[BUG-04]` | Thanh toán xong không xóa sản phẩm trong giỏ hàng | H1, 69 test: checkout trả `200` mà `GET /api/cart` sau đó vẫn còn hàng (danh sách ở bảng H1 của `reports/api2_tong_hop.md`). H4: 048, 055, 095 | Tái hiện hoàn toàn qua API, không cần giao diện. Giỏ không được xóa ở mọi biến thể: tài khoản admin (037), giỏ nhiều sản phẩm (049), cùng sản phẩm thêm hai lần (051), hai lần đặt liên tiếp (052, 097: giỏ của lần đặt thứ hai còn cả dòng của lần thứ nhất). **Hệ quả đặt trùng đơn** (bình luận của #4 đã nêu ở giao diện): gửi lại đúng request checkout ngay sau lần thành công tạo đơn thứ hai, cả khi gửi bằng cùng token (048) và bằng token khác của cùng tài khoản (055). Ba request gửi đồng thời trên một giỏ (095) tạo 3 đơn ở 20/20 lần lặp chính thức và 60/60 lần khảo sát. **Đây không phải lỗi xử lý đồng thời**: gửi lần lượt cũng tạo thêm đơn, nên 095 cùng gốc với 048, 055 |
+| #5 `[BUG-05]`, #6 `[BUG-06]` | Thanh toán dùng số tiền người dùng nhập; số tiền thanh toán âm | H2, 26 test: 001–021, 047, 057, 088, 095, 097 | Đơn lưu nguyên giá trị client gửi với mọi kiểu: số lệch tổng giỏ (002, 003, 015, 016, 018), `0` (004), số âm (005, 017; #6), số thập phân (006), số rất lớn tới `9007199254740992` (007, 019, 020), chuỗi số (009, lưu thành số), chuỗi `"abc"` và `""` (010, 011), mảng hoặc object lưu thành `"[object Object]"` (012, 013), `true` lưu thành `1` (014). **Không gửi `total_amount` thì đơn có `total_amount: null`** (001, 095, 097), dù SRS L105 yêu cầu backend tự tính; giá trị `null` hoặc `1e309` (008, 021) cũng cho `null`. Body là mảng bọc một object đúng (088) vẫn tạo đơn với tổng `null` |
+| #48 `[GUI] [BUG-02]` | Giỏ trống vẫn tạo được đơn hàng | H3: 047, 057 | Ở tầng API, tài khoản chưa từng đặt hàng, giỏ trống vẫn checkout được (`200`) và đơn mang đúng `total_amount` client gửi (047: `200000` cho giỏ rỗng). **057 không phải lỗi lộ giỏ giữa hai tài khoản:** B có giỏ trống gửi `total_amount` bằng tổng giỏ của A (TA) và nhận đơn tổng TA. Giỏ của A không bị đọc hay xóa; đơn của B chỉ mang con số B tự gửi. Đây là hệ quả của #5 cộng #48. Riêng phần "giỏ trống phải bị từ chối" chỉ ở mức Suy luận (K-03), là đề xuất ở mục 3 |
+| BUG-75 (nháp API-1) | Body JSON hỏng nhận trang HTML có stack trace | 087 | Xảy ra cả ở `POST /api/checkout`: JSON thiếu `}` cuối nhận `400` kèm trang HTML `SyntaxError` có stack trace. Khi tạo issue nên ghi đây là hành vi chung của backend, không riêng `/api/login` |
+| BUG-76 (nháp API-1) | `Content-Type` không phải JSON làm server trả `500` có stack trace | 089, 090 | Xảy ra cả ở `POST /api/checkout` với `text/plain` và `application/x-www-form-urlencoded`: `500`, trang HTML `TypeError: Cannot destructure property 'total_amount' of 'req.body'` chỉ tới `server.js:299`. Giỏ còn nguyên, không có đơn mới |
+| BUG-77 (nháp API-1) | Sai HTTP method nhận trang HTML "Cannot GET" | 091, 092 | `PUT /api/checkout` và `GET /api/checkout` nhận `404` HTML "Cannot PUT/GET /api/checkout". Không tạo đơn, giỏ còn nguyên |
+
+Không soạn issue mới cho các hiện tượng trên.
+
+## 3. Đề xuất cải thiện (assertion `[SL]` fail, không tính là bug)
+
+| # | Hiện tượng | Test | Quyết định oracle | Đề xuất |
+| --- | --- | --- | --- | --- |
+| 1 | `total_amount` sai kiểu (`null`, chuỗi, mảng, object, boolean) vẫn nhận `200` thay vì `400` | 008–014 | K-06 | Kiểm kiểu của `total_amount` nếu còn đọc trường này (phần lưu giá trị client gửi là #5) |
+| 2 | Không gửi `shipping_address`, gửi chuỗi rỗng hoặc chỉ khoảng trắng vẫn tạo đơn | 025, 026, 027 | K-04, K-05, C-12 | Bắt buộc địa chỉ không rỗng, hoặc lấy địa chỉ mặc định của hồ sơ khi không gửi |
+| 3 | `shipping_address` dài 501 và 10 000 ký tự vẫn nhận `200` | 034, 035 | K-04, C-12 | Giới hạn độ dài, trả `400` hoặc `413` |
+| 4 | Giỏ trống checkout nhận `200` thay vì `400` (kể cả lần gửi lại sau khi giỏ đáng lẽ đã trống) | 047, 048, 055, 057 | K-03, K-10 | Từ chối giỏ trống bằng `400` (xem #48, #4) |
+| 5 | Body là mảng nhận `200` thay vì `400` | 088 | K-05 | Kiểm body là JSON object |
+| 6 | Sản phẩm trong giỏ đã bị admin xóa vẫn checkout được | 060 | K-15 | Từ chối hoặc loại sản phẩm không còn tồn tại khỏi đơn |
+| 7 | Giá sản phẩm bị admin đổi sau lúc thêm giỏ: đơn không mang tổng theo giá mới | 058, 059 | K-15 | Tính tổng theo giá hiện tại trong bảng sản phẩm |
+| 8 | Sai `Content-Type` không trả `{400, 415}` | 089, 090 | C-05 | Trả `415` hoặc `400` (phần `500` là BUG-76) |
+| 9 | Sai HTTP method trả `404` thay vì `405` | 091, 092 | C-06 | Trả `405` kèm header `Allow` (phần body HTML là BUG-77) |
+| 10 | Response có header `X-Powered-By` | 082, 099 (SV) | C-13 | Tắt header này |
+| 11 | Ba request đồng thời đều nhận `200` thay vì 1 thành công, 2 bị từ chối | 095 (SV) | K-03, K-10 | Như mục 4; nguyên nhân là #4 |
+| 12 | Token của tài khoản đã xóa nhận `200`, không thuộc `{401, 403}` | 096 (SV) | K-17, C-03 | Xem BUG-82 |
