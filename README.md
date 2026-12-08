@@ -1,10 +1,12 @@
 # HW06 – API Testing (23120031)
 
-Kiểm thử API backend của EShop ([ttbhanh/eshop-sut](https://github.com/ttbhanh/eshop-sut)) bằng **Postman + Newman**.
+Kiểm thử API backend của EShop ([ttbhanh/eshop-sut](https://github.com/ttbhanh/eshop-sut), commit `85af3ba`) bằng **Postman + Newman**, tích hợp CI trên GitHub Actions.
 
-**Repo bài làm (public):** https://github.com/d1nhnguyen/HW06_23120031
+- **Repo bài làm (public):** https://github.com/d1nhnguyen/HW06_23120031
+- **Issue:** https://github.com/d1nhnguyen/eshop-sut/issues (nhãn `HW06`)
+- **Báo cáo chính:** [report/BAO_CAO.md](report/BAO_CAO.md)
 
-## Ba API được chọn (lựa chọn 1)
+## Ba API được chọn (bộ 1)
 
 | # | Pool | Endpoint | Yêu cầu |
 |---|---|---|---|
@@ -12,21 +14,73 @@ Kiểm thử API backend của EShop ([ttbhanh/eshop-sut](https://github.com/ttb
 | API-2 | B | `POST /api/checkout` | FR-08 |
 | API-3 | C | `PUT /api/admin/orders/:id/status` | FR-18, FR-10 |
 
+## Test summary
+
+Số API: <!--n:so_api-->3<!--/n-->. Số liệu của lần chạy chính thức, điền bằng `python3 scripts/so_lieu.py`:
+
+<!-- so_lieu:tom_tat -->
+| API | AI sinh (bản thô) | AI, sau khi loại trùng | Sinh viên thêm | Đã chạy | Passed | Passed, có đề xuất | Failed | Blocked | Bug mới | Issue có từ trước gặp lại |
+|---|---|---|---|---|---|---|---|---|---|---|
+| API-1 `POST /api/login` | 116 | 113 | 5 | 118 | 43 | 31 | 44 | 0 | 5 | 4 |
+| API-2 `POST /api/checkout` | 97 | 94 | 5 | 99 | 3 | 1 | 95 | 0 | 5 | 4 |
+| API-3 `PUT /api/admin/orders/:id/status` | 107 | 102 | 5 | 107 | 75 | 3 | 29 | 0 | 2 | 1 |
+| **Tổng (3 API)** | **320** | **309** | **15** | **324** | **121** | **35** | **168** | **0** | **12** | **9** |
+<!-- /so_lieu:tom_tat -->
+
+- **AI sinh (bản thô):** test do AI sinh qua bốn lượt G1 → G4. Cột kế bên là số còn lại sau khi loại test trùng lúc gộp.
+- **Sinh viên thêm:** test của bước Extend.
+- **Đã chạy:** số test chạy bằng Newman.
+- **Kết quả:**
+  - **Failed:** có assertion mức Tài liệu hoặc Chuẩn chung fail.
+  - **Passed, có đề xuất:** chỉ assertion mức Suy luận fail. Không tính là bug.
+  - **Blocked:** điều kiện dựng dữ liệu fail.
+- **Bug mới:** issue tạo trên `d1nhnguyen/eshop-sut`.
+- **Issue có từ trước gặp lại:** issue đã có trên repo trước HW06, gắn với test Failed của bài.
+
+Chi tiết từng test ở [report/23120031_HW06_testcases.xlsx](report/23120031_HW06_testcases.xlsx); bug ở [bugs/README.md](bugs/README.md).
+
+## Bảng tự chấm
+
+Theo mục 15 "Assessment Template" của đề.
+
+| No. | Criteria | Grade | Self-Assessed Grade |
+|---|---|---|---|
+| 1 | API 1 — full pipeline (generate + audit + extend + execute + bugs) | 30 | |
+| 2 | API 2 — full pipeline (same criteria) | 30 | |
+| 3 | API 3 — full pipeline (same criteria) | 30 | |
+| 4 | Agent Skills (AI-driven test generator) | 10 | |
+| | **Total** | **100** | |
+
+## Hồ sơ theo yêu cầu nộp bài
+
+| Yêu cầu | File |
+|---|---|
+| Báo cáo chính (API testing và AI audit) | [report/BAO_CAO.md](report/BAO_CAO.md), [ai/AI_Audit_Report.md](ai/AI_Audit_Report.md) |
+| Postman collection, Newman report, danh sách tính năng Postman | [postman/collection.json](postman/collection.json), `reports/*.html`, [report/postman_features.md](report/postman_features.md) |
+| Báo cáo CI/CD | [ci/README.md](ci/README.md), workflow [.github/workflows/api-tests.yml](.github/workflows/api-tests.yml) |
+| Excel test case và test summary | [report/23120031_HW06_testcases.xlsx](report/23120031_HW06_testcases.xlsx) |
+| Sơ đồ và pseudocode của bộ sinh test | [skill-design/](skill-design/README.md); Agent Skill ở [.claude/skills/eshop-api-testgen/](.claude/skills/eshop-api-testgen/SKILL.md) |
+| OpenAPI (AI sinh, đã audit) | [spec/openapi.yaml](spec/openapi.yaml), [spec/openapi_audit.md](spec/openapi_audit.md) |
+| Bug report kèm ảnh issue | [bugs/README.md](bugs/README.md), [bugs/00_danh_sach.md](bugs/00_danh_sach.md) |
+| AI Critique, AI Audit Report, nhật ký prompt | [ai/AI_Critique.md](ai/AI_Critique.md), [ai/AI_Audit_Report.md](ai/AI_Audit_Report.md), [ai/prompt_log.md](ai/prompt_log.md) |
+| Git commit log | [git_log.txt](git_log.txt) |
+
 ## Cấu trúc thư mục
 
 | Thư mục | Nội dung |
 |---|---|
-| `spec/` | Bản sao `api_specification.md` của SUT, `openapi.yaml`, bảng oracle |
-| `testcases/` | Test case dạng CSV cho từng API; `raw/` giữ output đầu tiên của AI, `audit/` giữ kết quả rà soát |
-| `postman/` | `collection.json`, environment, data file |
-| `reports/` | Báo cáo Newman (HTML) theo từng lần chạy |
-| `evidence/` | Ảnh chụp console `X-Student-Id`, Postman, CI, issue |
-| `bugs/` | Danh sách bug và bản nháp issue |
-| `ci/` | Báo cáo CI/CD (workflow ở `.github/workflows/`) |
-| `skill-design/` | Sơ đồ và pseudocode của bộ sinh test (skill ở `.claude/skills/`) |
-| `report/` | Báo cáo chính và báo cáo từng bước |
-| `ai/` | AI Audit Report, AI Critique, prompt log |
-| `scripts/` | Script điều khiển SUT và script phụ trợ |
+| `spec/` | Bản sao `api_specification.md` của SUT; bảng oracle `00_oracle.md`; `openapi.yaml` và file audit; `raw/` giữ bản đầu của AI |
+| `testcases/` | CSV 19 cột cho từng API; `apiN_*_gop.md` ghi cách gộp bốn lượt; `raw/` giữ output thô của từng lượt; `audit/` giữ kết quả rà soát |
+| `postman/` | `collection.json` (dựng bằng script từ CSV), `defs/` (định nghĩa test và luật đổi câu thành assertion), `lib/`, `schemas/`, hai environment, `globals.json`, `data/` (data file của G1 API-1, `known_bugs.json`) |
+| `reports/` | Kết quả lần chạy chính thức: báo cáo HTML và JSON của Newman, `apiN_tong_hop.md` (do script sinh), `apiN_phan_tich.md`, khảo sát các test chạy lặp. `reports/ci/` là kết quả chạy CI ở máy, không vào git |
+| `evidence/` | Ảnh: `console/` (Postman Console có `X-Student-Id`), `newman/` (terminal), `postman/`, `ci/`, `issues/` |
+| `bugs/` | Bug report, danh sách bug theo API, `issues/BUG-NN.md` (nội dung từng issue) |
+| `ci/` | Báo cáo CI/CD |
+| `skill-design/` | Sơ đồ (draw.io, PNG) và pseudocode của bộ sinh test |
+| `.claude/skills/` | Agent Skill `eshop-api-testgen` |
+| `report/` | Báo cáo chính, Excel, báo cáo tính năng Postman |
+| `ai/` | AI Audit Report, AI Critique, nhật ký prompt |
+| `scripts/` | Điều khiển SUT, dựng collection, chạy và tổng hợp, cổng CI, chụp ảnh, sinh số liệu và hồ sơ |
 
 ## Chạy
 
@@ -34,42 +88,37 @@ Cần Node.js ≥ 18 và mã nguồn SUT ở `../../eshop-sut-main` (hoặc đ�
 
 ```bash
 npm install
-scripts/sut.sh reset     # bật backend cổng 3000, dữ liệu về seed
-npm run smoke            # gọi thử ba endpoint, báo cáo ở reports/00_smoke.html
+scripts/sut.sh reset       # bật backend cổng 3000, dữ liệu về seed
+npm run smoke              # gọi thử ba endpoint, báo cáo ở reports/00_smoke.html
+
+npm run test:api1          # mỗi lệnh: reset SUT một lần, chạy mọi folder của API, tổng hợp vào reports/apiN_tong_hop.md
+npm run test:api2
+npm run test:api3
+npm run test:api1:g3       # chạy một folder (g1, g2, g2-slow, g3, g4, sv, race; API-2 có thêm g2-product)
 scripts/sut.sh stop
 ```
 
-Mọi request mang header `X-Student-Id: 23120031`, gắn bởi pre-request script cấp collection (giá trị lấy từ biến collection `studentId`).
+- **Header `X-Student-Id`.** Mọi request mang `X-Student-Id: 23120031`, gắn bởi pre-request script cấp collection; giá trị lấy từ biến collection `studentId`. Request phụ gửi bằng `pm.sendRequest` cũng mang header này.
+- **Dựng lại collection** sau khi sửa CSV hoặc `postman/defs/`: `npm run build`.
+- **Mock:** `npm run test:mock` chạy folder `00 Mock` trên mock server Postman. Bản cục bộ: `npm run mock:local` rồi `npm run test:mock:local`.
+- **CI ở máy:** `SUT_DIR=<thư mục eshop-sut> scripts/ci_run.sh run`, rồi `node scripts/cong_ci.js --out reports/ci/cong_ci.md $(scripts/ci_run.sh files)`. Chi tiết ở [ci/README.md](ci/README.md).
 
-## CI/CD (GitHub Actions)
-
-Workflow [`.github/workflows/api-tests.yml`](.github/workflows/api-tests.yml) chạy khi push và khi có pull request:
-
-1. Checkout repo này và SUT [`ttbhanh/eshop-sut`](https://github.com/ttbhanh/eshop-sut) tại commit `85af3ba` vào thư mục riêng; cài Newman và backend.
-2. `scripts/ci_run.sh run`: với từng API, reset SUT một lần (`scripts/sut.sh reset`, đặt `SUT_DIR`) rồi chạy các folder của cổng CI bằng Newman với `--suppress-exit-code`. Báo cáo ghi vào `reports/ci/`, không ghi đè kết quả của lần chạy chính thức trong `reports/`.
-3. `scripts/cong_ci.js`: xếp trạng thái test bằng cùng logic với `scripts/tong_hop.js` (`scripts/ket_qua.js`) rồi so với [`postman/data/known_bugs.json`](postman/data/known_bugs.json).
-   - **Đỏ** khi có test Failed hoặc Blocked không nằm trong danh sách, khi thiếu file kết quả, hoặc khi một test có ở lần chạy chính thức mà không chạy ở CI.
-   - **Cảnh báo** (không đỏ) khi test trong danh sách nay Passed: bug có thể đã được sửa.
-   - Collection không bị sửa, không assertion nào bị bỏ qua.
-4. Bảng kết quả của cổng và phần đầu của `reports/ci/apiN_tong_hop.md` được ghi vào job summary; báo cáo HTML và các bảng `.md` được tải lên làm artifact `bao-cao-ci`.
-
-`postman/data/known_bugs.json` ánh xạ mỗi test Failed ở lần chạy chính thức của ba API tới số issue trên [`d1nhnguyen/eshop-sut`](https://github.com/d1nhnguyen/eshop-sut/issues). File được sinh bằng `node scripts/sinh_known_bugs.js` từ `reports/apiN_tong_hop.md`, `bugs/00_danh_sach.md` và bảng nhóm hiện tượng trong `reports/apiN_phan_tich.md`; script dừng nếu có test không tìm được issue. Không sửa tay file này.
-
-### Để ngoài cổng CI
-
-| Folder | Test | Lý do |
-|---|---|---|
-| `API-1 SV Race` | TC-LOGIN-116 | Ba request đăng nhập sai gửi đồng thời; kết quả phụ thuộc thứ tự SUT xử lý (fail 1/5 lần ở lần chạy chính thức, 38/60 lần ở khảo sát). Cổng sẽ đỏ/xanh ngẫu nhiên |
-| `API-2 SV Race` | TC-CHECKOUT-095 | Ba request checkout đồng thời, chạy lặp 20 lần; là phép đo tần suất lỗi xử lý đồng thời, kết quả phụ thuộc thời điểm request đến |
-| `API-3 SV Race` | TC-STATUS-103 | Hai request đổi trạng thái đồng thời, chạy lặp 20 lần; fail 13/20 lần ở lần chạy chính thức, số lần thay đổi giữa các lần chạy |
-| `API-1 G2 Slow` | Các test chờ 28–32 giây | Kiểm mốc mở khóa tài khoản 30 giây (khoảng 160 giây chờ). Độ trễ của máy chạy CI dùng chung có thể đẩy request qua mốc, làm kết quả không ổn định |
-
-Các folder này vẫn chạy được ở máy bằng `npm run test:api1:race`, `test:api2:race`, `test:api3:race`, `test:api1:g2-slow`; kết quả của chúng nằm trong lần chạy chính thức.
-
-Chạy thử chuỗi lệnh của CI ở máy:
+Sinh lại hồ sơ:
 
 ```bash
-npm ci
-SUT_DIR=<thư mục eshop-sut> scripts/ci_run.sh run
-node scripts/cong_ci.js --out reports/ci/cong_ci.md $(scripts/ci_run.sh files)
+python3 scripts/so_lieu.py            # điền số liệu vào README.md, report/BAO_CAO.md, bugs/README.md (--kiem: chỉ kiểm)
+python3 scripts/xuat_excel.py         # report/23120031_HW06_testcases.xlsx (cần openpyxl)
+python3 scripts/xuat_prompt_log.py    # ai/prompt_log.md từ log Claude Code trên máy sinh viên
+git log --graph --all --stat > git_log.txt
 ```
+
+## CI/CD
+
+Workflow [`.github/workflows/api-tests.yml`](.github/workflows/api-tests.yml) chạy khi push và khi có pull request:
+1. Checkout SUT ở commit `85af3ba`.
+2. Chạy Newman cho ba API.
+3. So test Failed/Blocked với [`postman/data/known_bugs.json`](postman/data/known_bugs.json). File này sinh bằng `scripts/sinh_known_bugs.js`; mỗi test Failed của lần chạy chính thức gắn với một số issue.
+
+Pipeline đỏ khi có test Failed/Blocked chưa có issue, khi thiếu file kết quả, hoặc khi có test của lần chạy chính thức không chạy ở CI. Collection không bị sửa và không assertion nào bị bỏ qua. Ba test chạy đồng thời và nhóm G2 Slow của API-1 để ngoài cổng vì kết quả phụ thuộc thời điểm.
+
+Cấu hình, ba lần chạy mẫu (xanh, đỏ, xanh) và ảnh ở [ci/README.md](ci/README.md).
