@@ -30,7 +30,8 @@ NOP = ROOT / "nop"
 LIMIT = 20_000_000   # 20 MB theo hệ thập phân, chặt hơn 20 MiB
 PNG_COLORS = 128
 
-MAIN_MD = ["README.md", "report/BAO_CAO.md", "ai/AI_Audit_Report.md", "ai/AI_Critique.md"]
+MAIN_MD = ["README.md", "report/BAO_CAO.md", "ai/AI_Audit_Report.md", "ai/AI_Critique.md", "ci/README.md",
+           "report/postman_features.md", "bugs/README.md", "skill-design/pseudocode.md", "ai/prompt_log.md"]
 
 # (mẫu đường dẫn, lý do) – các file đang theo dõi nhưng không đưa vào zip
 BO = [
@@ -121,7 +122,20 @@ def shrink_images(text, md_dir, tmp):
             parts.append(f"![{label}" + (f" (phần {k + 1}/{n})" if n > 1 else "") + f"]({out})")
         return "\n\n".join(parts)
 
-    return re.sub(r"!\[([^\]]*)\]\(([^)\s]+)\)", sub, text)
+    # không đụng vào ảnh nằm trong khối code (prompt_log.md chép nguyên văn câu trả lời của AI)
+    out, fence = [], None
+    for line in text.splitlines(keepends=True):
+        m = FENCE.match(line)
+        if m:
+            mark = m.group(1)
+            if fence is None:
+                fence = mark
+            elif mark[0] == fence[0] and len(mark) >= len(fence):
+                fence = None
+            out.append(line)
+            continue
+        out.append(line if fence is not None else re.sub(r"!\[([^\]]*)\]\(([^)\s]+)\)", sub, line))
+    return "".join(out)
 
 
 def build_pdf():
@@ -133,6 +147,8 @@ def build_pdf():
         text = rewrite_links(src.read_text(encoding="utf-8"), rel,
                              lambda r, is_img: is_img and (ROOT / r).exists(), files, dirs, warn)
         title = next((l[2:].strip() for l in text.splitlines() if l.startswith("# ")), src.stem)
+        # marker số liệu <!--n:key-->…<!--/n--> nằm trong ô bảng bị pandoc in nguyên văn (GitHub thì ẩn); bỏ marker, giữ số
+        text = re.sub(r"<!--/?n(:\w+)?-->", "", text)
         with tempfile.TemporaryDirectory() as tmp:
             text = shrink_images(text, src.parent, Path(tmp))
             html = Path(tmp) / "doc.html"
@@ -212,8 +228,9 @@ def stage(quantize):
         "   Ảnh PNG giữ nguyên bản gốc, không giảm màu (zip đã dưới 20 MB).",
         "",
         "3. PDF",
-        "   Mỗi file Markdown chính có bản PDF cùng tên, cùng thư mục: README, report/BAO_CAO, ai/AI_Audit_Report,",
-        "   ai/AI_Critique. Trong PDF, liên kết tới file của repo trỏ về GitHub; ảnh trong PDF là bản JPEG thu nhỏ.",
+        "   Các file Markdown chính có bản PDF cùng tên, cùng thư mục: " + ", ".join(m[:-3] for m in MAIN_MD) + ".",
+        "   Trong PDF, liên kết tới file của repo trỏ về GitHub; ảnh trong PDF là bản JPEG thu nhỏ, ảnh quá cao được",
+        "   cắt thành nhiều khúc vừa trang.",
         "",
         "4. Link repo: LINK_REPO.txt",
         "",

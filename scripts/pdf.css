@@ -5,7 +5,8 @@ h2 { font-size: 14pt; color: #1e3a8a; margin-top: 1.4em; page-break-after: avoid
 h3 { font-size: 12pt; page-break-after: avoid; }
 table { border-collapse: collapse; width: 100%; margin: 0.6em 0; font-size: 9pt; page-break-inside: auto; }
 tr { page-break-inside: avoid; }
-th, td { border: 1px solid #9ca3af; padding: 3px 5px; vertical-align: top; text-align: left; }
+th, td { border: 1px solid #9ca3af; padding: 3px 5px; vertical-align: top; text-align: left; overflow-wrap: break-word; }
+td code { white-space: normal; word-break: break-all; }
 th { background: #e5e7eb; }
 code { font-family: "Noto Sans Mono", "DejaVu Sans Mono", monospace; font-size: 8.5pt; background: #f3f4f6; padding: 0 2px; }
 pre { background: #f3f4f6; border: 1px solid #d1d5db; padding: 6px; white-space: pre-wrap; word-break: break-word; font-size: 8.5pt; }
