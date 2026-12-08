@@ -1,0 +1,2489 @@
+* commit f585f81db623d734a0bdcf8eda16a9c2b0391bfc
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Tue Dec 8 20:42:51 2026 +0700
+| 
+|     [docs] README: liên kết repo, bảng tóm tắt test, bảng tự chấm, danh mục hồ sơ, cấu trúc thư mục, cách chạy
+| 
+|  README.md | 137 +++++++++++++++++++++++++++++++++++++++++-------------------
+|  1 file changed, 93 insertions(+), 44 deletions(-)
+| 
+* commit b1623e3447c2e5babfc954608e9f78b61cd35e6c
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Tue Dec 8 20:40:59 2026 +0700
+| 
+|     [docs] AI Audit Report và nhật ký prompt xuất tự động từ log Claude Code của năm phiên
+| 
+|  ai/AI_Audit_Report.md      |  102 +
+|  ai/prompt_log.md           | 9198 ++++++++++++++++++++++++++++++++++++++++++
+|  scripts/xuat_prompt_log.py |  252 ++
+|  3 files changed, 9552 insertions(+)
+|   
+| * commit 0e05e92642d0584e16d9161b924167f84ffff1f3
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 20:36:36 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/111
+|       
+|       T3-Head-Moved-At: 1796736581 1
+|   
+|    ai/AI_Critique.md          |    9 +
+|    ai/prompt_log.md           | 9121 ++++++++++++++++++++++++++++++++++++++++
+|    scripts/xuat_prompt_log.py |  252 ++
+|    3 files changed, 9382 insertions(+)
+| 
+* commit 2b539cabd3a71b1715b8ee6913cd9ae6fa539ebc
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Tue Dec 8 20:29:41 2026 +0700
+| 
+|     [docs] Bug report: bảng 12 bug mới, issue có từ trước được gặp lại, ảnh chụp 12 issue
+| 
+|  bugs/README.md     | 135 +++++++++++++++++++++++++++++++++++++++++++++++++++
+|  scripts/so_lieu.py |  10 ++++
+|  2 files changed, 145 insertions(+)
+| 
+* commit 0842ca144a359015ce3f349ab2d6ddaeeeca5bb2
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Tue Dec 8 20:29:01 2026 +0700
+| 
+|     [docs] Báo cáo chính: phạm vi, oracle, năm bước của từng API, Postman, CI/CD, Agent Skill, giới hạn; số liệu điền bằng scripts/so_lieu.py
+| 
+|  report/BAO_CAO.md  | 366 +++++++++++++++++++++++++++++++++++++++++++++++++++
+|  scripts/so_lieu.py |  51 ++++++-
+|  2 files changed, 415 insertions(+), 2 deletions(-)
+| 
+* commit 6742b1367ca03f855a4ff89610c0b1ff09dc2874
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Tue Dec 8 20:25:34 2026 +0700
+| 
+|     [docs] Excel test case: ba sheet theo API kèm kết quả và bug, sheet Summary sinh từ CSV và kết quả chạy chính thức
+| 
+|  report/23120031_HW06_testcases.xlsx | Bin 0 -> 112982 bytes
+|  scripts/so_lieu.py                  | 438 ++++++++++++++++++++++++++++++++++
+|  scripts/xuat_excel.py               | 184 ++++++++++++++
+|  3 files changed, 622 insertions(+)
+|   
+| * commit 01bbfd1be459cf4ee4abf819222ce2ed71604b68
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 20:21:25 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/110
+|       
+|       T3-Head-Moved-At: 1796735595 1
+|   
+|    ai/AI_Critique.md          |    9 +
+|    ai/prompt_log.md           | 9121 ++++++++++++++++++++++++++++++++++++++++
+|    scripts/xuat_prompt_log.py |  252 ++
+|    3 files changed, 9382 insertions(+)
+|   
+| * commit 7937b80713329fb97677c68d6365722a62903564
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 20:21:25 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/109
+|       
+|       T3-Head-Moved-At: 1796735595 1
+|   
+| * commit 42bb8423a6be116a2c8a7a27732b4d777cdf7625
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 20:17:09 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/108
+|       
+|       T3-Head-Moved-At: 1796735595 1
+| 
+* commit c193e8bc423db3fd60d51abc193e8fdc1dfbf804
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Tue Dec 8 20:13:15 2026 +0700
+| 
+|     [ci] Ảnh job summary và mục đối chiếu yêu cầu
+| 
+|  ci/README.md                                    |  37 ++++++++++++++++++++--
+|  evidence/ci/23120031_ci_fail_20261208.png       | Bin 106192 -> 326717 bytes
+|  evidence/ci/23120031_ci_fail_ly_do_20261208.png | Bin 0 -> 339424 bytes
+|  evidence/ci/23120031_ci_pass_20261208.png       | Bin 100654 -> 332919 bytes
+|  postman/env_mock.json                           |   2 +-
+|  report/postman_features.md                      |   4 +--
+|  6 files changed, 38 insertions(+), 5 deletions(-)
+|   
+| * commit 5ad75ae4ca40fec36b14329e83417817cf9a5af0
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 20:11:17 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/107
+|       
+|       T3-Head-Moved-At: 1796733646 1
+|   
+|    ci/README.md                                    |  30 ++++++++++++++++++--
+|    evidence/ci/23120031_ci_fail_20261208.png       | Bin 106192 -> 326717 bytes
+|    evidence/ci/23120031_ci_fail_ly_do_20261208.png | Bin 0 -> 339424 bytes
+|    evidence/ci/23120031_ci_pass_20261208.png       | Bin 100654 -> 332919 bytes
+|    postman/env_mock.json                           |   2 +-
+|    report/postman_features.md                      |   4 +--
+|    6 files changed, 31 insertions(+), 5 deletions(-)
+|   
+| * commit 22a4524da2101614b21ed2e05afa1481dbf80512
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 20:05:13 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/106
+|       
+|       T3-Head-Moved-At: 1796733646 1
+|   
+|    ci/README.md                              |  30 ++++++++++++++++++++++++--
+|    evidence/ci/23120031_ci_fail_20261208.png | Bin 106192 -> 326717 bytes
+|    evidence/ci/23120031_ci_pass_20261208.png | Bin 100654 -> 332919 bytes
+|    postman/env_mock.json                     |   2 +-
+|    report/postman_features.md                |   4 ++--
+|    5 files changed, 31 insertions(+), 5 deletions(-)
+|   
+| * commit cbd54941137ac5e197301b41d4911eaae18ec020
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 19:44:12 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/105
+|       
+|       T3-Head-Moved-At: 1796733646 1
+| 
+* commit f167db47684126ac9003aaf1259eed54e5d200aa
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Tue Dec 8 19:40:46 2026 +0700
+| 
+|     [ci] Báo cáo CI/CD và ảnh hai lần chạy mẫu
+| 
+|  ci/.gitkeep                               |   0
+|  ci/README.md                              | 172 ++++++++++++++++++++++++++++
+|  evidence/ci/23120031_ci_fail_20261208.png | Bin 0 -> 106192 bytes
+|  evidence/ci/23120031_ci_pass_20261208.png | Bin 0 -> 100654 bytes
+|  scripts/chup_ci.py                        |  49 ++++++++
+|  5 files changed, 221 insertions(+)
+| 
+* commit 8801d2db1ac6eeb6bffe0a3e89582aeb01ceeaba
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Tue Dec 8 19:39:04 2026 +0700
+| 
+|     [postman] Ảnh minh chứng và báo cáo tính năng Postman
+| 
+|  evidence/postman/23120031_collection_20261208.png | Bin 0 -> 345770 bytes
+|  .../postman/23120031_environments_20261208.png    | Bin 0 -> 278857 bytes
+|  .../23120031_mock_deploy_tra_phi_20261208.png     | Bin 0 -> 470978 bytes
+|  .../postman/23120031_mock_server_20261208.png     | Bin 0 -> 331031 bytes
+|  evidence/postman/23120031_monitor_20261208.png    | Bin 0 -> 388561 bytes
+|  .../23120031_runner_data_file_20261208.png        | Bin 0 -> 338504 bytes
+|  ...23120031_runner_data_file_tra_phi_20261208.png | Bin 0 -> 447449 bytes
+|  evidence/postman/23120031_workspace_20261208.png  | Bin 0 -> 249322 bytes
+|  report/postman_features.md                        |  64 +++++++++++++-------
+|  9 files changed, 42 insertions(+), 22 deletions(-)
+|   
+| * commit e3900e8e61851c4250ff504d95d1e0b2f5a34413
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 19:38:17 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/104
+|       
+|       T3-Head-Moved-At: 1796732226 1
+|   
+|    evidence/postman/23120031_collection_20261208.png  | Bin 0 -> 345770 bytes
+|    .../postman/23120031_environments_20261208.png     | Bin 0 -> 278857 bytes
+|    .../23120031_mock_deploy_tra_phi_20261208.png      | Bin 0 -> 470978 bytes
+|    evidence/postman/23120031_mock_server_20261208.png | Bin 0 -> 331031 bytes
+|    evidence/postman/23120031_monitor_20261208.png     | Bin 0 -> 388561 bytes
+|    .../postman/23120031_runner_data_file_20261208.png | Bin 0 -> 338504 bytes
+|    .../23120031_runner_data_file_tra_phi_20261208.png | Bin 0 -> 447449 bytes
+|    evidence/postman/23120031_workspace_20261208.png   | Bin 0 -> 249322 bytes
+|    8 files changed, 0 insertions(+), 0 deletions(-)
+|   
+| * commit 7c25519a1d012724c425048fcac184fca2a43c48
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 19:37:10 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/103
+|       
+|       T3-Head-Moved-At: 1796732226 1
+|   
+|    evidence/postman/23120031_collection_20261208.png  | Bin 0 -> 345770 bytes
+|    .../postman/23120031_environments_20261208.png     | Bin 0 -> 278857 bytes
+|    .../23120031_mock_deploy_tra_phi_20261208.png      | Bin 0 -> 470978 bytes
+|    evidence/postman/23120031_mock_server_20261208.png | Bin 0 -> 331031 bytes
+|    evidence/postman/23120031_monitor_20261208.png     | Bin 0 -> 388561 bytes
+|    .../postman/23120031_runner_data_file_20261208.png | Bin 0 -> 442160 bytes
+|    .../23120031_runner_data_file_tra_phi_20261208.png | Bin 0 -> 447449 bytes
+|    evidence/postman/23120031_workspace_20261208.png   | Bin 0 -> 249322 bytes
+|    evidence/postman/Pasted image.png                  | Bin 0 -> 338504 bytes
+|    9 files changed, 0 insertions(+), 0 deletions(-)
+|   
+| * commit d023d3fdd89329631c4c34bb4d6cc3dd9156ccb4
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 19:35:20 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/102
+|       
+|       T3-Head-Moved-At: 1796732226 1
+|   
+|    evidence/postman/23120031_collection_20261208.png  | Bin 0 -> 345770 bytes
+|    .../postman/23120031_environments_20261208.png     | Bin 0 -> 278857 bytes
+|    .../23120031_mock_deploy_tra_phi_20261208.png      | Bin 0 -> 470978 bytes
+|    evidence/postman/23120031_mock_server_20261208.png | Bin 0 -> 331031 bytes
+|    evidence/postman/23120031_monitor_20261208.png     | Bin 0 -> 388561 bytes
+|    .../23120031_runner_data_file_tra_phi_20261208.png | Bin 0 -> 447449 bytes
+|    evidence/postman/23120031_workspace_20261208.png   | Bin 0 -> 249322 bytes
+|    7 files changed, 0 insertions(+), 0 deletions(-)
+|   
+| * commit c6d67af157edc36c16d6bee97979456b56a7f616
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 19:34:41 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/101
+|       
+|       T3-Head-Moved-At: 1796732226 1
+|   
+|    evidence/postman/23120031_collection_20261208.png  | Bin 0 -> 345770 bytes
+|    .../postman/23120031_environments_20261208.png     | Bin 0 -> 278857 bytes
+|    .../23120031_mock_deploy_tra_phi_20261208.png      | Bin 0 -> 470978 bytes
+|    evidence/postman/23120031_mock_server_20261208.png | Bin 0 -> 331031 bytes
+|    evidence/postman/23120031_monitor_20261208.png     | Bin 0 -> 388561 bytes
+|    evidence/postman/23120031_workspace_20261208.png   | Bin 0 -> 249322 bytes
+|    6 files changed, 0 insertions(+), 0 deletions(-)
+|   
+| * commit 0a0cc9b8558dfe2af70f1a39d58737291bdfada3
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 19:32:24 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/100
+|       
+|       T3-Head-Moved-At: 1796732226 1
+|   
+|    evidence/postman/23120031_collection_20261208.png  | Bin 0 -> 345770 bytes
+|    .../postman/23120031_environments_20261208.png     | Bin 0 -> 278857 bytes
+|    .../23120031_mock_deploy_tra_phi_20261208.png      | Bin 0 -> 470978 bytes
+|    evidence/postman/23120031_mock_server_20261208.png | Bin 0 -> 331031 bytes
+|    evidence/postman/23120031_monitor_20261208.png     | Bin 0 -> 388561 bytes
+|    evidence/postman/23120031_workspace_20261208.png   | Bin 0 -> 249322 bytes
+|    6 files changed, 0 insertions(+), 0 deletions(-)
+|   
+| * commit 073ed0ddb7c2fc91e47d308a7b96b26fd14966f2
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 19:30:21 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/99
+|       
+|       T3-Head-Moved-At: 1796732226 1
+|   
+|    evidence/postman/23120031_collection_20261208.png  | Bin 0 -> 345770 bytes
+|    .../postman/23120031_environments_20261208.png     | Bin 0 -> 278857 bytes
+|    .../23120031_mock_deploy_tra_phi_20261208.png      | Bin 0 -> 470978 bytes
+|    evidence/postman/23120031_mock_server_20261208.png | Bin 0 -> 331031 bytes
+|    evidence/postman/23120031_workspace_20261208.png   | Bin 0 -> 249322 bytes
+|    5 files changed, 0 insertions(+), 0 deletions(-)
+|   
+| * commit 05e941a5ac35daa0fb3117f65bea5c6adfcec59c
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 19:28:58 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/98
+|       
+|       T3-Head-Moved-At: 1796732226 1
+|   
+|    evidence/postman/23120031_collection_20261208.png  | Bin 0 -> 345770 bytes
+|    .../postman/23120031_environments_20261208.png     | Bin 0 -> 278857 bytes
+|    .../23120031_mock_deploy_tra_phi_20261208.png      | Bin 0 -> 470978 bytes
+|    evidence/postman/23120031_mock_server_20261208.png | Bin 0 -> 331031 bytes
+|    evidence/postman/23120031_workspace_20261208.png   | Bin 0 -> 249322 bytes
+|    5 files changed, 0 insertions(+), 0 deletions(-)
+|   
+| * commit 3f4ffb3bde7950df783d3c1dfc95ecc6c19dc5b9
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 19:26:28 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/97
+|       
+|       T3-Head-Moved-At: 1796732226 1
+|   
+|    evidence/postman/23120031_collection_20261208.png  | Bin 0 -> 345770 bytes
+|    .../postman/23120031_environments_20261208.png     | Bin 0 -> 278857 bytes
+|    .../23120031_mock_deploy_tra_phi_20261208.png      | Bin 0 -> 470978 bytes
+|    evidence/postman/23120031_mock_server_20261208.png | Bin 0 -> 331031 bytes
+|    evidence/postman/23120031_workspace_20261208.png   | Bin 0 -> 249322 bytes
+|    5 files changed, 0 insertions(+), 0 deletions(-)
+|   
+| * commit ab61be4fe44738f31894cc289da420077254aab0
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 19:25:10 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/96
+|       
+|       T3-Head-Moved-At: 1796732226 1
+|   
+|    evidence/postman/23120031_collection_20261208.png  | Bin 0 -> 345770 bytes
+|    .../postman/23120031_environments_20261208.png     | Bin 0 -> 278857 bytes
+|    .../23120031_mock_deploy_tra_phi_20261208.png      | Bin 0 -> 470978 bytes
+|    evidence/postman/23120031_mock_server_20261208.png | Bin 0 -> 382804 bytes
+|    evidence/postman/23120031_workspace_20261208.png   | Bin 0 -> 249322 bytes
+|    5 files changed, 0 insertions(+), 0 deletions(-)
+|   
+| * commit 7c48bc100522752f030f2c07590399607ee79705
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 19:24:33 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/95
+|       
+|       T3-Head-Moved-At: 1796732226 1
+|   
+|    evidence/postman/23120031_collection_20261208.png  | Bin 0 -> 345770 bytes
+|    .../postman/23120031_environments_20261208.png     | Bin 0 -> 278857 bytes
+|    .../23120031_mock_deploy_tra_phi_20261208.png      | Bin 0 -> 470978 bytes
+|    evidence/postman/23120031_mock_server_20261208.png | Bin 0 -> 382804 bytes
+|    evidence/postman/23120031_workspace_20261208.png   | Bin 0 -> 249322 bytes
+|    5 files changed, 0 insertions(+), 0 deletions(-)
+|   
+| * commit 9fb51de830665b880599271e03882afc74cc76a6
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 19:23:03 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/94
+|       
+|       T3-Head-Moved-At: 1796732226 1
+|   
+|    evidence/postman/23120031_collection_20261208.png  | Bin 0 -> 345770 bytes
+|    .../postman/23120031_environments_20261208.png     | Bin 0 -> 278857 bytes
+|    .../23120031_mock_deploy_tra_phi_20261208.png      | Bin 0 -> 470978 bytes
+|    evidence/postman/23120031_mock_server_20261208.png | Bin 0 -> 382804 bytes
+|    evidence/postman/23120031_workspace_20261208.png   | Bin 0 -> 249322 bytes
+|    5 files changed, 0 insertions(+), 0 deletions(-)
+|   
+| * commit 93c0d38377144c807fba3129ff8bc01e995c1e16
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 19:21:35 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/93
+|       
+|       T3-Head-Moved-At: 1796732226 1
+|   
+|    evidence/postman/23120031_collection_20261208.png  | Bin 0 -> 345770 bytes
+|    .../postman/23120031_environments_20261208.png     | Bin 0 -> 278857 bytes
+|    .../23120031_mock_deploy_tra_phi_20261208.png      | Bin 0 -> 470978 bytes
+|    evidence/postman/23120031_mock_server_20261208.png | Bin 0 -> 382804 bytes
+|    evidence/postman/23120031_workspace_20261208.png   | Bin 0 -> 249322 bytes
+|    5 files changed, 0 insertions(+), 0 deletions(-)
+|   
+| * commit af904ab74faece4c4748b50bb4e4caf5610afe60
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 19:19:42 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/92
+|       
+|       T3-Head-Moved-At: 1796732226 1
+|   
+|    evidence/postman/23120031_collection_20261208.png  | Bin 0 -> 345770 bytes
+|    .../postman/23120031_environments_20261208.png     | Bin 0 -> 278857 bytes
+|    .../23120031_mock_deploy_tra_phi_20261208.png      | Bin 0 -> 470978 bytes
+|    evidence/postman/23120031_mock_server_20261208.png | Bin 0 -> 382804 bytes
+|    evidence/postman/23120031_workspace_20261208.png   | Bin 0 -> 249322 bytes
+|    5 files changed, 0 insertions(+), 0 deletions(-)
+| 
+* commit a12db854b06d0a36d54b3906ad66f6e427acf564
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Tue Dec 8 19:17:06 2026 +0700
+| 
+|     [postman] Example mock dùng token giữ chỗ để không bị Postman chuyển vào Vault
+| 
+|  postman/collection.json    | 14 +++++++-------
+|  report/postman_features.md |  8 +++++++-
+|  spec/openapi.yaml          |  2 +-
+|  3 files changed, 15 insertions(+), 9 deletions(-)
+|   
+| * commit ce68c3e7f26703f545e35471dd5771bdbb3c2fe3
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 19:16:03 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/91
+|       
+|       T3-Head-Moved-At: 1796730498 1
+|   
+|    evidence/postman/23120031_collection_20261208.png  | Bin 0 -> 345770 bytes
+|    .../postman/23120031_environments_20261208.png     | Bin 0 -> 278857 bytes
+|    .../23120031_mock_deploy_tra_phi_20261208.png      | Bin 0 -> 470978 bytes
+|    evidence/postman/23120031_mock_server_20261208.png | Bin 0 -> 382804 bytes
+|    evidence/postman/23120031_workspace_20261208.png   | Bin 0 -> 249322 bytes
+|    5 files changed, 0 insertions(+), 0 deletions(-)
+|   
+| * commit 236bf155a943a1a0b084a6ff6e9d2df711cc5d61
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 19:13:24 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/90
+|       
+|       T3-Head-Moved-At: 1796730498 1
+|   
+|    evidence/postman/23120031_collection_20261208.png  | Bin 0 -> 345770 bytes
+|    .../23120031_mock_deploy_tra_phi_20261208.png      | Bin 0 -> 470978 bytes
+|    evidence/postman/23120031_workspace_20261208.png   | Bin 0 -> 249322 bytes
+|    evidence/postman/Pasted image (2).png              | Bin 0 -> 382804 bytes
+|    evidence/postman/Pasted image.png                  | Bin 0 -> 278857 bytes
+|    5 files changed, 0 insertions(+), 0 deletions(-)
+|   
+| * commit 89039165c0ed26dc0dbd366ec392176b63770dec
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 19:12:44 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/89
+|       
+|       T3-Head-Moved-At: 1796730498 1
+|   
+|    evidence/postman/23120031_collection_20261208.png  | Bin 0 -> 345770 bytes
+|    .../23120031_mock_deploy_tra_phi_20261208.png      | Bin 0 -> 470978 bytes
+|    evidence/postman/23120031_workspace_20261208.png   | Bin 0 -> 249322 bytes
+|    evidence/postman/Pasted image (2).png              | Bin 0 -> 382804 bytes
+|    evidence/postman/Pasted image.png                  | Bin 0 -> 278857 bytes
+|    5 files changed, 0 insertions(+), 0 deletions(-)
+|   
+| * commit 06b338e42ad8dd0f378b6d8fe22401754a8b8b2f
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 19:10:55 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/88
+|       
+|       T3-Head-Moved-At: 1796730498 1
+|   
+|    evidence/postman/23120031_collection_20261208.png  | Bin 0 -> 345770 bytes
+|    .../23120031_mock_deploy_tra_phi_20261208.png      | Bin 0 -> 470978 bytes
+|    evidence/postman/23120031_workspace_20261208.png   | Bin 0 -> 249322 bytes
+|    evidence/postman/Pasted image (2).png              | Bin 0 -> 382804 bytes
+|    evidence/postman/Pasted image.png                  | Bin 0 -> 278857 bytes
+|    5 files changed, 0 insertions(+), 0 deletions(-)
+|   
+| * commit 1cff02a04b3a912eef254bf72bb4035ac0aab866
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 19:10:16 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/87
+|       
+|       T3-Head-Moved-At: 1796730498 1
+|   
+|    evidence/postman/23120031_collection_20261208.png | Bin 0 -> 345770 bytes
+|    evidence/postman/23120031_workspace_20261208.png  | Bin 0 -> 249322 bytes
+|    evidence/postman/Pasted image (2).png             | Bin 0 -> 382804 bytes
+|    evidence/postman/Pasted image.png                 | Bin 0 -> 278857 bytes
+|    4 files changed, 0 insertions(+), 0 deletions(-)
+|   
+| * commit af41f569557551a4e5e59810e14db0693d342bf6
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 19:09:07 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/86
+|       
+|       T3-Head-Moved-At: 1796730498 1
+|   
+|    evidence/postman/23120031_collection_20261208.png | Bin 0 -> 345770 bytes
+|    evidence/postman/23120031_workspace_20261208.png  | Bin 0 -> 249322 bytes
+|    evidence/postman/Pasted image (2).png             | Bin 0 -> 382804 bytes
+|    evidence/postman/Pasted image.png                 | Bin 0 -> 278857 bytes
+|    4 files changed, 0 insertions(+), 0 deletions(-)
+|   
+| * commit e1374c856756d6aba08f3ad83b967da58f6c69a9
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 19:03:27 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/85
+|       
+|       T3-Head-Moved-At: 1796730498 1
+|   
+|    evidence/postman/23120031_collection_20261208.png | Bin 0 -> 345770 bytes
+|    evidence/postman/23120031_workspace_20261208.png  | Bin 0 -> 249322 bytes
+|    evidence/postman/Pasted image.png                 | Bin 0 -> 278857 bytes
+|    3 files changed, 0 insertions(+), 0 deletions(-)
+|   
+| * commit 0045000cbad1b322d512221a4d0ad8362af0bf5b
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 19:01:14 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/84
+|       
+|       T3-Head-Moved-At: 1796730498 1
+|   
+|    evidence/postman/23120031_collection_20261208.png | Bin 0 -> 345770 bytes
+|    evidence/postman/23120031_workspace_20261208.png  | Bin 0 -> 249322 bytes
+|    2 files changed, 0 insertions(+), 0 deletions(-)
+|   
+| * commit c28bcd3fea831406affd32adafe1480a324017e6
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 19:00:05 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/83
+|       
+|       T3-Head-Moved-At: 1796730498 1
+|   
+|    evidence/postman/23120031_collection_20261208.png | Bin 0 -> 345770 bytes
+|    evidence/postman/23120031_workspace_20261208.png  | Bin 0 -> 249322 bytes
+|    2 files changed, 0 insertions(+), 0 deletions(-)
+|   
+| * commit c04db12d95cfd33f7f365059cd749754250a1b39
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 18:56:11 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/82
+|       
+|       T3-Head-Moved-At: 1796730498 1
+|   
+|    evidence/postman/23120031_collection_20261208.png | Bin 0 -> 345770 bytes
+|    evidence/postman/23120031_workspace_20261208.png  | Bin 0 -> 249322 bytes
+|    2 files changed, 0 insertions(+), 0 deletions(-)
+| 
+* commit f12fc1e8e2c3f716888cc0e6f6592db4861b4c67
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Tue Dec 8 18:48:18 2026 +0700
+| 
+|     [postman] Bảng tính năng theo danh sách của đề
+| 
+|  postman/globals.json       |  2 +-
+|  report/postman_features.md | 54 ++++++++++++++++++++++++++++----------------
+|  2 files changed, 35 insertions(+), 21 deletions(-)
+|   
+| * commit e4b00945e5e5d11d851f8d96d2523ebcf8ae8e98
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 18:47:51 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/81
+|       
+|       T3-Head-Moved-At: 1796729867 1
+| 
+* commit 0c674609cc4b488f28098b19c77c59e6423712e8
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Tue Dec 8 18:37:47 2026 +0700
+| 
+|     [postman] Folder 00 Mock, env_mock, globals và báo cáo tính năng Postman
+| 
+|  package.json                      |   3 +
+|  postman/collection.json           | 485 +++++++++++++++++++++++++++++++++++-
+|  postman/defs/base_collection.json |  11 +-
+|  postman/env_mock.json             |  36 +++
+|  postman/globals.json              |  12 +
+|  report/postman_features.md        |  66 +++++
+|  scripts/build_collection.js       |   8 +-
+|  scripts/build_mock.js             | 109 ++++++++
+|  scripts/mock_cuc_bo.js            |  45 ++++
+|  spec/openapi.yaml                 |  42 ++++
+|  10 files changed, 812 insertions(+), 5 deletions(-)
+| 
+* commit 95b2e39dec9fb2ee8e88017a2398a7e5f9f6e20f
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Tue Dec 8 18:31:12 2026 +0700
+| 
+|     [skill] Thiết kế bộ sinh test API: sơ đồ, pseudocode và Agent Skill
+| 
+|  .claude/skills/eshop-api-testgen/.gitkeep |   0
+|  .claude/skills/eshop-api-testgen/SKILL.md |  82 +++++++++++
+|  skill-design/.gitkeep                     |   0
+|  skill-design/README.md                    |  11 ++
+|  skill-design/pseudocode.md                | 182 ++++++++++++++++++++++++
+|  skill-design/so_do.drawio                 | 205 ++++++++++++++++++++++++++++
+|  skill-design/so_do.png                    | Bin 0 -> 201435 bytes
+|  7 files changed, 480 insertions(+)
+|   
+| * commit cfa8f1bd31bb34900ac731da7803395fb0ae8e33
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 18:30:04 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/80
+|       
+|       T3-Head-Moved-At: 1796725615 1
+|   
+|    .claude/skills/eshop-api-testgen/SKILL.md |  82 +++++++++++
+|    skill-design/pseudocode.md                | 182 +++++++++++++++++++++++
+|    skill-design/so_do.png                    | Bin 0 -> 201435 bytes
+|    skill-design/so_do.xml                    | 205 ++++++++++++++++++++++++++
+|    4 files changed, 469 insertions(+)
+|   
+| * commit b0dc49226b555cbfcfd4cba86ce0e4d7ce2f6191
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 18:24:04 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/79
+|       
+|       T3-Head-Moved-At: 1796725615 1
+|   
+|    .claude/skills/eshop-api-testgen/SKILL.md |  82 ++++++++++++
+|    skill-design/pseudocode.md                | 182 ++++++++++++++++++++++++++
+|    2 files changed, 264 insertions(+)
+|   
+| * commit 7b9512b7411daa1f32dd76c655c1d8f3a8eb0756
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 18:20:07 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/78
+|       
+|       T3-Head-Moved-At: 1796725615 1
+|   
+|    .claude/skills/eshop-api-testgen/SKILL.md |  82 ++++++++++++
+|    skill-design/pseudocode.md                | 182 ++++++++++++++++++++++++++
+|    2 files changed, 264 insertions(+)
+|   
+| * commit ffdb9065b280c7e13874b9ce674f411795aaee8f
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 18:15:19 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/77
+|       
+|       T3-Head-Moved-At: 1796725615 1
+|   
+|    .claude/skills/eshop-api-testgen/SKILL.md |  82 ++++++++++++
+|    skill-design/pseudocode.md                | 171 ++++++++++++++++++++++++++
+|    2 files changed, 253 insertions(+)
+|   
+| * commit 9521397e67eef9728cdd642aaf2a843a9ff59402
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 18:13:53 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/76
+|       
+|       T3-Head-Moved-At: 1796725615 1
+|   
+|    .claude/skills/eshop-api-testgen/SKILL.md |  82 ++++++++++++
+|    skill-design/pseudocode.md                | 171 ++++++++++++++++++++++++++
+|    2 files changed, 253 insertions(+)
+|   
+| * commit 82d2c4c5073629a5096d221000f7ccff92bdd9d8
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 18:06:25 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/75
+|       
+|       T3-Head-Moved-At: 1796725615 1
+|   
+|    .claude/skills/eshop-api-testgen/SKILL.md |  82 ++++++++++++
+|    skill-design/pseudocode.md                | 171 ++++++++++++++++++++++++++
+|    2 files changed, 253 insertions(+)
+|   
+| * commit 2fd7c3e324c58431995dfe6784e4926269307479
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 17:41:35 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/74
+|       
+|       T3-Head-Moved-At: 1796725615 1
+|   
+|    .claude/skills/eshop-api-testgen/SKILL.md |  82 ++++++++++++
+|    skill-design/pseudocode.md                | 171 ++++++++++++++++++++++++++
+|    2 files changed, 253 insertions(+)
+|   
+| * commit 7fe8c245bd4bd8393e3dc992d56c807901f7eaa3
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 17:40:53 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/73
+|       
+|       T3-Head-Moved-At: 1796725615 1
+|   
+|    .claude/skills/eshop-api-testgen/SKILL.md |  82 ++++++++++++
+|    skill-design/pseudocode.md                | 171 ++++++++++++++++++++++++++
+|    2 files changed, 253 insertions(+)
+|   
+| * commit d9d33457af344090b4cfcd99bd38b34ad09c8d48
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 17:36:29 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/72
+|       
+|       T3-Head-Moved-At: 1796725615 1
+|   
+|    .claude/skills/eshop-api-testgen/SKILL.md |  82 ++++++++++++
+|    skill-design/pseudocode.md                | 171 ++++++++++++++++++++++++++
+|    2 files changed, 253 insertions(+)
+|   
+| * commit 8e17551a504d66a5fd147242eb06d972c3b8c2a8
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 17:33:10 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/71
+|       
+|       T3-Head-Moved-At: 1796725615 1
+|   
+|    .claude/skills/eshop-api-testgen/SKILL.md |  82 ++++++++++++
+|    skill-design/pseudocode.md                | 171 ++++++++++++++++++++++++++
+|    2 files changed, 253 insertions(+)
+| 
+* commit 7a6e56d46e418be1e37a8f216f8d396e30f03372
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Tue Dec 8 17:26:55 2026 +0700
+| 
+|     [ci] Khôi phục known_bugs.json
+| 
+|  postman/data/known_bugs.json | 3 +++
+|  1 file changed, 3 insertions(+)
+| 
+* commit 3af7887d16ca13a1488a28987644b7a724edb5d3
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Tue Dec 8 17:24:49 2026 +0700
+| 
+|     [ci] Minh họa pipeline đỏ: bỏ TC-STATUS-086 khỏi known_bugs.json
+| 
+|  postman/data/known_bugs.json | 3 ---
+|  1 file changed, 3 deletions(-)
+| 
+* commit cff21cbdcf37c349ce18d67f446b55042191b7a2
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Tue Dec 8 17:22:35 2026 +0700
+| 
+|     [ci] Workflow chạy Newman cho ba API và cổng so với known_bugs.json
+| 
+|  .github/workflows/api-tests.yml |  91 ++++++
+|  .gitignore                      |   3 +
+|  README.md                       |  33 +++
+|  postman/data/known_bugs.json    | 567 ++++++++++++++++++++++++++++++++++++++
+|  scripts/ci_run.sh               |  66 +++++
+|  scripts/cong_ci.js              | 121 ++++++++
+|  scripts/ket_qua.js              |  94 +++++++
+|  scripts/sinh_known_bugs.js      | 156 +++++++++++
+|  scripts/tong_hop.js             |  74 +----
+|  9 files changed, 1135 insertions(+), 70 deletions(-)
+|   
+| * commit 4936aad80f74bd47ec4a1071140fcfe274d2822b
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 17:17:55 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/70
+|       
+|       T3-Head-Moved-At: 1796725064 1
+|   
+|    .claude/skills/eshop-api-testgen/SKILL.md |  82 ++++++++++++
+|    scripts/ket_qua.js                        |  94 ++++++++++++++
+|    scripts/tong_hop.js                       |  74 +----------
+|    skill-design/pseudocode.md                | 171 ++++++++++++++++++++++++++
+|    4 files changed, 351 insertions(+), 70 deletions(-)
+|   
+| * commit db85814cd330914a7246cc78025684c10d5bea69
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 17:13:40 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/69
+|       
+|       T3-Head-Moved-At: 1796724717 1
+| 
+* commit 37419ea791902f11864773b1c03f6c2c1e39ec8f
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Tue Dec 8 17:11:57 2026 +0700
+| 
+|     [bugs] Tạo 12 issue BUG-74 → 85 và ảnh chụp
+| 
+|  bugs/00_danh_sach.md                              |  54 ++++++++++----------
+|  bugs/issues/BUG-74.md                             |   2 +-
+|  bugs/issues/BUG-75.md                             |   6 ++-
+|  bugs/issues/BUG-76.md                             |   2 +-
+|  bugs/issues/BUG-77.md                             |   2 +-
+|  bugs/issues/BUG-78.md                             |   2 +-
+|  bugs/issues/BUG-79.md                             |   4 +-
+|  bugs/issues/BUG-80.md                             |   2 +-
+|  bugs/issues/BUG-81.md                             |   4 +-
+|  bugs/issues/BUG-82.md                             |   2 +-
+|  bugs/issues/BUG-83.md                             |   2 +-
+|  bugs/issues/BUG-84.md                             |   4 +-
+|  bugs/issues/BUG-85.md                             |   2 +-
+|  .../issues/23120031_BUG-74_issue_20261208.png     | Bin 0 -> 398936 bytes
+|  .../issues/23120031_BUG-75_issue_20261208.png     | Bin 0 -> 575837 bytes
+|  .../issues/23120031_BUG-76_issue_20261208.png     | Bin 0 -> 524572 bytes
+|  .../issues/23120031_BUG-77_issue_20261208.png     | Bin 0 -> 464889 bytes
+|  .../issues/23120031_BUG-78_issue_20261208.png     | Bin 0 -> 428205 bytes
+|  .../issues/23120031_BUG-79_issue_20261208.png     | Bin 0 -> 618951 bytes
+|  .../issues/23120031_BUG-80_issue_20261208.png     | Bin 0 -> 444890 bytes
+|  .../issues/23120031_BUG-81_issue_20261208.png     | Bin 0 -> 524862 bytes
+|  .../issues/23120031_BUG-82_issue_20261208.png     | Bin 0 -> 488446 bytes
+|  .../issues/23120031_BUG-83_issue_20261208.png     | Bin 0 -> 459934 bytes
+|  .../issues/23120031_BUG-84_issue_20261208.png     | Bin 0 -> 693780 bytes
+|  .../issues/23120031_BUG-85_issue_20261208.png     | Bin 0 -> 799338 bytes
+|  scripts/chup_issue.py                             |  46 +++++++++++++++++
+|  26 files changed, 92 insertions(+), 42 deletions(-)
+|   
+| * commit e2f5bf88237d7793b3ddc72368945e281ebac68e
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 17:04:46 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/68
+|       
+|       T3-Head-Moved-At: 1796723774 1
+| 
+* commit 0d21014feb20383ea1fd607204eb2473d4dfc62a
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Tue Dec 8 16:56:14 2026 +0700
+| 
+|     [bugs] API-3: nháp BUG-84, BUG-85; bổ sung test API-3 vào BUG-75, 76, 77, 79, 81
+| 
+|  bugs/00_danh_sach.md  |  77 +++++++++++++++++++++++++---
+|  bugs/issues/BUG-75.md |  23 +++++++--
+|  bugs/issues/BUG-76.md |  20 ++++++--
+|  bugs/issues/BUG-77.md |  21 ++++++--
+|  bugs/issues/BUG-79.md |  26 +++++++---
+|  bugs/issues/BUG-81.md |  13 +++--
+|  bugs/issues/BUG-84.md | 118 ++++++++++++++++++++++++++++++++++++++++++
+|  bugs/issues/BUG-85.md | 133 ++++++++++++++++++++++++++++++++++++++++++++++++
+|  8 files changed, 403 insertions(+), 28 deletions(-)
+| 
+* commit 5cb49563bd1f64663cd44841d2a1bc52fb3212c4
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Tue Dec 8 16:50:19 2026 +0700
+| 
+|     [API-3][extend] TC-STATUS-105: hoàn chỉnh câu ở cột Purpose
+| 
+|  testcases/api3_status.csv | 2 +-
+|  1 file changed, 1 insertion(+), 1 deletion(-)
+| 
+* commit 7f447f4dbe9b34958547a5873f4975d82a1f4648
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Tue Dec 8 16:50:19 2026 +0700
+| 
+|     [API-3][execute] Kết quả chạy chính thức
+| 
+|  .../23120031_api3_status_console_20261208.png     |    Bin 0 -> 420888 bytes
+|  .../23120031_api3_status_newman_20261208.png      |    Bin 0 -> 415989 bytes
+|  reports/api3_g1.html                              |  76640 +++++
+|  reports/api3_g1.json                              | 255551 ++++++++++++++++
+|  reports/api3_g2.html                              |  94550 ++++++
+|  reports/api3_g2.json                              | 263297 +++++++++++++++++
+|  reports/api3_g3.html                              |  50272 ++++
+|  reports/api3_g3.json                              | 204372 +++++++++++++
+|  reports/api3_g4.html                              |  47363 +++
+|  reports/api3_g4.json                              | 218906 ++++++++++++++
+|  reports/api3_kiem_request.md                      |     24 +
+|  reports/api3_phan_tich.md                         |    104 +
+|  reports/api3_race.html                            |  52716 ++++
+|  reports/api3_race.json                            | 213913 +++++++++++++
+|  reports/api3_sv.html                              |  11280 +
+|  reports/api3_sv.json                              | 166514 +++++++++++
+|  reports/api3_tong_hop.md                          |    338 +
+|  scripts/kiem_request.js                           |     11 +-
+|  18 files changed, 1655848 insertions(+), 3 deletions(-)
+|   
+| * commit 38d3c58481fd0a64e9be9f62e18fdc83d36b8c14
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 16:43:36 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/67
+|       
+|       T3-Head-Moved-At: 1796722379 1
+|   
+|    .../23120031_api3_status_console_20261208.png    |    Bin 0 -> 420888 bytes
+|    .../23120031_api3_status_newman_20261208.png     |    Bin 0 -> 415989 bytes
+|    reports/api3_g1.html                             |  76640 +++++
+|    reports/api3_g1.json                             | 255551 +++++++++++++++
+|    reports/api3_g2.html                             |  94550 ++++++
+|    reports/api3_g2.json                             | 263297 ++++++++++++++++
+|    reports/api3_g3.html                             |  50272 +++
+|    reports/api3_g3.json                             | 204372 ++++++++++++
+|    reports/api3_g4.html                             |  47363 +++
+|    reports/api3_g4.json                             | 218906 +++++++++++++
+|    reports/api3_kiem_request.md                     |     24 +
+|    reports/api3_race.html                           |  52716 ++++
+|    reports/api3_race.json                           | 213913 +++++++++++++
+|    reports/api3_sv.html                             |  11280 +
+|    reports/api3_sv.json                             | 166514 ++++++++++
+|    reports/api3_tong_hop.md                         |    338 +
+|    testcases/api3_status.csv                        |    436 +-
+|    17 files changed, 1655954 insertions(+), 218 deletions(-)
+|   
+| * commit 503b0c88ffd5b255674058657b304d64c2dfacae
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 16:39:09 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/66
+|       
+|       T3-Head-Moved-At: 1796722379 1
+|   
+|    reports/api3_g1.html         |  76640 +++++++++++
+|    reports/api3_g1.json         | 255551 ++++++++++++++++++++++++++++++++++
+|    reports/api3_g2.html         |  94550 +++++++++++++
+|    reports/api3_g2.json         | 263297 ++++++++++++++++++++++++++++++++++++
+|    reports/api3_g3.html         |  50272 +++++++
+|    reports/api3_g3.json         | 204372 ++++++++++++++++++++++++++++
+|    reports/api3_g4.html         |  47363 +++++++
+|    reports/api3_g4.json         | 218906 ++++++++++++++++++++++++++++++
+|    reports/api3_kiem_request.md |     24 +
+|    reports/api3_race.html       |  53076 ++++++++
+|    reports/api3_race.json       | 216568 +++++++++++++++++++++++++++++
+|    reports/api3_sv.html         |  11280 ++
+|    reports/api3_sv.json         | 166514 +++++++++++++++++++++++
+|    reports/api3_tong_hop.md     |    353 +
+|    14 files changed, 1658766 insertions(+)
+|   
+| * commit dd2a98709e5d272f6d98035f495dbb5aa295d665
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 16:35:04 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/65
+|       
+|       T3-Head-Moved-At: 1796722379 1
+|   
+|    reports/api3_g1.html         |  76640 +++++++++++
+|    reports/api3_g1.json         | 255551 ++++++++++++++++++++++++++++++++++
+|    reports/api3_g2.html         |  94550 +++++++++++++
+|    reports/api3_g2.json         | 263297 ++++++++++++++++++++++++++++++++++++
+|    reports/api3_g3.html         |  50272 +++++++
+|    reports/api3_g3.json         | 204372 ++++++++++++++++++++++++++++
+|    reports/api3_g4.html         |  47363 +++++++
+|    reports/api3_g4.json         | 218906 ++++++++++++++++++++++++++++++
+|    reports/api3_kiem_request.md |     24 +
+|    reports/api3_race.html       |  53076 ++++++++
+|    reports/api3_race.json       | 216568 +++++++++++++++++++++++++++++
+|    reports/api3_sv.html         |  11280 ++
+|    reports/api3_sv.json         | 166514 +++++++++++++++++++++++
+|    reports/api3_tong_hop.md     |    353 +
+|    14 files changed, 1658766 insertions(+)
+| 
+* commit 3a0e343b732bc0f9a52f8da376be3d76ed0dc074
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Tue Dec 8 16:32:59 2026 +0700
+| 
+|     [API-3][execute] Hiện thực TC-STATUS-001 → 107
+| 
+|  package.json                    |    10 +-
+|  postman/collection.json         | 55002 ++++++++++++++++++++++++++++++++----
+|  postman/defs/api3_status.js     |    30 +
+|  postman/defs/assertion_rules.js |   102 +
+|  postman/lib/checks.js           |   400 +-
+|  scripts/build_api3.js           |   420 +
+|  scripts/build_collection.js     |    21 +
+|  scripts/kiem_request.js         |   125 +
+|  scripts/run_api3.sh             |    56 +
+|  9 files changed, 51409 insertions(+), 4757 deletions(-)
+| 
+* commit 20585de738cecb7371ad08f3b8f04519029eb5d3
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Tue Dec 8 16:19:21 2026 +0700
+| 
+|     [API-3][extend] Hoàn thiện 5 test do sinh viên bổ sung (TC-STATUS-103 → 107) và bổ sung S-17
+| 
+|  spec/00_oracle.md                    |   4 +-
+|  spec/openapi.yaml                    |   7 ++-
+|  testcases/api3_status.csv            | 109 +++++++++++++++++++++++++++++++++
+|  testcases/api3_status_gop.md         |  26 ++++++++
+|  testcases/audit/api3_status_audit.md |  22 +++++++
+|  5 files changed, 165 insertions(+), 3 deletions(-)
+|   
+| * commit cd4e5cf9984774bbc4b71beebc626c2f7ca67bd0
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 16:11:18 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/64
+|       
+|       T3-Head-Moved-At: 1796720860 1
+|   
+|    testcases/api3_status.csv | 41 +++++++++++++++++++++++++++++++++++++++++
+|    1 file changed, 41 insertions(+)
+|   
+| * commit 480a66a5dbc32f6126f1636cd9b7bedea8edbe81
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 16:08:58 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/NTA0YTFmZTUxMDcwZTNiNTMxNmRmYWQxN2YzMTRhMWE/ordinal/10
+|       
+|       T3-Head-Moved-At: 1796720860 1
+|   
+|    testcases/api3_status.csv | 41 +++++++++++++++++++++++++++++++++++++++++
+|    1 file changed, 41 insertions(+)
+| 
+* commit a062de19c1da8708e212d5db5e1bbef1cfa37316
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Tue Dec 8 16:07:40 2026 +0700
+| 
+|     [API-3][audit] Audit 102 TC: 17 INCOMPLETE đã sửa, 85 VALID
+| 
+|  testcases/api3_status.csv            | 372 ++++++++++++++++-----------------
+|  testcases/audit/api3_status_audit.md | 101 +++++++++
+|  2 files changed, 279 insertions(+), 194 deletions(-)
+|   
+| * commit 8379fc61c92ebb34f8fb665af2d77ff8d8e336f0
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 16:04:42 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/63
+|       
+|       T3-Head-Moved-At: 1796719909 1
+|   
+|    testcases/audit/api3_status_audit.md | 111 +++++++++++++++++++++++++++++++
+|    1 file changed, 111 insertions(+)
+|   
+| * commit 22ed0c1b1af487df6b81ef7e48ab24ac67bdfec0
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 15:55:16 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/62
+|       
+|       T3-Head-Moved-At: 1796719909 1
+| 
+* commit ed44c327f2668998cc6e2fd3631813684ae63384
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Tue Dec 8 15:51:49 2026 +0700
+| 
+|     [API-3][generate] Gộp bốn lượt thành api3_status.csv
+| 
+|  testcases/api3_status.csv    | 2122 ++++++++++++++++++++++++++++++++++++++++
+|  testcases/api3_status_gop.md |  151 +++
+|  2 files changed, 2273 insertions(+)
+|   
+| * commit cd4b2961aa74051842526d0dbbab7d86743370fe
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 15:50:25 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/NTA0YTFmZTUxMDcwZTNiNTMxNmRmYWQxN2YzMTRhMWE/ordinal/9
+|       
+|       T3-Head-Moved-At: 1796719775 1
+| 
+* commit e209dda62d4584ec9a9ab3043f783a5ac14484cd
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Tue Dec 8 15:49:35 2026 +0700
+| 
+|     [API-3][generate] G4: schema và xử lý lỗi (bản thô)
+| 
+|  testcases/raw/api3_status_G4_v1.md | 199 +++++++++++++++++++++++++++++++++++
+|  1 file changed, 199 insertions(+)
+|   
+| * commit d56231820bbfb489064d265b42392daf0d5ab060
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 15:48:51 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/NTA0YTFmZTUxMDcwZTNiNTMxNmRmYWQxN2YzMTRhMWE/ordinal/8
+|       
+|       T3-Head-Moved-At: 1796719688 1
+|   
+|    testcases/raw/api3_status_G4_v1.md | 127 +++++++++++++++++++++++++++++++++
+|    1 file changed, 127 insertions(+)
+| 
+* commit 811df4f1b8d9a145dd364c17f7d1be57b1267726
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Tue Dec 8 15:48:03 2026 +0700
+| 
+|     [setup] Đồng bộ openapi.yaml: thêm response 413 cho API-3 (C-12)
+| 
+|  spec/openapi.yaml | 8 ++++++++
+|  1 file changed, 8 insertions(+)
+|   
+| * commit ecee3228d77247d43ed6aabcba0f249ece9b3037
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 15:47:30 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/61
+|       
+|       T3-Head-Moved-At: 1796719319 1
+|   
+|    testcases/raw/api3_status_G4_v1.md | 127 +++++++++++++++++++++++++++++++++
+|    1 file changed, 127 insertions(+)
+| 
+* commit 1e9041e761b661a1b534e4e5fade5b942d029046
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Tue Dec 8 15:41:59 2026 +0700
+| 
+|     [API-3][generate] G3: ghi J6 vào bảng giới hạn
+| 
+|  testcases/raw/api3_status_G3_v1.md | 2 +-
+|  1 file changed, 1 insertion(+), 1 deletion(-)
+| 
+* commit 210332c77b83b6ac5a391d0321a7f3305e0e94ee
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Tue Dec 8 15:41:46 2026 +0700
+| 
+|     [API-3][generate] G3: bảo mật (bản thô)
+| 
+|  testcases/raw/api3_status_G3_v1.md | 234 +++++++++++++++++++++++++++++++++++
+|  1 file changed, 234 insertions(+)
+|   
+| * commit 59d161930229f35e579a9a326880dcc56b8fef53
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 15:38:06 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/60
+|       
+|       T3-Head-Moved-At: 1796718506 1
+|   
+|    testcases/raw/api3_status_G3_v1.md | 150 +++++++++++++++++++++++++++++++++
+|    1 file changed, 150 insertions(+)
+| 
+* commit 7e70c02ad6d6e387ed824d06ff161222dcc20f78
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Tue Dec 8 15:28:26 2026 +0700
+| 
+|     [API-3][generate] G2: sửa số bước trong ghi chú thiết kế
+| 
+|  testcases/raw/api3_status_G2_v1.md | 2 +-
+|  1 file changed, 1 insertion(+), 1 deletion(-)
+| 
+* commit e98813e77a40eb2ffa6731a3ce2bd72186272c0b
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Tue Dec 8 15:28:12 2026 +0700
+| 
+|     [API-3][generate] G2: chuyển trạng thái (bản thô)
+| 
+|  testcases/raw/api3_status_G2_v1.md | 229 +++++++++++++++++++++++++++++++++++
+|  1 file changed, 229 insertions(+)
+|   
+| * commit 70ec1957c2e8c14c6252c6b53a4877d61c888568
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 15:24:06 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/59
+|       
+|       T3-Head-Moved-At: 1796717907 1
+|   
+|    testcases/raw/api3_status_G2_v1.md | 120 +++++++++++++++++++++++++++++++++
+|    1 file changed, 120 insertions(+)
+| 
+* commit 3ea82c3b1c50fca7b7f53ac6cd5d52e458e53ed3
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Tue Dec 8 15:18:27 2026 +0700
+| 
+|     [setup] Đồng bộ openapi.yaml với S-16
+| 
+|  spec/openapi.yaml | 3 ++-
+|  1 file changed, 2 insertions(+), 1 deletion(-)
+|   
+| * commit e19c51d2bdc13b9eac45306151367df70058b299
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 15:17:53 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/58
+|       
+|       T3-Head-Moved-At: 1796717509 1
+| 
+* commit d431adb8cd8f459575bc151082136785183e0440
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Tue Dec 8 15:11:49 2026 +0700
+| 
+|     [API-3][generate] G1: phân hoạch tương đương và giá trị biên (bản thô)
+| 
+|  testcases/raw/api3_status_G1_v1.md | 254 +++++++++++++++++++++++++++++++++++
+|  1 file changed, 254 insertions(+)
+| 
+* commit 78da9e4a24ff2dedce53556573664c303f928b2b
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Tue Dec 8 15:09:37 2026 +0700
+| 
+|     [setup] Bảng oracle: S-16 thêm kênh đọc lại my-orders bằng token của chủ đơn
+| 
+|  spec/00_oracle.md | 2 +-
+|  1 file changed, 1 insertion(+), 1 deletion(-)
+|   
+| * commit d9ab2b6580a06f517ae3b592e5bda66b91041f79
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 15:07:14 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/57
+|       
+|       T3-Head-Moved-At: 1796716672 1
+|   
+|    testcases/raw/api3_status_G1_v1.md | 143 +++++++++++++++++++++++++++++++++
+|    1 file changed, 143 insertions(+)
+|   
+| * commit a2918eca2fea295638439e57f32eb227475c219c
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 14:58:46 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/56
+|       
+|       T3-Head-Moved-At: 1796716672 1
+| 
+* commit 1aeeb9addcdf5743a6f14763348739022fc0a7cb
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Tue Dec 8 14:57:52 2026 +0700
+| 
+|     [API-2][execute] Tách bảng phân tích nhóm hiện tượng ra file riêng
+| 
+|  bugs/00_danh_sach.md      |   4 +-
+|  bugs/issues/BUG-79.md     |   2 +-
+|  bugs/issues/BUG-80.md     |   2 +-
+|  reports/api2_phan_tich.md | 134 ++++++++++++++++++++++++++++++++++++++++++++
+|  reports/api2_tong_hop.md  | 134 --------------------------------------------
+|  5 files changed, 138 insertions(+), 138 deletions(-)
+|   
+| * commit cc6ffbc83d3aa4e890ae4a6d58b8010379224588
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 14:54:36 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/55
+|       
+|       T3-Head-Moved-At: 1796716397 1
+| 
+* commit 5a59b65976668dc1338f9b9b05f7ab8bebc067d9
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Tue Dec 8 14:53:17 2026 +0700
+| 
+|     [bugs] Danh sách bug và nháp issue của API-2 (BUG-79 → BUG-83)
+| 
+|  bugs/00_danh_sach.md  | 65 +++++++++++++++++++++++++++++++++++++
+|  bugs/issues/BUG-79.md | 77 +++++++++++++++++++++++++++++++++++++++++++
+|  bugs/issues/BUG-80.md | 80 +++++++++++++++++++++++++++++++++++++++++++++
+|  bugs/issues/BUG-81.md | 73 +++++++++++++++++++++++++++++++++++++++++
+|  bugs/issues/BUG-82.md | 83 +++++++++++++++++++++++++++++++++++++++++++++++
+|  bugs/issues/BUG-83.md | 86 +++++++++++++++++++++++++++++++++++++++++++++++++
+|  6 files changed, 464 insertions(+)
+| 
+* commit 179b122fed493c9ec1205fe9f2b086f0d58e2fdd
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Tue Dec 8 14:49:36 2026 +0700
+| 
+|     [API-2][execute] Kết quả chạy chính thức
+| 
+|  .../23120031_api2_checkout_console_20261208.png   |    Bin 0 -> 408192 bytes
+|  .../23120031_api2_checkout_newman_20261208.png    |    Bin 0 -> 194960 bytes
+|  reports/api2_g1.html                              |  95427 +++++++
+|  reports/api2_g1.json                              | 253242 +++++++++++++++++
+|  reports/api2_g2.html                              |  30601 ++
+|  reports/api2_g2.json                              | 117022 ++++++++
+|  reports/api2_g2_product.html                      |  10898 +
+|  reports/api2_g2_product.json                      |  77810 +++++
+|  reports/api2_g3.html                              |  56506 ++++
+|  reports/api2_g3.json                              | 159356 +++++++++++
+|  reports/api2_g4.html                              |  23981 ++
+|  reports/api2_g4.json                              | 110483 +++++++
+|  reports/api2_race.html                            |  39812 +++
+|  reports/api2_race.json                            | 172850 +++++++++++
+|  reports/api2_race_luot1.html                      |  39812 +++
+|  reports/api2_race_luot1.json                      | 172562 +++++++++++
+|  reports/api2_race_luot2.html                      |  39812 +++
+|  reports/api2_race_luot2.json                      | 172562 +++++++++++
+|  reports/api2_race_luot3.html                      |  39812 +++
+|  reports/api2_race_luot3.json                      | 172562 +++++++++++
+|  reports/api2_race_tong_hop.md                     |    592 +
+|  reports/api2_sv.html                              |  10349 +
+|  reports/api2_sv.json                              | 104246 +++++++
+|  reports/api2_tong_hop.md                          |   1009 +
+|  24 files changed, 1901306 insertions(+)
+|   
+| * commit ad6aeb2e86b9a6552235fa2a294ab5cbb842d6c7
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 14:44:31 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/54
+|       
+|       T3-Head-Moved-At: 1796714672 1
+|   
+|    .../23120031_api2_checkout_console_20261208.png  |    Bin 0 -> 408192 bytes
+|    .../23120031_api2_checkout_newman_20261208.png   |    Bin 0 -> 194960 bytes
+|    reports/api2_g1.html                             |  95427 ++++++
+|    reports/api2_g1.json                             | 253242 ++++++++++++++++
+|    reports/api2_g2.html                             |  30601 ++
+|    reports/api2_g2.json                             | 117022 +++++++
+|    reports/api2_g2_product.html                     |  10898 +
+|    reports/api2_g2_product.json                     |  77810 +++++
+|    reports/api2_g3.html                             |  56506 ++++
+|    reports/api2_g3.json                             | 159356 ++++++++++
+|    reports/api2_g4.html                             |  23981 ++
+|    reports/api2_g4.json                             | 110483 +++++++
+|    reports/api2_race.html                           |  39812 +++
+|    reports/api2_race.json                           | 172850 +++++++++++
+|    reports/api2_race_luot1.html                     |  39812 +++
+|    reports/api2_race_luot1.json                     | 172562 +++++++++++
+|    reports/api2_race_luot2.html                     |  39812 +++
+|    reports/api2_race_luot2.json                     | 172562 +++++++++++
+|    reports/api2_race_luot3.html                     |  39812 +++
+|    reports/api2_race_luot3.json                     | 172562 +++++++++++
+|    reports/api2_race_tong_hop.md                    |    582 +
+|    reports/api2_sv.html                             |  10349 +
+|    reports/api2_sv.json                             | 104246 +++++++
+|    reports/api2_tong_hop.md                         |    875 +
+|    24 files changed, 1901162 insertions(+)
+|   
+| * commit 217035b762ce0c3a5c0b05faa42a8f0c35ee8c18
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 14:39:33 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/53
+|       
+|       T3-Head-Moved-At: 1796714672 1
+|   
+|    .../23120031_api2_checkout_newman_20261208.png   |    Bin 0 -> 194960 bytes
+|    reports/api2_g1.html                             |  95427 ++++++
+|    reports/api2_g1.json                             | 253242 ++++++++++++++++
+|    reports/api2_g2.html                             |  30601 ++
+|    reports/api2_g2.json                             | 117022 +++++++
+|    reports/api2_g2_product.html                     |  10898 +
+|    reports/api2_g2_product.json                     |  77810 +++++
+|    reports/api2_g3.html                             |  56506 ++++
+|    reports/api2_g3.json                             | 159356 ++++++++++
+|    reports/api2_g4.html                             |  23981 ++
+|    reports/api2_g4.json                             | 110483 +++++++
+|    reports/api2_race.html                           |  39812 +++
+|    reports/api2_race.json                           | 172850 +++++++++++
+|    reports/api2_race_luot1.html                     |  39812 +++
+|    reports/api2_race_luot1.json                     | 172562 +++++++++++
+|    reports/api2_race_luot2.html                     |  39812 +++
+|    reports/api2_race_luot2.json                     | 172562 +++++++++++
+|    reports/api2_race_luot3.html                     |  39812 +++
+|    reports/api2_race_luot3.json                     | 172562 +++++++++++
+|    reports/api2_race_tong_hop.md                    |    582 +
+|    reports/api2_sv.html                             |  10349 +
+|    reports/api2_sv.json                             | 104246 +++++++
+|    reports/api2_tong_hop.md                         |    875 +
+|    23 files changed, 1901162 insertions(+)
+| 
+* commit f6f570155f81db54d911d9f75ddf6962d11105e6
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Tue Dec 8 14:24:32 2026 +0700
+| 
+|     [API-2][extend] 095–097: ghi vào CSV những gì collection đang dùng
+| 
+|  postman/collection.json         |  6 +++---
+|  postman/defs/api2_checkout.js   | 13 +++++++------
+|  postman/defs/assertion_rules.js |  1 +
+|  testcases/api2_checkout.csv     |  5 ++++-
+|  4 files changed, 15 insertions(+), 10 deletions(-)
+|   
+| * commit 727e3c03f11febdf4dc4fa63dddca929d904e38b
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 11:31:02 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/52
+|       
+|       T3-Head-Moved-At: 1796702080 1
+|   
+|    reports/api2_g1.html          |  95427 +++++++++++++
+|    reports/api2_g1.json          | 253242 +++++++++++++++++++++++++++++++++++
+|    reports/api2_g2.html          |  30601 +++++
+|    reports/api2_g2.json          | 117022 ++++++++++++++++
+|    reports/api2_g2_product.html  |  10898 ++
+|    reports/api2_g2_product.json  |  77810 +++++++++++
+|    reports/api2_g3.html          |  56506 ++++++++
+|    reports/api2_g3.json          | 159356 ++++++++++++++++++++++
+|    reports/api2_g4.html          |  23981 ++++
+|    reports/api2_g4.json          | 110483 +++++++++++++++
+|    reports/api2_race.html        |  39812 ++++++
+|    reports/api2_race.json        | 172850 ++++++++++++++++++++++++
+|    reports/api2_race_luot1.html  |  39812 ++++++
+|    reports/api2_race_luot1.json  | 172562 ++++++++++++++++++++++++
+|    reports/api2_race_luot2.html  |  39812 ++++++
+|    reports/api2_race_luot2.json  | 172562 ++++++++++++++++++++++++
+|    reports/api2_race_luot3.html  |  39812 ++++++
+|    reports/api2_race_luot3.json  | 172562 ++++++++++++++++++++++++
+|    reports/api2_race_tong_hop.md |    582 +
+|    reports/api2_sv.html          |  10349 ++
+|    reports/api2_sv.json          | 104246 ++++++++++++++
+|    reports/api2_tong_hop.md      |    875 +
+|    22 files changed, 1901162 insertions(+)
+|   
+| * commit c3bd62c70f355c344d679f72f26f12007366bec1
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Tue Dec 8 11:30:05 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/51
+|       
+|       T3-Head-Moved-At: 1796702080 1
+|   
+|    reports/api2_g1.html          |  95427 +++++++++++++
+|    reports/api2_g1.json          | 253242 +++++++++++++++++++++++++++++++++++
+|    reports/api2_g2.html          |  30601 +++++
+|    reports/api2_g2.json          | 117022 ++++++++++++++++
+|    reports/api2_g2_product.html  |  10898 ++
+|    reports/api2_g2_product.json  |  77810 +++++++++++
+|    reports/api2_g3.html          |  56506 ++++++++
+|    reports/api2_g3.json          | 159356 ++++++++++++++++++++++
+|    reports/api2_g4.html          |  23981 ++++
+|    reports/api2_g4.json          | 110483 +++++++++++++++
+|    reports/api2_race.html        |  39812 ++++++
+|    reports/api2_race.json        | 172850 ++++++++++++++++++++++++
+|    reports/api2_race_luot1.html  |  39812 ++++++
+|    reports/api2_race_luot1.json  | 172562 ++++++++++++++++++++++++
+|    reports/api2_race_luot2.html  |  39812 ++++++
+|    reports/api2_race_luot2.json  | 172562 ++++++++++++++++++++++++
+|    reports/api2_race_luot3.html  |  39812 ++++++
+|    reports/api2_race_luot3.json  | 172562 ++++++++++++++++++++++++
+|    reports/api2_race_tong_hop.md |    582 +
+|    reports/api2_sv.html          |  10349 ++
+|    reports/api2_sv.json          | 104246 ++++++++++++++
+|    reports/api2_tong_hop.md      |    875 +
+|    22 files changed, 1901162 insertions(+)
+| 
+* commit bb8ebcdae639e9d189f11807d0a793fef95eeb1d
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Tue Dec 8 10:54:40 2026 +0700
+| 
+|     [API-2][execute] Hiện thực TC-CHECKOUT-001 → 099
+| 
+|  package.json                    |    12 +-
+|  postman/collection.json         | 34679 +++++++++++++++++++++++++++++++++++-
+|  postman/defs/api2_checkout.js   |    88 +
+|  postman/defs/assertion_rules.js |   127 +-
+|  postman/lib/checks.js           |   491 +-
+|  scripts/build_api2.js           |   338 +
+|  scripts/build_collection.js     |    25 +-
+|  scripts/run_api2.sh             |    65 +
+|  scripts/tong_hop.js             |    11 +-
+|  9 files changed, 35783 insertions(+), 53 deletions(-)
+| 
+* commit 79052f89dcd922aed1f52ef7ee8289f37c395902
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Mon Dec 7 16:57:42 2026 +0700
+| 
+|     [setup] Đồng bộ openapi.yaml với K-17
+| 
+|  spec/openapi.yaml | 2 ++
+|  1 file changed, 2 insertions(+)
+| 
+* commit ca8055bc275640c657875baad8d4f6332f78b4fa
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Mon Dec 7 16:57:42 2026 +0700
+| 
+|     [API-2][extend] 096: tách phần body lỗi lên [CC]
+| 
+|  testcases/api2_checkout.csv | 3 ++-
+|  1 file changed, 2 insertions(+), 1 deletion(-)
+|   
+| * commit 752ff6f8174373330ed8f40f374e3ae01e8c8857
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Mon Dec 7 16:54:57 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/50
+|       
+|       T3-Head-Moved-At: 1796637073 1
+| 
+* commit 7709488e38b0a99691c3e918a54f1be2289fe974
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Mon Dec 7 16:51:13 2026 +0700
+| 
+|     [API-2][extend] Hoàn thiện 5 test do sinh viên bổ sung (TC-CHECKOUT-095 → 099) và quyết định oracle K-17
+| 
+|  spec/00_oracle.md           |  7 ++++---
+|  testcases/api2_checkout.csv | 20 ++++++++++----------
+|  2 files changed, 14 insertions(+), 13 deletions(-)
+| 
+* commit 93ba6a7c162cdb88b448632a693e3b5950c06299
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Mon Dec 7 16:50:52 2026 +0700
+| 
+|     [API-2][audit] Audit 94 TC: 6 INCOMPLETE đã sửa, 88 VALID
+| 
+|  testcases/api2_checkout.csv            | 206 +++++++++++++++----------------
+|  testcases/api2_checkout_gop.md         |   4 +
+|  testcases/audit/api2_checkout_audit.md |  72 +++++++++++
+|  3 files changed, 179 insertions(+), 103 deletions(-)
+|   
+| * commit 9ddfe58aabd5c0318657360f0619c364037c6b87
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Mon Dec 7 16:49:53 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/49
+|       
+|       T3-Head-Moved-At: 1796636637 2
+|   
+|    spec/00_oracle.md                      |   7 +-
+|    testcases/api2_checkout.csv            | 204 ++++++++++++++---------------
+|    testcases/audit/api2_checkout_audit.md |  71 ++++++++++
+|    3 files changed, 177 insertions(+), 105 deletions(-)
+| 
+* commit 39c70075c33f981ddf6b120bcffb48657b301a4c
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Mon Dec 7 16:43:57 2026 +0700
+| 
+|     [API-2][generate] G4: schema và xử lý lỗi (11 TC); gộp G1–G4 thành 94 TC, loại 3 test trùng (bản thô của AI, chưa audit)
+| 
+|  testcases/api2_checkout.csv          | 1677 ++++++++++++++++++++++++++++++++
+|  testcases/api2_checkout_gop.md       |   86 ++
+|  testcases/raw/api2_checkout_G4_v1.md |  201 ++++
+|  3 files changed, 1964 insertions(+)
+| 
+* commit 25f09999b1bfefc1efcf167696d6b8e3688859f3
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Mon Dec 7 16:43:57 2026 +0700
+| 
+|     [setup] Đồng bộ openapi.yaml với C-06
+| 
+|  spec/openapi.yaml | 8 ++++----
+|  1 file changed, 4 insertions(+), 4 deletions(-)
+|   
+| * commit d4ec3e4fd4d3bfa618c0f02ed1e800ee84a3a661
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Mon Dec 7 16:42:26 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/NTA0YTFmZTUxMDcwZTNiNTMxNmRmYWQxN2YzMTRhMWE/ordinal/7
+|       
+|       T3-Head-Moved-At: 1796635956 1
+|   
+|    spec/00_oracle.md                    |    7 +-
+|    testcases/api2_checkout.csv          | 1677 ++++++++++++++++++++++++++++++
+|    testcases/api2_checkout_gop.md       |   91 ++
+|    testcases/raw/api2_checkout_G4_v1.md |  201 ++++
+|    4 files changed, 1973 insertions(+), 3 deletions(-)
+|   
+| * commit d152c2a8224cd41a1e312d022bf8a2898ba5da89
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Mon Dec 7 16:40:26 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/NTA0YTFmZTUxMDcwZTNiNTMxNmRmYWQxN2YzMTRhMWE/ordinal/6
+|       
+|       T3-Head-Moved-At: 1796635956 1
+|   
+|    testcases/api2_checkout.csv          | 1627 ++++++++++++++++++++++++++++++
+|    testcases/api2_checkout_gop.md       |   91 ++
+|    testcases/raw/api2_checkout_G4_v1.md |  201 ++++
+|    3 files changed, 1919 insertions(+)
+|   
+| * commit d41620834997cac4195df92d32757dafeff7aeaf
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Mon Dec 7 16:38:13 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/48
+|       
+|       T3-Head-Moved-At: 1796635956 1
+|   
+|    testcases/api2_checkout.csv          | 1627 ++++++++++++++++++++++++++++++
+|    testcases/api2_checkout_gop.md       |   91 ++
+|    testcases/raw/api2_checkout_G4_v1.md |  201 ++++
+|    3 files changed, 1919 insertions(+)
+| 
+* commit 15248354ae5f970a93560fdff0777c85d4e77aca
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Mon Dec 7 16:32:36 2026 +0700
+| 
+|     [setup] Bảng oracle: C-06 tách phần không thực hiện nghiệp vụ lên mức Tài liệu
+| 
+|  spec/00_oracle.md | 4 ++--
+|  1 file changed, 2 insertions(+), 2 deletions(-)
+|   
+| * commit 47fcec343a419af9caf2b0025e847e018cf24791
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Mon Dec 7 16:28:49 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/47
+|       
+|       T3-Head-Moved-At: 1796635559 2
+|   
+|    testcases/raw/api2_checkout_G4_v1.md | 125 +++++++++++++++++++++++++++++++
+|    1 file changed, 125 insertions(+)
+| 
+* commit 0edbd578bc64948cc9870fad9ce85e3785dc4424
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Mon Dec 7 16:25:59 2026 +0700
+| 
+|     [API-2][generate] G3: bảo mật theo SEC-01 → SEC-07 và OWASP API Top 10 (23 TC, bản thô của AI)
+| 
+|  testcases/raw/api2_checkout_G3_v1.md | 263 +++++++++++++++++++++++++++++++++
+|  1 file changed, 263 insertions(+)
+| 
+* commit 73e0466dc0f23af28e9e9c4a6038b89180f64ee8
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Mon Dec 7 16:25:59 2026 +0700
+| 
+|     [setup] Đồng bộ openapi.yaml với K-14, K-15
+| 
+|  spec/openapi.yaml | 5 ++++-
+|  1 file changed, 4 insertions(+), 1 deletion(-)
+|   
+| * commit 519cc787b3452f3d72023ac7703b2913e09e5f6b
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Mon Dec 7 16:21:39 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/46
+|       
+|       T3-Head-Moved-At: 1796635046 1
+|   
+|    testcases/raw/api2_checkout_G3_v1.md | 263 +++++++++++++++++++++++++++++++
+|    1 file changed, 263 insertions(+)
+| 
+* commit cceeb810ae433860aac8260d4cfc068eeead40e0
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Mon Dec 7 16:17:26 2026 +0700
+| 
+|     [setup] Bảng oracle: tách K-15, tổng tiền không phụ thuộc giá do client gửi lên mức Chuẩn chung
+| 
+|  spec/00_oracle.md | 4 ++--
+|  1 file changed, 2 insertions(+), 2 deletions(-)
+|   
+| * commit 708ed7a1bf25a9f6163c28c81adca0148a45d9b8
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Mon Dec 7 16:15:58 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/45
+|       
+|       T3-Head-Moved-At: 1796634537 1
+|   
+|    testcases/raw/api2_checkout_G3_v1.md | 174 +++++++++++++++++++++++++++++++
+|    1 file changed, 174 insertions(+)
+| 
+* commit 550cd490a4d595987bdb83ba587cd9b4efa8259b
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Mon Dec 7 16:08:57 2026 +0700
+| 
+|     [setup] Bảng oracle: tách K-14, cô lập giữa các tài khoản lên mức Chuẩn chung
+| 
+|  spec/00_oracle.md | 4 ++--
+|  1 file changed, 2 insertions(+), 2 deletions(-)
+|   
+| * commit e82cbcf503aeba936542c7d022b146c6cec883f4
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Mon Dec 7 16:07:16 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/44
+|       
+|       T3-Head-Moved-At: 1796634128 1
+|   
+|    spec/00_oracle.md | 4 ++--
+|    1 file changed, 2 insertions(+), 2 deletions(-)
+| 
+* commit d628c273b24674fb563c3959954c1eb533d9afe9
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Mon Dec 7 16:02:08 2026 +0700
+| 
+|     [API-2][generate] G2: chuyển trạng thái của giỏ hàng và tập đơn hàng (14 TC, bản thô của AI)
+| 
+|  testcases/raw/api2_checkout_G2_v1.md | 255 +++++++++++++++++++++++++++++++++
+|  1 file changed, 255 insertions(+)
+|   
+| * commit 5e2e3e240fc5defe21f0549ca8f8c98a16f5c539
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Mon Dec 7 16:00:14 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/43
+|       
+|       T3-Head-Moved-At: 1796632962 2
+|   
+|    testcases/raw/api2_checkout_G2_v1.md | 255 +++++++++++++++++++++++++++++++
+|    1 file changed, 255 insertions(+)
+|   
+| * commit 017d035d8e548e384df28e054763ee245f7e9573
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Mon Dec 7 15:48:06 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/42
+|       
+|       T3-Head-Moved-At: 1796632962 2
+|   
+|    testcases/raw/api2_checkout_G2_v1.md | 157 +++++++++++++++++++++++++++++++
+|    1 file changed, 157 insertions(+)
+| 
+* commit 5badfd7a1b06673007b9f0b1d398dc77d77659ca
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Mon Dec 7 15:42:42 2026 +0700
+| 
+|     [API-2][generate] G1: phân hoạch tương đương và giá trị biên cho total_amount, shipping_address, Authorization (49 TC, bản thô của AI)
+| 
+|  testcases/raw/api2_checkout_G1_v1.md | 266 +++++++++++++++++++++++++++++++++
+|  1 file changed, 266 insertions(+)
+| 
+* commit 6c5cd575d9c5bbe0e280a296bd85975410dca28a
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Mon Dec 7 15:42:42 2026 +0700
+| 
+|     [setup] Bảng oracle: K-06 thêm boolean, K-09 ghi tên trường của đơn, mở rộng phạm vi GUIDE cho bảng orders; đồng bộ openapi.yaml
+| 
+|  spec/00_oracle.md | 6 +++---
+|  spec/openapi.yaml | 2 +-
+|  2 files changed, 4 insertions(+), 4 deletions(-)
+|   
+| * commit cd0a46413e3c79accdd1bfac255f825ba4fc78d5
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Mon Dec 7 15:41:09 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/41
+|       
+|       T3-Head-Moved-At: 1796631770 1
+|   
+|    spec/00_oracle.md                    |   6 +-
+|    testcases/raw/api2_checkout_G1_v1.md | 266 +++++++++++++++++++++++++++++++
+|    2 files changed, 269 insertions(+), 3 deletions(-)
+|   
+| * commit 89ebbf9f752c7135f92283285f8c1efa6751f00d
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Mon Dec 7 15:35:46 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/40
+|       
+|       T3-Head-Moved-At: 1796631770 1
+|   
+|    testcases/raw/api2_checkout_G1_v1.md | 149 +++++++++++++++++++++++++++++++
+|    1 file changed, 149 insertions(+)
+|   
+| * commit 1a6c61ae07936663fbbd2175caf72578370f266e
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Mon Dec 7 15:34:06 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/39
+|       
+|       T3-Head-Moved-At: 1796631770 1
+|   
+|    testcases/raw/api2_checkout_G1_v1.md | 149 +++++++++++++++++++++++++++++++
+|    1 file changed, 149 insertions(+)
+|   
+| * commit 5abafcc9585b94eadc680eb24bee1414e944d0ed
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Mon Dec 7 15:23:35 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/38
+|       
+|       T3-Head-Moved-At: 1796631770 1
+| 
+* commit 8d1c11f11e63802af4633bf1b28324098f7aecde
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Mon Dec 7 15:22:50 2026 +0700
+| 
+|     [bugs] Danh sách bug và nháp issue của API-1
+| 
+|  bugs/00_danh_sach.md  | 56 +++++++++++++++++++++++++++++++++
+|  bugs/issues/BUG-74.md | 72 ++++++++++++++++++++++++++++++++++++++++++
+|  bugs/issues/BUG-75.md | 62 ++++++++++++++++++++++++++++++++++++
+|  bugs/issues/BUG-76.md | 63 +++++++++++++++++++++++++++++++++++++
+|  bugs/issues/BUG-77.md | 62 ++++++++++++++++++++++++++++++++++++
+|  bugs/issues/BUG-78.md | 83 +++++++++++++++++++++++++++++++++++++++++++++++++
+|  6 files changed, 398 insertions(+)
+| 
+* commit 3ff0c910b46b3e93429731f8da7ff2a5b26cef8c
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Mon Dec 7 15:19:51 2026 +0700
+| 
+|     [API-1][execute] Khảo sát TC-LOGIN-116: 3 lượt × 20 lần lặp
+| 
+|  reports/api1_race_khao_sat.md | 90 +++++++++++++++++++++++++++++++++++++++++
+|  1 file changed, 90 insertions(+)
+|   
+| * commit d8feb7618b504c6585a2d146c82e31738aa0a617
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Mon Dec 7 15:19:38 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/37
+|       
+|       T3-Head-Moved-At: 1796631465 1
+|   
+|    reports/api1_race_khao_sat.md | 90 +++++++++++++++++++++++++++++++++++++++
+|    1 file changed, 90 insertions(+)
+| 
+* commit 3fcc7cc06cae711314e11ca963d1ed44dbe557bd
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Mon Dec 7 15:17:45 2026 +0700
+| 
+|     [API-1][execute] Kết quả chạy chính thức API-1: 118 TC (43 Passed, 31 Passed có đề xuất, 44 Failed)
+| 
+|  .../23120031_api1_login_console_20261207.png      |   Bin 0 -> 188834 bytes
+|  .../23120031_api1_login_newman_20261207.png       |   Bin 0 -> 250501 bytes
+|  reports/api1_g1.html                              | 13993 +++++
+|  reports/api1_g1.json                              | 36455 +++++++++++++
+|  reports/api1_g2.html                              | 25121 +++++++++
+|  reports/api1_g2.json                              | 47875 ++++++++++++++++++
+|  reports/api1_g2_slow.html                         |  9600 ++++
+|  reports/api1_g2_slow.json                         | 26274 ++++++++++
+|  reports/api1_g3.html                              | 19331 +++++++
+|  reports/api1_g3.json                              | 36799 ++++++++++++++
+|  reports/api1_g4.html                              | 14920 ++++++
+|  reports/api1_g4.json                              | 44877 ++++++++++++++++
+|  reports/api1_race.html                            |  3979 ++
+|  reports/api1_race.json                            | 22943 +++++++++
+|  reports/api1_sv.html                              |  5641 +++
+|  reports/api1_sv.json                              | 22299 ++++++++
+|  reports/api1_tong_hop.md                          |   528 +
+|  17 files changed, 330635 insertions(+)
+|   
+| * commit 5b195f4c654008d95b59b233fd50194775fc9301
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Mon Dec 7 15:15:41 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/36
+|       
+|       T3-Head-Moved-At: 1796630559 1
+|   
+|    .../23120031_api1_login_console_20261207.png     |   Bin 0 -> 188834 bytes
+|    .../23120031_api1_login_newman_20261207.png      |   Bin 0 -> 250501 bytes
+|    reports/api1_g1.html                             | 13993 +++++
+|    reports/api1_g1.json                             | 36455 +++++++++++++
+|    reports/api1_g2.html                             | 25121 +++++++++
+|    reports/api1_g2.json                             | 47875 +++++++++++++++++
+|    reports/api1_g2_slow.html                        |  9600 ++++
+|    reports/api1_g2_slow.json                        | 26274 +++++++++
+|    reports/api1_g3.html                             | 19331 +++++++
+|    reports/api1_g3.json                             | 36799 +++++++++++++
+|    reports/api1_g4.html                             | 14920 +++++
+|    reports/api1_g4.json                             | 44877 +++++++++++++++
+|    reports/api1_race.html                           |  3979 ++
+|    reports/api1_race.json                           | 22943 ++++++++
+|    reports/api1_sv.html                             |  5641 ++
+|    reports/api1_sv.json                             | 22299 ++++++++
+|    reports/api1_tong_hop.md                         |   528 +
+|    17 files changed, 330635 insertions(+)
+|   
+| * commit e4748467070895a63271d336c58d9f0293cb9c2b
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Mon Dec 7 15:03:32 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/35
+|       
+|       T3-Head-Moved-At: 1796630559 1
+|   
+|    reports/api1_g1.html      | 13993 ++++++++++++
+|    reports/api1_g1.json      | 36455 ++++++++++++++++++++++++++++++
+|    reports/api1_g2.html      | 25121 +++++++++++++++++++++
+|    reports/api1_g2.json      | 47904 ++++++++++++++++++++++++++++++++++++++++
+|    reports/api1_g2_slow.html |  9600 ++++++++
+|    reports/api1_g2_slow.json | 26274 ++++++++++++++++++++++
+|    reports/api1_g3.html      | 19331 ++++++++++++++++
+|    reports/api1_g3.json      | 36799 ++++++++++++++++++++++++++++++
+|    reports/api1_g4.html      | 14920 +++++++++++++
+|    reports/api1_g4.json      | 44877 +++++++++++++++++++++++++++++++++++++
+|    reports/api1_race.html    |  3979 ++++
+|    reports/api1_race.json    | 22819 +++++++++++++++++++
+|    reports/api1_sv.html      |  5641 +++++
+|    reports/api1_sv.json      | 22299 +++++++++++++++++++
+|    reports/api1_tong_hop.md  |   528 +
+|    15 files changed, 330540 insertions(+)
+| 
+* commit 096bde61854f63f612d29ef8fc41979ec26bd263
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Mon Dec 7 15:02:39 2026 +0700
+| 
+|     [API-1][execute] Hiện thực TC-LOGIN-041 → 118, lệnh chạy theo folder và tổng hợp 118 test
+| 
+|  package.json                    |    12 +-
+|  postman/collection.json         | 10639 +++++++++++++++++++++++++++++++++++-
+|  postman/defs/api1_login.js      |    61 +-
+|  postman/defs/assertion_rules.js |   128 +-
+|  postman/lib/checks.js           |   416 +-
+|  scripts/build_collection.js     |   319 +-
+|  scripts/csv.js                  |    34 +
+|  scripts/run_api1.sh             |    55 +
+|  scripts/tong_hop.js             |   210 +-
+|  9 files changed, 11666 insertions(+), 208 deletions(-)
+|   
+| * commit 26ce2e24b33d04a89cd6736eb87439085f64de03
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Mon Dec 7 14:58:31 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/34
+|       
+|       T3-Head-Moved-At: 1796629305 2
+|   
+|    package.json                    |    12 +-
+|    postman/collection.json         | 10639 +++++++-
+|    postman/defs/api1_login.js      |    61 +-
+|    postman/defs/assertion_rules.js |   126 +-
+|    postman/lib/checks.js           |   416 +-
+|    reports/api1_g1.html            | 13993 ++++++++++
+|    reports/api1_g1.json            | 36455 ++++++++++++++++++++++++++
+|    reports/api1_g2.html            | 25121 ++++++++++++++++++
+|    reports/api1_g2.json            | 47875 ++++++++++++++++++++++++++++++++++
+|    reports/api1_g2_slow.html       |  9600 +++++++
+|    reports/api1_g2_slow.json       | 26274 +++++++++++++++++++
+|    reports/api1_g3.html            | 19331 ++++++++++++++
+|    reports/api1_g3.json            | 36799 ++++++++++++++++++++++++++
+|    reports/api1_g4.html            | 14920 +++++++++++
+|    reports/api1_g4.json            | 44877 +++++++++++++++++++++++++++++++
+|    reports/api1_race.html          |  3979 +++
+|    reports/api1_race.json          | 22819 ++++++++++++++++
+|    reports/api1_sv.html            |  5641 ++++
+|    reports/api1_sv.json            | 22299 ++++++++++++++++
+|    reports/api1_tong_hop.md        |   528 +
+|    scripts/build_collection.js     |   319 +-
+|    scripts/csv.js                  |    34 +
+|    scripts/run_api1.sh             |    55 +
+|    scripts/tong_hop.js             |   210 +-
+|    24 files changed, 342175 insertions(+), 208 deletions(-)
+| 
+* commit 3af53a122119e071d55cf5379fc12d65c60d3b58
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Mon Dec 7 14:41:45 2026 +0700
+| 
+|     [API-1][execute] Hiện thực TC-LOGIN-001 → 040 (G1) thành một request data-driven
+|     
+|     - Dữ liệu ở postman/data/api1_login_domain.json, mỗi dòng một test; body và assertion lấy từ CSV
+|     - Bước đăng ký tài khoản riêng chạy bằng pm.sendRequest trong pre-request, tự gắn X-Student-Id
+|     - Tên assertion: mã TC, bước, nhãn mức, nguyên văn dòng Expected Result
+| 
+|  postman/collection.json             |  511 ++++++++++++++++-
+|  postman/data/api1_login_domain.json | 1022 +++++++++++++++++++++++++++++++++
+|  postman/defs/api1_login.js          |   46 ++
+|  3 files changed, 1578 insertions(+), 1 deletion(-)
+| 
+* commit 8475ab319f524c2e0a1af567150666fc28b2b0ab
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Mon Dec 7 14:41:45 2026 +0700
+| 
+|     [setup] Hạ tầng sinh collection từ CSV: thư viện assertion, luật đổi Expected Result, trích schema từ OpenAPI, script tổng hợp kết quả
+|     
+|     - scripts/build_collection.js sinh postman/collection.json và file dữ liệu từ CSV test case
+|     - postman/lib/checks.js: thư viện assertion; [SETUP] fail thì bỏ qua phần còn lại (Blocked)
+|     - postman/defs/assertion_rules.js: mỗi dòng Expected Result đổi thành một phép kiểm, dòng không khớp luật thì build dừng
+|     - scripts/build_schemas.js trích schema từ spec/openapi.yaml, không chép tay
+|     - scripts/tong_hop.js xếp test vào Passed / Passed có đề xuất / Failed / Blocked
+| 
+|  package-lock.json                 |  19 ++-
+|  package.json                      |   8 +-
+|  postman/defs/assertion_rules.js   |  58 ++++++++++
+|  postman/defs/base_collection.json | 191 ++++++++++++++++++++++++++++++
+|  postman/lib/checks.js             | 215 ++++++++++++++++++++++++++++++++++
+|  postman/schemas/schemas.json      | 225 ++++++++++++++++++++++++++++++++++++
+|  scripts/build_collection.js       | 196 +++++++++++++++++++++++++++++++
+|  scripts/build_schemas.js          |  50 ++++++++
+|  scripts/tong_hop.js               | 105 +++++++++++++++++
+|  9 files changed, 1064 insertions(+), 3 deletions(-)
+|   
+| * commit a83d005c1639adca571f1c783e6d9cadc9b31254
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Mon Dec 7 14:41:00 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/33
+|       
+|       T3-Head-Moved-At: 1796628451 2
+|   
+|    package-lock.json                   |    19 +-
+|    package.json                        |     8 +-
+|    postman/collection.json             |   507 +-
+|    postman/data/api1_login_domain.json |  1022 ++
+|    postman/defs/api1_login.js          |    46 +
+|    postman/defs/assertion_rules.js     |    58 +
+|    postman/defs/base_collection.json   |   191 +
+|    postman/lib/checks.js               |   213 +
+|    postman/schemas/schemas.json        |   225 +
+|    reports/api1_g1.html                | 13993 +++++++++++++++++++
+|    reports/api1_g1.json                | 22180 ++++++++++++++++++++++++++++++
+|    reports/api1_g1_tong_hop.md         |   163 +
+|    scripts/build_collection.js         |   196 +
+|    scripts/build_schemas.js            |    50 +
+|    scripts/tong_hop.js                 |   105 +
+|    15 files changed, 38972 insertions(+), 4 deletions(-)
+|   
+| * commit 8428e8c73b15af4460581d96c63f7858c2839a06
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Mon Dec 7 14:38:16 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/32
+|       
+|       T3-Head-Moved-At: 1796628451 2
+|   
+|    package-lock.json                   |    19 +-
+|    package.json                        |     8 +-
+|    postman/collection.json             |   507 +-
+|    postman/data/api1_login_domain.json |  1022 ++
+|    postman/defs/api1_login.js          |    46 +
+|    postman/defs/assertion_rules.js     |    58 +
+|    postman/defs/base_collection.json   |   191 +
+|    postman/lib/checks.js               |   213 +
+|    postman/schemas/schemas.json        |   225 +
+|    reports/api1_g1.html                | 13993 +++++++++++++++++++
+|    reports/api1_g1.json                | 22180 ++++++++++++++++++++++++++++++
+|    reports/api1_g1_tong_hop.md         |   163 +
+|    scripts/build_collection.js         |   196 +
+|    scripts/build_schemas.js            |    50 +
+|    scripts/tong_hop.js                 |   105 +
+|    15 files changed, 38972 insertions(+), 4 deletions(-)
+| 
+* commit 47e14cb982882e621e37e11bb0c483e985d946c5
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Mon Dec 7 14:27:31 2026 +0700
+| 
+|     [API-1][extend] TC-LOGIN-114: thêm L-19 vào cột Nguồn oracle
+| 
+|  testcases/api1_login.csv | 2 +-
+|  1 file changed, 1 insertion(+), 1 deletion(-)
+| 
+* commit 7ab997a3b39c55e8a60c71f1acc144f16c64a07c
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Mon Dec 7 14:27:31 2026 +0700
+| 
+|     [API-1][audit] Chỉnh lý do audit cho 001–003, 068, 070 cho khớp nội dung từng test
+|     
+|     - 001–003 (lớp hợp lệ): bỏ vế "mỗi test chỉ sai một tham số"
+|     - 068: dùng tài khoản seed với mật khẩu đúng theo quyết định duyệt bước 1
+|     - 070: ghi rõ chỉ đổi mã tham chiếu chéo, không đổi nội dung test
+| 
+|  testcases/api1_login.csv            | 10 +++++-----
+|  testcases/audit/api1_login_audit.md |  7 +++++--
+|  2 files changed, 10 insertions(+), 7 deletions(-)
+|   
+| * commit cc512baaa21883f13bbe6cd73e2f4ff7aeda8b2b
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Mon Dec 7 14:13:11 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/31
+|       
+|       T3-Head-Moved-At: 1796627496 1
+| 
+* commit d18b7689e04b3cad0e8ae2a236f1891bb13edef8
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Mon Dec 7 14:11:36 2026 +0700
+| 
+|     [API-1][extend] Thêm 5 test do sinh viên bổ sung (TC-LOGIN-114 → 118) và hai quyết định oracle C-13, L-19
+|     
+|     - 114: 3 lần sai bằng biến thể hoa/thường của cùng email vẫn khóa tài khoản; assertion B5 ở mức [SL] vì phụ thuộc L-14
+|     - 115: email của tài khoản A ghép mật khẩu đúng của tài khoản B
+|     - 116: 3 request sai gửi đồng thời; Remarks ghi kết quả có thể không ổn định
+|     - 117: token cấp trước khi khóa dùng trong lúc tài khoản bị khóa
+|     - 118: response không có header X-Powered-By; dẫn về C-13, mức [SL]
+|     - Oracle: C-13 (header nêu công nghệ server) và L-19 (biến thể email cộng chung bộ đếm), đều mức Suy luận; bảng tổng hợp 63 → 65 quyết định
+| 
+|  spec/00_oracle.md        | 10 ++++++----
+|  testcases/api1_login.csv | 45 +++++++++++++++++++++++++++++++++++++++++++++
+|  2 files changed, 51 insertions(+), 4 deletions(-)
+| 
+* commit 12af999eca048b9190158efb9df1b116139f6362
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Mon Dec 7 14:11:02 2026 +0700
+| 
+|     [API-1][audit] Sửa 27 test INVALID/INCOMPLETE, gán nhãn cho đủ 113 test và ghi tóm tắt audit
+|     
+|     - INVALID (10): 050, 053–061: [SETUP] của lần sai thứ 3 chỉ còn "bị từ chối"; 061 thêm bước chứng minh đã mở khóa
+|     - INCOMPLETE (17): bỏ tiền điều kiện thừa (006, 011–016, 072, 073, 077, 078), thay assertion có điều kiện (069, 071, 111, 112), ghi cách dựng request trong Postman (099, 107)
+|     - VALID (86): 83 test không có phát hiện, lý do ghi theo nhóm G1–G4; 029, 051, 090 giữ nguyên kèm ghi chú
+|     - Tham chiếu chéo ở 070 đổi sang mã chính thức
+|     - Tóm tắt ở testcases/audit/api1_login_audit.md
+| 
+|  testcases/api1_login.csv            | 312 +++++++++++++++++-----------------
+|  testcases/audit/.gitkeep            |   0
+|  testcases/audit/api1_login_audit.md |  88 ++++++++++
+|  3 files changed, 241 insertions(+), 159 deletions(-)
+|   
+| * commit c08699b136a463071abf0640575e7a34a104ffc2
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Mon Dec 7 14:08:23 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/30
+|       
+|       T3-Head-Moved-At: 1796624658 1
+|   
+|    testcases/api1_login.csv            | 193 +++++++++++++++++++-------------
+|    testcases/audit/.gitkeep            |   0
+|    testcases/audit/api1_login_audit.md |  78 +++++++++++++
+|    3 files changed, 194 insertions(+), 77 deletions(-)
+|   
+| * commit 19a2bd369909bccba7e74c6e60a6b1a6bc9aa05e
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Mon Dec 7 14:00:38 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/29
+|       
+|       T3-Head-Moved-At: 1796624658 1
+|   
+|    testcases/api1_login.csv            | 193 +++++++++++++++++++-------------
+|    testcases/audit/.gitkeep            |   0
+|    testcases/audit/api1_login_audit.md |  78 +++++++++++++
+|    3 files changed, 194 insertions(+), 77 deletions(-)
+|   
+| * commit 9ac79bc08c1a35b491e9fa1293b39356bec5bba8
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Mon Dec 7 13:59:20 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/NTA0YTFmZTUxMDcwZTNiNTMxNmRmYWQxN2YzMTRhMWE/ordinal/5
+|       
+|       T3-Head-Moved-At: 1796624658 1
+|   
+|    testcases/api1_login.csv            | 193 +++++++++++++++++++-------------
+|    testcases/audit/.gitkeep            |   0
+|    testcases/audit/api1_login_audit.md |  78 +++++++++++++
+|    3 files changed, 194 insertions(+), 77 deletions(-)
+|   
+| * commit ff31dfd8043061f95d6d6018729ab9fa623d19ea
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Mon Dec 7 13:48:25 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/NTA0YTFmZTUxMDcwZTNiNTMxNmRmYWQxN2YzMTRhMWE/ordinal/4
+|       
+|       T3-Head-Moved-At: 1796624658 1
+|   
+|    testcases/api1_login.csv            | 193 +++++++++++++++++++-------------
+|    testcases/audit/.gitkeep            |   0
+|    testcases/audit/api1_login_audit.md |  78 +++++++++++++
+|    3 files changed, 194 insertions(+), 77 deletions(-)
+|   
+| * commit 4a12dcbe40cbfbac59b77edf7ddac0b173ec4014
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Mon Dec 7 13:43:37 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/NTA0YTFmZTUxMDcwZTNiNTMxNmRmYWQxN2YzMTRhMWE/ordinal/3
+|       
+|       T3-Head-Moved-At: 1796624658 1
+|   
+|    testcases/api1_login.csv            | 148 +++++++++++++++-----------------
+|    testcases/audit/.gitkeep            |   0
+|    testcases/audit/api1_login_audit.md |  78 +++++++++++++++++
+|    3 files changed, 149 insertions(+), 77 deletions(-)
+|   
+| * commit c898220df5545b402c5243dccc4787ff0a4b68de
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Mon Dec 7 13:31:24 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/28
+|       
+|       T3-Head-Moved-At: 1796624658 1
+|   
+|    testcases/api1_login.csv            | 148 +++++++++++++++-----------------
+|    testcases/audit/.gitkeep            |   0
+|    testcases/audit/api1_login_audit.md |  78 +++++++++++++++++
+|    3 files changed, 149 insertions(+), 77 deletions(-)
+| 
+* commit a1b94f1bca2b28b8b41e6f645de9279c6d144de5
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Mon Dec 7 13:24:18 2026 +0700
+| 
+|     [API-1][generate] G4: schema và xử lý lỗi (22 TC); gộp G1–G4 thành 113 TC, loại 3 test trùng (bản thô của AI, chưa audit)
+| 
+|  testcases/api1_login.csv          | 731 ++++++++++++++++++++++++++++++++++++
+|  testcases/api1_login_gop.md       |  60 +++
+|  testcases/raw/api1_login_G4_v1.md | 202 ++++++++++
+|  3 files changed, 993 insertions(+)
+|   
+| * commit 8a21b0140c53c09719529f1c4332ecf826522d09
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Mon Dec 7 13:18:55 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/27
+|       
+|       T3-Head-Moved-At: 1796623029 1
+|   
+|    testcases/api1_login.csv          | 731 ++++++++++++++++++++++++++++++++++
+|    testcases/api1_login_gop.md       |  60 +++
+|    testcases/raw/api1_login_G4_v1.md | 202 ++++++++++
+|    3 files changed, 993 insertions(+)
+|   
+| * commit d200768c0cdf5f5eb9ab0fac3d6af24dd9de5684
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Mon Dec 7 12:59:43 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/26
+|       
+|       T3-Head-Moved-At: 1796623029 1
+|   
+|    testcases/raw/api1_login_G4_v1.md | 128 ++++++++++++++++++++++++++++++++++
+|    1 file changed, 128 insertions(+)
+| 
+* commit 102f9049655559e02953d0fa825672a1b50fcf80
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Mon Dec 7 12:57:09 2026 +0700
+| 
+|     [API-1][generate] G3: bảo mật theo SEC-01 → SEC-07 và OWASP API Top 10 (30 TC, bản thô của AI)
+| 
+|  testcases/raw/api1_login_G3_v1.md | 190 ++++++++++++++++++++++++++++++++++++
+|  1 file changed, 190 insertions(+)
+|   
+| * commit 53fe3a81630857dfbf793c52359553ebc22fc253
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Mon Dec 7 12:55:31 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/25
+|       
+|       T3-Head-Moved-At: 1796622034 1
+|   
+|    testcases/raw/api1_login_G3_v1.md | 190 ++++++++++++++++++++++++++++++++++
+|    1 file changed, 190 insertions(+)
+|   
+| * commit 913bfffc4d0200baf406488caf8ca6a72c2bb5e5
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Mon Dec 7 12:47:44 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/24
+|       
+|       T3-Head-Moved-At: 1796622034 1
+|   
+|    testcases/raw/api1_login_G3_v1.md | 103 ++++++++++++++++++++++++++++++++++
+|    1 file changed, 103 insertions(+)
+| 
+* commit 8d4e1329e52b90ce2705285ed694e2d65daa3bd2
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Mon Dec 7 12:40:34 2026 +0700
+| 
+|     [API-1][generate] G2: chuyển trạng thái của bộ đếm sai và khóa tài khoản (21 TC, bản thô của AI)
+| 
+|  testcases/raw/api1_login_G2_v1.md | 206 ++++++++++++++++++++++++++++++++++++
+|  1 file changed, 206 insertions(+)
+|   
+| * commit 29976d11b3a540f1270ce19f8e329d364d822211
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Mon Dec 7 12:39:16 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/23
+|       
+|       T3-Head-Moved-At: 1796619669 1
+|   
+|    testcases/raw/api1_login_G2_v1.md | 206 ++++++++++++++++++++++++++++++++++
+|    1 file changed, 206 insertions(+)
+|   
+| * commit 1907471be246243af5245c9dc265c823754f00ed
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Mon Dec 7 12:06:40 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/22
+|       
+|       T3-Head-Moved-At: 1796619669 1
+|   
+|    testcases/raw/api1_login_G2_v1.md | 113 ++++++++++++++++++++++++++++++++++
+|    1 file changed, 113 insertions(+)
+|   
+| * commit 816233443c2ffb9cb4620333a678902f9de4e6ce
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Mon Dec 7 12:04:29 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/21
+|       
+|       T3-Head-Moved-At: 1796619669 1
+|   
+|    testcases/raw/api1_login_G2_v1.md | 113 ++++++++++++++++++++++++++++++++++
+|    1 file changed, 113 insertions(+)
+| 
+* commit 3bb417e275e962aa7de19cd67514ae881361b286
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Mon Dec 7 12:01:09 2026 +0700
+| 
+|     [API-1][generate] G1 phân hoạch tương đương và giá trị biên cho email, password: 44 lớp, 43 test case (output thô của AI)
+| 
+|  testcases/raw/.gitkeep            |   0
+|  testcases/raw/api1_login_G1_v1.md | 187 ++++++++++++++++++++++++++++++++++++
+|  2 files changed, 187 insertions(+)
+|   
+| * commit b2a263c015bd14446c5c955fe7e1fa21aa2a0e83
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Mon Dec 7 11:59:11 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/20
+|       
+|       T3-Head-Moved-At: 1796618277 1
+|   
+|    testcases/raw/api1_login_G1_v1.md | 187 ++++++++++++++++++++++++++++++++++
+|    1 file changed, 187 insertions(+)
+|   
+| * commit 0196a37e22dd21fe024cbf3766fe14607f360b7e
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Mon Dec 7 11:46:48 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/19
+|       
+|       T3-Head-Moved-At: 1796618277 1
+|   
+|    testcases/raw/api1_login_G1_v1.md | 103 ++++++++++++++++++++++++++++++++++
+|    1 file changed, 103 insertions(+)
+|   
+| * commit 518a4509675f3ab7af3e132a807ed11b4863ea2c
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Mon Dec 7 11:43:29 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/18
+|       
+|       T3-Head-Moved-At: 1796618277 1
+| 
+* commit 1483e9a0dd6e8c4789cb14e52911ab3e6da815eb
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Mon Dec 7 11:37:57 2026 +0700
+| 
+|     [openapi] Audit: ghi giới hạn đã biết của schema UpdateStatusSuccess
+| 
+|  spec/openapi_audit.md | 14 ++++++++------
+|  1 file changed, 8 insertions(+), 6 deletions(-)
+|   
+| * commit 91acbe575740ff2698768469592c5ac6985155ec
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Mon Dec 7 11:36:42 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/17
+|       
+|       T3-Head-Moved-At: 1796618131 1
+| 
+* commit b66ce9e65d5690c36445fbb4924a7d51405fa622
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Mon Dec 7 11:35:31 2026 +0700
+| 
+|     [openapi] Audit bản OpenAPI (INCOMPLETE) và sửa 4 điểm: nhãn suy luận lệch bảng oracle, nguồn GUIDE cho tên trường users, enum role, pattern email cho phép khoảng trắng hai đầu
+| 
+|  spec/00_oracle.md     |  9 +++++----
+|  spec/openapi.yaml     | 47 ++++++++++++++++++++++++++++-------------------
+|  spec/openapi_audit.md | 27 +++++++++++++++++++++++++++
+|  3 files changed, 60 insertions(+), 23 deletions(-)
+|   
+| * commit e1a478b3b0ce0f9681c83989480717be722a1288
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Mon Dec 7 11:31:42 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/16
+|       
+|       T3-Head-Moved-At: 1796617841 2
+| 
+* commit eb387b99aba434309f16584c0fa4e1c09e66941a
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Mon Dec 7 11:30:41 2026 +0700
+| 
+|     [openapi] Đồng bộ K-06: bỏ ràng buộc total_amount > 0, 400 chỉ còn cho sai kiểu
+| 
+|  spec/openapi.yaml | 11 +++++------
+|  1 file changed, 5 insertions(+), 6 deletions(-)
+| 
+* commit f49587b0fc6fb3fecab8e3e90b5cc40af7059ae4
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Mon Dec 7 11:30:41 2026 +0700
+| 
+|     [setup] Bảng oracle: K-06 chỉ từ chối total_amount sai kiểu, mọi giá trị số bị bỏ qua theo K-01; sửa nốt một trích dẫn L42
+| 
+|  spec/00_oracle.md | 8 ++++----
+|  1 file changed, 4 insertions(+), 4 deletions(-)
+| 
+* commit 19916b50feacb3ac90178ee80c6eb00358cedd85
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Mon Dec 7 11:29:31 2026 +0700
+| 
+|     [setup] Bảng oracle: sửa số dòng trích dẫn SPEC (L38 → L42) và định dạng lại bảng
+| 
+|  spec/00_oracle.md | 360 ++++++++++++++++++++++++++--------------------------
+|  1 file changed, 180 insertions(+), 180 deletions(-)
+|   
+| * commit 5f3de37d57e011683996d54a9cc235fcbce8d753
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Mon Dec 7 11:28:09 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/15
+|       
+|       T3-Head-Moved-At: 1796617593 2
+|   
+|    spec/00_oracle.md | 360 +++++++++++++++++++++++++-------------------------
+|    1 file changed, 180 insertions(+), 180 deletions(-)
+| 
+* commit 2f1e78c4b36f3f099c86fdd7695b4d8ac5db1bcf
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Mon Dec 7 11:26:33 2026 +0700
+| 
+|     [openapi] Đồng bộ K-01: total_amount lệch tổng giỏ bị bỏ qua, không còn phương án từ chối 400
+| 
+|  spec/openapi.yaml | 4 ++--
+|  1 file changed, 2 insertions(+), 2 deletions(-)
+| 
+* commit fdf74ed6b070db90c0f4a872d7960392c5166f76
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Mon Dec 7 11:26:33 2026 +0700
+| 
+|     [setup] Bảng oracle: thêm cột Mức căn cứ (Tài liệu / Chuẩn chung / Suy luận) và quy tắc log bug; K-01 chốt một hành vi (bỏ qua total_amount)
+| 
+|  spec/00_oracle.md | 156 ++++++++++++++++++++++++++++------------------------
+|  1 file changed, 84 insertions(+), 72 deletions(-)
+|   
+| * commit ddada52d3fa6cd731b89e3db651986eec1595526
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Mon Dec 7 11:28:09 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/14
+|       
+|       T3-Head-Moved-At: 1796616522 1
+|   
+| * commit f1657d717cb91cb42e2bbbc029ab31dde8e927a7
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Mon Dec 7 11:11:36 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/13
+|       
+|       T3-Head-Moved-At: 1796616522 1
+| 
+* commit 4522f74a7557a3d9fdd4c0485a76693695517afd
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Mon Dec 7 11:08:42 2026 +0700
+| 
+|     [openapi] OpenAPI 3.0 cho 3 endpoint theo spec và bảng oracle, đánh dấu x-inferred; Spectral lint sạch (bản thô của AI, chưa rà soát)
+| 
+|  .spectral.yaml           |    1 +
+|  package-lock.json        | 3151 +++++++++++++++++++++++++++++++++++++++++++-
+|  package.json             |    2 +
+|  spec/openapi.yaml        |  530 ++++++++
+|  spec/raw/openapi_v1.yaml |  530 ++++++++
+|  5 files changed, 4208 insertions(+), 6 deletions(-)
+| 
+* commit a14686ee39dcecab765b3472f2ed5cb0827793f1
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Mon Dec 7 10:56:01 2026 +0700
+| 
+|     [setup] Chốt bảng oracle: điền quyết định và lý do cho 63 điểm spec thiếu/mơ hồ/mâu thuẫn
+| 
+|  spec/00_oracle.md | 128 ++++++++++++++++++++++++++--------------------------
+|  1 file changed, 64 insertions(+), 64 deletions(-)
+|   
+| * commit 83939b4952000644c27ac671a2484cc488200367
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Mon Dec 7 10:45:06 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/NTA0YTFmZTUxMDcwZTNiNTMxNmRmYWQxN2YzMTRhMWE/ordinal/2
+|       
+|       T3-Head-Moved-At: 1796576240 1
+|   
+|    spec/00_oracle.md | 128 +++++++++++++++++++++++++-------------------------
+|    1 file changed, 64 insertions(+), 64 deletions(-)
+|   
+| * commit db5ecef1a9f0d14937664d0791214cbff33cb5db
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Mon Dec 7 10:45:06 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/NTA0YTFmZTUxMDcwZTNiNTMxNmRmYWQxN2YzMTRhMWE/ordinal/1
+|       
+|       T3-Head-Moved-At: 1796576240 1
+|   
+| * commit de0907ce4837a91ec2d062fde1cc9d68465a22a2
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Mon Dec 7 11:11:36 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/12
+|       
+|       T3-Head-Moved-At: 1796576240 1
+| 
+* commit 8386fbfcacae6d5a6ddc360077b32df3573cfd4f
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Sun Dec 6 23:57:20 2026 +0700
+| 
+|     [setup] Phân tích yêu cầu 3 API: tham số, ràng buộc kèm trích dẫn, 63 điểm spec thiếu/mơ hồ/mâu thuẫn (bản thô của AI, chưa điền quyết định)
+| 
+|  spec/00_oracle.md        | 252 +++++++++++++++++++++++++++++++++++++++++++++
+|  spec/raw/.gitkeep        |   0
+|  spec/raw/00_oracle_v1.md | 252 +++++++++++++++++++++++++++++++++++++++++++++
+|  3 files changed, 504 insertions(+)
+| 
+* commit 09a3baf60bfbe0c2eb82f4b688d466f517cd889b
+| Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+| Date:   Sun Dec 6 23:55:10 2026 +0700
+| 
+|     [setup] Thêm ảnh Postman Console và Runner của lần chạy smoke
+| 
+|  evidence/console/23120031_smoke_console_20261206.png | Bin 0 -> 78066 bytes
+|  .../23120031_smoke_console_headers_20261206.png      | Bin 0 -> 153415 bytes
+|  evidence/postman/23120031_smoke_runner_20261206.png  | Bin 0 -> 200253 bytes
+|  3 files changed, 0 insertions(+), 0 deletions(-)
+|   
+| * commit 59982cb8d7a76140616117e91296e7bf536e4115
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Sun Dec 6 23:49:51 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/10
+|       
+|       T3-Head-Moved-At: 1796574226 1
+|   
+|    .../console/23120031_smoke_console_20261206.png    | Bin 0 -> 78066 bytes
+|    .../23120031_smoke_console_headers_20261206.png    | Bin 0 -> 153415 bytes
+|    .../postman/23120031_smoke_runner_20261206.png     | Bin 0 -> 200253 bytes
+|    3 files changed, 0 insertions(+), 0 deletions(-)
+|   
+| * commit ab37e36d6fa7f03bc2b2d4538676afcd1e3a461d
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Sun Dec 6 23:46:16 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/9
+|       
+|       T3-Head-Moved-At: 1796574226 1
+|   
+|    .../console/23120031_smoke_console_20261206.png    | Bin 0 -> 78066 bytes
+|    .../23120031_smoke_console_headers_20261206.png    | Bin 0 -> 153415 bytes
+|    .../postman/23120031_smoke_runner_20261206.png     | Bin 0 -> 200253 bytes
+|    3 files changed, 0 insertions(+), 0 deletions(-)
+|   
+| * commit 64db1d127b94c4987fc4fd893915809b0bb1ca83
+|/  Author: T3 Code <t3code@users.noreply.github.com>
+|   Date:   Sun Dec 6 23:46:16 2026 +0700
+|   
+|       t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzBjY2E0NzllZTFjM2NmOTBlOGQxN2UyZjlmMTdlMTY/ordinal/8
+|       
+|       T3-Head-Moved-At: 1796574226 1
+| 
+* commit 460b4b2383db6a8930ad3f13266097344f1aadcc
+  Author: d1nhnguyen <dinhnguyen7205@gmail.com>
+  Date:   Sun Dec 6 23:23:46 2026 +0700
+  
+      [setup] Khởi tạo repo HW06: cấu trúc thư mục, Newman + htmlextra, sut.sh, collection khung gắn X-Student-Id, env local, smoke 3 endpoint
+  
+   .claude/skills/eshop-api-testgen/.gitkeep |    0
+   .github/workflows/.gitkeep                |    0
+   .gitignore                                |   17 +
+   README.md                                 |   42 +
+   ai/.gitkeep                               |    0
+   bugs/issues/.gitkeep                      |    0
+   ci/.gitkeep                               |    0
+   evidence/.gitkeep                         |    0
+   package-lock.json                         | 2392 +++++++++++++++++++++++++++
+   package.json                              |   17 +
+   postman/collection.json                   |  191 +++
+   postman/data/.gitkeep                     |    0
+   postman/env_local.json                    |   36 +
+   report/.gitkeep                           |    0
+   reports/00_smoke.html                     | 1802 ++++++++++++++++++++
+   scripts/sut.sh                            |  119 ++
+   skill-design/.gitkeep                     |    0
+   spec/api_specification.md                 |  214 +++
+   spec/raw/.gitkeep                         |    0
+   testcases/audit/.gitkeep                  |    0
+   testcases/raw/.gitkeep                    |    0
+   21 files changed, 4830 insertions(+)
