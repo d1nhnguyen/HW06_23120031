@@ -56,14 +56,23 @@ Các issue này đã có trên repo trước HW06. Test của bài tái hiện c
 | #31 `[BUG-31]` | API-3 | User hủy được đơn đang giao | 0 |
 <!-- /so_lieu:issue_da_co -->
 
-## 3. Ảnh chụp từng issue
+## 3. Ảnh bằng chứng và ảnh chụp từng issue
 
-Ảnh toàn trang của issue trên GitHub, chụp ngày tạo (08/12/2026) bằng `scripts/chup_issue.py`.
+Mỗi bug có hai ảnh:
+
+- **Ảnh bằng chứng** (`evidence/bugs/`) chụp từ báo cáo Newman HTML của lần chạy chính thức bằng `scripts/chup_bang_chung.py`, với một test tiêu biểu của bug. Ảnh giữ tiêu đề folder và card của request có assertion `[TL]` hoặc `[CC]` fail: method, URL, mã trạng thái, header, body của request và response, bảng assertion. Dòng chú thích xám ở đầu ảnh do script thêm vào. Ảnh này được đính vào cuối mục "Bằng chứng" của issue ngày 08/12/2026; nội dung khác của issue không đổi.
+- **Ảnh trang issue** (`evidence/issues/`) là ảnh toàn trang của issue trên GitHub, chụp lại bằng `scripts/chup_issue.py` sau khi đính ảnh bằng chứng.
 
 <!-- so_lieu:anh_issue -->
 ### BUG-74 · [#120](https://github.com/d1nhnguyen/eshop-sut/issues/120)
 
 \[API] \[BUG-74] \[FR-02] POST /api/login trả 401 "Invalid email or password" thay vì 400 khi thiếu trường, giá trị null, rỗng hoặc sai kiểu
+
+Ảnh bằng chứng: báo cáo Newman [`reports/api1_g1.html`](../reports/api1_g1.html) của lần chạy chính thức, test TC-LOGIN-011 (request, mã trạng thái, body và assertion fail). Ảnh này đã được đính vào issue.
+
+![BUG-74, bằng chứng từ báo cáo Newman, TC-LOGIN-011](../evidence/bugs/23120031_BUG-74_bang_chung_20261208.png)
+
+Ảnh trang issue:
 
 ![BUG-74, issue #120](../evidence/issues/23120031_BUG-74_issue_20261208.png)
 
@@ -71,11 +80,23 @@ Các issue này đã có trên repo trước HW06. Test của bài tái hiện c
 
 \[API] \[BUG-75] \[FR-02, FR-08, FR-18] Body JSON hỏng gửi tới backend (POST /api/login, POST /api/checkout, PUT /api/admin/orders/:id/status) nhận trang HTML chứa stack trace và đường dẫn file trên server
 
+Ảnh bằng chứng: báo cáo Newman [`reports/api1_g4.html`](../reports/api1_g4.html) của lần chạy chính thức, test TC-LOGIN-097 (request, mã trạng thái, body và assertion fail). Ảnh này đã được đính vào issue.
+
+![BUG-75, bằng chứng từ báo cáo Newman, TC-LOGIN-097](../evidence/bugs/23120031_BUG-75_bang_chung_20261208.png)
+
+Ảnh trang issue:
+
 ![BUG-75, issue #121](../evidence/issues/23120031_BUG-75_issue_20261208.png)
 
 ### BUG-76 · [#122](https://github.com/d1nhnguyen/eshop-sut/issues/122)
 
 \[API] \[BUG-76] \[FR-02, FR-08, FR-18] Backend trả 500 kèm stack trace khi Content-Type không phải application/json hoặc không có Content-Type (POST /api/login, POST /api/checkout, PUT /api/admin/orders/:id/status)
+
+Ảnh bằng chứng: báo cáo Newman [`reports/api1_g4.html`](../reports/api1_g4.html) của lần chạy chính thức, test TC-LOGIN-105 (request, mã trạng thái, body và assertion fail). Ảnh này đã được đính vào issue.
+
+![BUG-76, bằng chứng từ báo cáo Newman, TC-LOGIN-105](../evidence/bugs/23120031_BUG-76_bang_chung_20261208.png)
+
+Ảnh trang issue:
 
 ![BUG-76, issue #122](../evidence/issues/23120031_BUG-76_issue_20261208.png)
 
@@ -83,11 +104,23 @@ Các issue này đã có trên repo trước HW06. Test của bài tái hiện c
 
 \[API] \[BUG-77] \[FR-02, FR-08, FR-18] Gọi API bằng sai method hoặc sai đường dẫn nhận trang HTML "Cannot &lt;METHOD> &lt;đường dẫn>" thay vì body lỗi JSON (/api/login, /api/checkout, /api/admin/orders/:id/status)
 
+Ảnh bằng chứng: báo cáo Newman [`reports/api1_g4.html`](../reports/api1_g4.html) của lần chạy chính thức, test TC-LOGIN-109 (request, mã trạng thái, body và assertion fail). Ảnh này đã được đính vào issue.
+
+![BUG-77, bằng chứng từ báo cáo Newman, TC-LOGIN-109](../evidence/bugs/23120031_BUG-77_bang_chung_20261208.png)
+
+Ảnh trang issue:
+
 ![BUG-77, issue #123](../evidence/issues/23120031_BUG-77_issue_20261208.png)
 
 ### BUG-78 · [#124](https://github.com/d1nhnguyen/eshop-sut/issues/124)
 
 \[API] \[BUG-78] \[FR-02] Ba request đăng nhập sai gửi đồng thời không khóa được tài khoản: lần đăng nhập đúng ngay sau đó vẫn được cấp token
+
+Ảnh bằng chứng: báo cáo Newman [`reports/api1_race.html`](../reports/api1_race.html) của lần chạy chính thức, test TC-LOGIN-116 (request, mã trạng thái, body và assertion fail). Ảnh này đã được đính vào issue.
+
+![BUG-78, bằng chứng từ báo cáo Newman, TC-LOGIN-116](../evidence/bugs/23120031_BUG-78_bang_chung_20261208.png)
+
+Ảnh trang issue:
 
 ![BUG-78, issue #124](../evidence/issues/23120031_BUG-78_issue_20261208.png)
 
@@ -95,11 +128,23 @@ Các issue này đã có trên repo trước HW06. Test của bài tái hiện c
 
 \[API] \[BUG-79] \[SEC-02] Token sai định dạng, sai chữ ký hoặc bị giả mạo nhận 403 "Forbidden" thay vì 401 ở POST /api/checkout và PUT /api/admin/orders/:id/status
 
+Ảnh bằng chứng: báo cáo Newman [`reports/api2_g1.html`](../reports/api2_g1.html) của lần chạy chính thức, test TC-CHECKOUT-038 (request, mã trạng thái, body và assertion fail). Ảnh này đã được đính vào issue.
+
+![BUG-79, bằng chứng từ báo cáo Newman, TC-CHECKOUT-038](../evidence/bugs/23120031_BUG-79_bang_chung_20261208.png)
+
+Ảnh trang issue:
+
 ![BUG-79, issue #125](../evidence/issues/23120031_BUG-79_issue_20261208.png)
 
 ### BUG-80 · [#126](https://github.com/d1nhnguyen/eshop-sut/issues/126)
 
 \[API] \[BUG-80] \[FR-08] POST /api/checkout nhận shipping_address kiểu số, boolean, mảng, object hoặc null và tạo đơn với địa chỉ "12345", "1", "\[object Object]" hoặc null
+
+Ảnh bằng chứng: báo cáo Newman [`reports/api2_g1.html`](../reports/api2_g1.html) của lần chạy chính thức, test TC-CHECKOUT-028 (request, mã trạng thái, body và assertion fail). Ảnh này đã được đính vào issue.
+
+![BUG-80, bằng chứng từ báo cáo Newman, TC-CHECKOUT-028](../evidence/bugs/23120031_BUG-80_bang_chung_20261208.png)
+
+Ảnh trang issue:
 
 ![BUG-80, issue #126](../evidence/issues/23120031_BUG-80_issue_20261208.png)
 
@@ -107,11 +152,23 @@ Các issue này đã có trên repo trước HW06. Test của bài tái hiện c
 
 \[API] \[BUG-81] \[FR-08, FR-18] Body lớn hơn giới hạn gửi tới POST /api/checkout hoặc PUT /api/admin/orders/:id/status nhận 413 kèm trang HTML chứa stack trace và đường dẫn file trên server
 
+Ảnh bằng chứng: báo cáo Newman [`reports/api2_g4.html`](../reports/api2_g4.html) của lần chạy chính thức, test TC-CHECKOUT-094 (request, mã trạng thái, body và assertion fail). Ảnh này đã được đính vào issue.
+
+![BUG-81, bằng chứng từ báo cáo Newman, TC-CHECKOUT-094](../evidence/bugs/23120031_BUG-81_bang_chung_20261208.png)
+
+Ảnh trang issue:
+
 ![BUG-81, issue #127](../evidence/issues/23120031_BUG-81_issue_20261208.png)
 
 ### BUG-82 · [#128](https://github.com/d1nhnguyen/eshop-sut/issues/128)
 
 \[API] \[BUG-82] \[FR-08] Token của tài khoản đã bị Admin xóa vẫn dùng được: POST /api/checkout tạo đơn cho tài khoản không còn tồn tại
+
+Ảnh bằng chứng: báo cáo Newman [`reports/api2_sv.html`](../reports/api2_sv.html) của lần chạy chính thức, test TC-CHECKOUT-096 (request, mã trạng thái, body và assertion fail). Ảnh này đã được đính vào issue.
+
+![BUG-82, bằng chứng từ báo cáo Newman, TC-CHECKOUT-096](../evidence/bugs/23120031_BUG-82_bang_chung_20261208.png)
+
+Ảnh trang issue:
 
 ![BUG-82, issue #128](../evidence/issues/23120031_BUG-82_issue_20261208.png)
 
@@ -119,17 +176,35 @@ Các issue này đã có trên repo trước HW06. Test của bài tái hiện c
 
 \[API] \[BUG-83] \[FR-11] GET /api/orders/:id trả đơn hàng của người khác khi không gửi token hoặc dùng token của tài khoản khác
 
+Ảnh bằng chứng: báo cáo Newman [`reports/api2_sv.html`](../reports/api2_sv.html) của lần chạy chính thức, test TC-CHECKOUT-098 (request, mã trạng thái, body và assertion fail). Ảnh này đã được đính vào issue.
+
+![BUG-83, bằng chứng từ báo cáo Newman, TC-CHECKOUT-098](../evidence/bugs/23120031_BUG-83_bang_chung_20261208.png)
+
+Ảnh trang issue:
+
 ![BUG-83, issue #129](../evidence/issues/23120031_BUG-83_issue_20261208.png)
 
 ### BUG-84 · [#130](https://github.com/d1nhnguyen/eshop-sut/issues/130)
 
 \[API] \[BUG-84] \[SEC-03] Token của tài khoản role user gọi được PUT /api/admin/orders/:id/status và đổi được trạng thái đơn hàng của bất kỳ ai
 
+Ảnh bằng chứng: báo cáo Newman [`reports/api3_g3.html`](../reports/api3_g3.html) của lần chạy chính thức, test TC-STATUS-065 (request, mã trạng thái, body và assertion fail). Ảnh này đã được đính vào issue.
+
+![BUG-84, bằng chứng từ báo cáo Newman, TC-STATUS-065](../evidence/bugs/23120031_BUG-84_bang_chung_20261208.png)
+
+Ảnh trang issue:
+
 ![BUG-84, issue #130](../evidence/issues/23120031_BUG-84_issue_20261208.png)
 
 ### BUG-85 · [#131](https://github.com/d1nhnguyen/eshop-sut/issues/131)
 
 \[API] \[BUG-85] \[FR-10] Hai yêu cầu đổi trạng thái gửi đồng thời cho cùng một đơn confirmed (sang shipping và sang canceled) đều nhận 200; gửi lần lượt thì yêu cầu thứ hai bị từ chối
+
+Ảnh bằng chứng: báo cáo Newman [`reports/api3_race.html`](../reports/api3_race.html) của lần chạy chính thức, test TC-STATUS-103 (request, mã trạng thái, body và assertion fail). Ảnh này đã được đính vào issue.
+
+![BUG-85, bằng chứng từ báo cáo Newman, TC-STATUS-103](../evidence/bugs/23120031_BUG-85_bang_chung_20261208.png)
+
+Ảnh trang issue:
 
 ![BUG-85, issue #131](../evidence/issues/23120031_BUG-85_issue_20261208.png)
 <!-- /so_lieu:anh_issue -->

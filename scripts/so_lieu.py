@@ -27,6 +27,9 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from chup_bang_chung import BANG as BANG_CHUNG  # bug -> (báo cáo Newman, test tiêu biểu)
+
 ROOT = Path(__file__).resolve().parent.parent
 REPO_ISSUE = "https://github.com/d1nhnguyen/eshop-sut/issues"
 
@@ -389,14 +392,24 @@ def khoi(d, link_bug="bugs/issues"):
     k["bug_theo_api"] = bang(["API", "Bug mới", "Mã", "Issue có từ trước gặp lại (qua test Failed)",
                               "Bug mới của API khác gặp lại"], rows)
 
-    # Ảnh chụp từng issue (đường dẫn tính từ bugs/README.md)
+    # Ảnh bằng chứng (evidence/bugs) và ảnh chụp từng issue (đường dẫn tính từ bugs/README.md)
     phan = []
     for b in d["bugs"]:
         anh = sorted((ROOT / "evidence" / "issues").glob(f"23120031_{b['ma']}_issue_*.png"))
         if len(anh) != 1:
             raise SystemExit(f"{b['ma']}: cần đúng một ảnh trong evidence/issues/, có {len(anh)}")
+        so = int(b['ma'].split('-')[1])
+        html, tc = BANG_CHUNG[so]
+        bc = sorted((ROOT / "evidence" / "bugs").glob(f"23120031_{b['ma']}_bang_chung_*.png"))
+        if len(bc) != 1:
+            raise SystemExit(f"{b['ma']}: cần đúng một ảnh trong evidence/bugs/, có {len(bc)}")
         phan.append(f"### {b['ma']} · [#{b['issue']}]({REPO_ISSUE}/{b['issue']})\n\n"
-                    f"{b['tieu_de'].replace('[', chr(92) + '[').replace('<', '&lt;')}\n\n![{b['ma']}, issue #{b['issue']}](../evidence/issues/{anh[0].name})")
+                    f"{b['tieu_de'].replace('[', chr(92) + '[').replace('<', '&lt;')}\n\n"
+                    f"Ảnh bằng chứng: báo cáo Newman [`{html}`](../{html}) của lần chạy chính thức, test {tc} "
+                    f"(request, mã trạng thái, body và assertion fail). Ảnh này đã được đính vào issue.\n\n"
+                    f"![{b['ma']}, bằng chứng từ báo cáo Newman, {tc}](../evidence/bugs/{bc[0].name})\n\n"
+                    f"Ảnh trang issue:\n\n"
+                    f"![{b['ma']}, issue #{b['issue']}](../evidence/issues/{anh[0].name})")
     k["anh_issue"] = "\n\n".join(phan)
 
     # Issue đã có được gặp lại

@@ -76,3 +76,6 @@ API-2: TC-CHECKOUT-094 (G4). API-3: TC-STATUS-102 (G4), cùng hai assertion. Ass
 - Kết quả chạy chính thức ngày 08/12/2026: [`reports/api2_tong_hop.md`](https://github.com/d1nhnguyen/HW06_23120031/blob/main/reports/api2_tong_hop.md), mục TC-CHECKOUT-094; báo cáo Newman `reports/api2_g4.html`.
 - Kết quả chạy chính thức API-3 ngày 08/12/2026: [`reports/api3_tong_hop.md`](https://github.com/d1nhnguyen/HW06_23120031/blob/main/reports/api3_tong_hop.md), mục TC-STATUS-102, nhóm H7 trong [`reports/api3_phan_tich.md`](https://github.com/d1nhnguyen/HW06_23120031/blob/main/reports/api3_phan_tich.md); báo cáo Newman `reports/api3_g4.html`.
 - Output ở mục "Kết quả thực tế" là của lần tái hiện bằng curl ngày 08/12/2026; đường dẫn thư mục cài SUT trên máy được viết gọn thành `<SUT>`.
+- Ảnh báo cáo Newman HTML của lần chạy chính thức, test tiêu biểu TC-CHECKOUT-094 (`reports/api2_g4.html`): request, mã trạng thái, body và assertion fail.
+
+  ![BUG-81 · TC-CHECKOUT-094 · reports/api2_g4.html](../../evidence/bugs/23120031_BUG-81_bang_chung_20261208.png)

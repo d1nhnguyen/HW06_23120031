@@ -84,3 +84,6 @@ TC-CHECKOUT-098 (test do sinh viên bổ sung, `SV-04`). Assertion fail:
 
 - Kết quả chạy chính thức ngày 08/12/2026: [`reports/api2_tong_hop.md`](https://github.com/d1nhnguyen/HW06_23120031/blob/main/reports/api2_tong_hop.md), mục TC-CHECKOUT-098; báo cáo Newman `reports/api2_sv.html`.
 - Output ở mục "Kết quả thực tế" là của lần tái hiện bằng curl ngày 08/12/2026; `id`, `user_id` và thời điểm được viết gọn.
+- Ảnh báo cáo Newman HTML của lần chạy chính thức, test tiêu biểu TC-CHECKOUT-098 (`reports/api2_sv.html`): request, mã trạng thái, body và assertion fail.
+
+  ![BUG-83 · TC-CHECKOUT-098 · reports/api2_sv.html](../../evidence/bugs/23120031_BUG-83_bang_chung_20261208.png)

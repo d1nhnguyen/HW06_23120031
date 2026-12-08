@@ -81,3 +81,6 @@ TC-LOGIN-116 (test do sinh viên bổ sung, `TC-LOGIN-SV-03`). Assertion fail: `
 
 - Khảo sát 60 lần lặp: [`reports/api1_race_khao_sat.md`](https://github.com/d1nhnguyen/HW06_23120031/blob/main/reports/api1_race_khao_sat.md).
 - Lần chạy chính thức ngày 07/12/2026: [`reports/api1_tong_hop.md`](https://github.com/d1nhnguyen/HW06_23120031/blob/main/reports/api1_tong_hop.md), mục "Test chạy lặp"; báo cáo Newman `reports/api1_race.html`.
+- Ảnh báo cáo Newman HTML của lần chạy chính thức, test tiêu biểu TC-LOGIN-116 (`reports/api1_race.html`): request, mã trạng thái, body và assertion fail.
+
+  ![BUG-78 · TC-LOGIN-116 · reports/api1_race.html](../../evidence/bugs/23120031_BUG-78_bang_chung_20261208.png)

@@ -116,3 +116,6 @@ TC-STATUS-072 và 073 (G3) fail vì cùng nguyên nhân, nên không tách thàn
 
 - Kết quả chạy chính thức ngày 08/12/2026: [`reports/api3_tong_hop.md`](https://github.com/d1nhnguyen/HW06_23120031/blob/main/reports/api3_tong_hop.md), mục của các test nêu trên. Xem nhóm H2 trong [`reports/api3_phan_tich.md`](https://github.com/d1nhnguyen/HW06_23120031/blob/main/reports/api3_phan_tich.md), và các báo cáo Newman `reports/api3_g3.html`, `reports/api3_g4.html`.
 - Output ở mục "Kết quả thực tế" là của lần tái hiện bằng curl ngày 08/12/2026.
+- Ảnh báo cáo Newman HTML của lần chạy chính thức, test tiêu biểu TC-STATUS-065 (`reports/api3_g3.html`): request, mã trạng thái, body và assertion fail.
+
+  ![BUG-84 · TC-STATUS-065 · reports/api3_g3.html](../../evidence/bugs/23120031_BUG-84_bang_chung_20261208.png)

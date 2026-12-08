@@ -131,3 +131,6 @@ TC-STATUS-103 (lượt SV, mã tạm `TC-STATUS-SV-01`, test do sinh viên thêm
 
 - Kết quả chạy chính thức ngày 08/12/2026: [`reports/api3_tong_hop.md`](https://github.com/d1nhnguyen/HW06_23120031/blob/main/reports/api3_tong_hop.md), mục "Test chạy lặp" của TC-STATUS-103. Xem bảng 20 lần lặp và phần so sánh với kết quả tuần tự trong [`reports/api3_phan_tich.md`](https://github.com/d1nhnguyen/HW06_23120031/blob/main/reports/api3_phan_tich.md), và báo cáo Newman `reports/api3_race.html`, `reports/api3_g2.html`.
 - Output ở mục "Kết quả thực tế" là của lần tái hiện bằng curl ngày 08/12/2026.
+- Ảnh báo cáo Newman HTML của lần chạy chính thức, test tiêu biểu TC-STATUS-103 (`reports/api3_race.html`): request, mã trạng thái, body và assertion fail.
+
+  ![BUG-85 · TC-STATUS-103 · reports/api3_race.html](../../evidence/bugs/23120031_BUG-85_bang_chung_20261208.png)

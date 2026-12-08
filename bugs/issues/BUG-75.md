@@ -79,3 +79,6 @@ API-1: TC-LOGIN-097, 098, 101, 103 (G4). API-2: TC-CHECKOUT-087 (G4). API-3: TC-
 - Kết quả chạy chính thức ngày 07/12/2026: [`reports/api1_tong_hop.md`](https://github.com/d1nhnguyen/HW06_23120031/blob/main/reports/api1_tong_hop.md), mục của các test nêu trên; báo cáo Newman của folder tương ứng trong `reports/`.
 - Kết quả chạy chính thức API-2 và API-3 ngày 08/12/2026: [`reports/api2_tong_hop.md`](https://github.com/d1nhnguyen/HW06_23120031/blob/main/reports/api2_tong_hop.md), mục TC-CHECKOUT-087; [`reports/api3_tong_hop.md`](https://github.com/d1nhnguyen/HW06_23120031/blob/main/reports/api3_tong_hop.md), mục của các test nêu trên, nhóm H4 trong [`reports/api3_phan_tich.md`](https://github.com/d1nhnguyen/HW06_23120031/blob/main/reports/api3_phan_tich.md).
 - Output ở mục "Kết quả thực tế" là của lần tái hiện bằng curl ngày 07/12/2026; đường dẫn thư mục cài SUT trên máy được viết gọn thành `<SUT>`.
+- Ảnh báo cáo Newman HTML của lần chạy chính thức, test tiêu biểu TC-LOGIN-097 (`reports/api1_g4.html`): request, mã trạng thái, body và assertion fail.
+
+  ![BUG-75 · TC-LOGIN-097 · reports/api1_g4.html](../../evidence/bugs/23120031_BUG-75_bang_chung_20261208.png)

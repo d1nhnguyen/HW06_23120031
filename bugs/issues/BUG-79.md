@@ -89,3 +89,6 @@ Response này nhận được với: header `Authorization` rỗng (026); scheme
 - Kết quả chạy chính thức ngày 08/12/2026: [`reports/api2_tong_hop.md`](https://github.com/d1nhnguyen/HW06_23120031/blob/main/reports/api2_tong_hop.md), mục của các test nêu trên; nhóm H5 trong [`reports/api2_phan_tich.md`](https://github.com/d1nhnguyen/HW06_23120031/blob/main/reports/api2_phan_tich.md); báo cáo Newman `reports/api2_g1.html`, `reports/api2_g3.html`.
 - Kết quả chạy chính thức API-3 ngày 08/12/2026: [`reports/api3_tong_hop.md`](https://github.com/d1nhnguyen/HW06_23120031/blob/main/reports/api3_tong_hop.md), nhóm H1 trong [`reports/api3_phan_tich.md`](https://github.com/d1nhnguyen/HW06_23120031/blob/main/reports/api3_phan_tich.md); báo cáo Newman `reports/api3_g1.html`, `reports/api3_g3.html`.
 - Output ở mục "Kết quả thực tế" là của lần tái hiện bằng curl ngày 08/12/2026.
+- Ảnh báo cáo Newman HTML của lần chạy chính thức, test tiêu biểu TC-CHECKOUT-038 (`reports/api2_g1.html`): request, mã trạng thái, body và assertion fail.
+
+  ![BUG-79 · TC-CHECKOUT-038 · reports/api2_g1.html](../../evidence/bugs/23120031_BUG-79_bang_chung_20261208.png)

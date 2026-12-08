@@ -70,3 +70,6 @@ TC-LOGIN-011, 012, 013, 015, 016, 017, 018, 030, 031, 033, 034, 035, 036 (G1); 0
 
 - Kết quả chạy chính thức ngày 07/12/2026: [`reports/api1_tong_hop.md`](https://github.com/d1nhnguyen/HW06_23120031/blob/main/reports/api1_tong_hop.md), mục của các test nêu trên; báo cáo Newman của folder tương ứng trong `reports/`.
 - Output ở mục "Kết quả thực tế" là của lần tái hiện bằng curl ngày 07/12/2026; đường dẫn thư mục cài SUT trên máy được viết gọn thành `<SUT>`.
+- Ảnh báo cáo Newman HTML của lần chạy chính thức, test tiêu biểu TC-LOGIN-011 (`reports/api1_g1.html`): request, mã trạng thái, body và assertion fail.
+
+  ![BUG-74 · TC-LOGIN-011 · reports/api1_g1.html](../../evidence/bugs/23120031_BUG-74_bang_chung_20261208.png)

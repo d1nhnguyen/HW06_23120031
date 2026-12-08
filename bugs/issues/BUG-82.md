@@ -81,3 +81,6 @@ TC-CHECKOUT-096 (test do sinh viên bổ sung, `SV-02`). Assertion fail: `[CC]` 
 
 - Kết quả chạy chính thức ngày 08/12/2026: [`reports/api2_tong_hop.md`](https://github.com/d1nhnguyen/HW06_23120031/blob/main/reports/api2_tong_hop.md), mục TC-CHECKOUT-096; báo cáo Newman `reports/api2_sv.html`.
 - Output ở mục "Kết quả thực tế" là của lần tái hiện bằng curl ngày 08/12/2026; `id`, `user_id` và thời điểm được viết gọn thành `<id>`, `<idR>`, `...`.
+- Ảnh báo cáo Newman HTML của lần chạy chính thức, test tiêu biểu TC-CHECKOUT-096 (`reports/api2_sv.html`): request, mã trạng thái, body và assertion fail.
+
+  ![BUG-82 · TC-CHECKOUT-096 · reports/api2_sv.html](../../evidence/bugs/23120031_BUG-82_bang_chung_20261208.png)

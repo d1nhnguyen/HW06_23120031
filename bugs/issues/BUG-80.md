@@ -78,3 +78,6 @@ Không gửi `shipping_address`, gửi chuỗi rỗng hoặc chỉ khoảng tr�
 
 - Kết quả chạy chính thức ngày 08/12/2026: [`reports/api2_tong_hop.md`](https://github.com/d1nhnguyen/HW06_23120031/blob/main/reports/api2_tong_hop.md), mục của các test nêu trên; nhóm H6 trong [`reports/api2_phan_tich.md`](https://github.com/d1nhnguyen/HW06_23120031/blob/main/reports/api2_phan_tich.md); báo cáo Newman `reports/api2_g1.html`, `reports/api2_g2.html`, `reports/api2_g4.html`.
 - Output ở mục "Kết quả thực tế" là của lần tái hiện bằng curl ngày 08/12/2026.
+- Ảnh báo cáo Newman HTML của lần chạy chính thức, test tiêu biểu TC-CHECKOUT-028 (`reports/api2_g1.html`): request, mã trạng thái, body và assertion fail.
+
+  ![BUG-80 · TC-CHECKOUT-028 · reports/api2_g1.html](../../evidence/bugs/23120031_BUG-80_bang_chung_20261208.png)
