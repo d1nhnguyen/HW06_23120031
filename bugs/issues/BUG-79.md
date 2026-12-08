@@ -73,5 +73,5 @@ TC-CHECKOUT-038, 040, 042, 043, 045, 046 (G1); 061, 062, 063, 064, 065 (G3). Ass
 
 ## Bằng chứng
 
-- Kết quả chạy chính thức ngày 08/12/2026: [`reports/api2_tong_hop.md`](https://github.com/d1nhnguyen/HW06_23120031/blob/main/reports/api2_tong_hop.md), mục "Phân tích: nhóm hiện tượng của các test Failed" (nhóm H5) và mục của các test nêu trên; báo cáo Newman `reports/api2_g1.html`, `reports/api2_g3.html`.
+- Kết quả chạy chính thức ngày 08/12/2026: [`reports/api2_tong_hop.md`](https://github.com/d1nhnguyen/HW06_23120031/blob/main/reports/api2_tong_hop.md), mục của các test nêu trên; nhóm H5 trong [`reports/api2_phan_tich.md`](https://github.com/d1nhnguyen/HW06_23120031/blob/main/reports/api2_phan_tich.md); báo cáo Newman `reports/api2_g1.html`, `reports/api2_g3.html`.
 - Output ở mục "Kết quả thực tế" là của lần tái hiện bằng curl ngày 08/12/2026.
